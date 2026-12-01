@@ -59,11 +59,30 @@ function ScrollRevealInit() {
 function App() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
-  const [showSplash, setShowSplash] = useState(isHomePage);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (!isHomePage) return false;
+    return !sessionStorage.getItem('wasay_splash_seen');
+  });
+
+  const handleSplashFinish = () => {
+    sessionStorage.setItem('wasay_splash_seen', 'true');
+    setShowSplash(false);
+  };
+
+  useEffect(() => {
+    if (isHomePage && !showSplash && location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      }
+    }
+  }, [isHomePage, showSplash, location.hash]);
 
   return (
     <ThemeProvider>
-      {isHomePage && showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+      {isHomePage && showSplash && <SplashScreen onFinish={handleSplashFinish} />}
       <Routes>
         <Route path="/" element={
           <>
