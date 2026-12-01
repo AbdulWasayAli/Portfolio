@@ -11,7 +11,11 @@
   align-items: center;
   overflow: hidden;
   opacity: 1;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  transform: translateY(0);
+  transition:
+    transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
 }
 
 .splashContainer[data-theme="light"] {
@@ -19,7 +23,8 @@
 }
 
 .splashContainer.fadeOut {
-  opacity: 0;
+  transform: translateY(-100%);
+  opacity: 0.96;
   pointer-events: none;
 }
 
@@ -110,61 +115,8 @@
   padding: 10px 24px;
 }
 
-/* === Geometric 'W' Monogram Stroke-Draw === */
-.monogramBox {
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  opacity: 0;
-  animation: monogramFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-}
-
-.splashContainer[data-theme="light"] .monogramBox {
-  background: rgba(15, 23, 42, 0.03);
-  border-color: rgba(15, 23, 42, 0.09);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-}
-
-.monogramStroke1,
-.monogramStroke2 {
-  stroke-dasharray: 42;
-  stroke-dashoffset: 42;
-  animation: drawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-}
-
-.monogramStroke2 {
-  animation-delay: 0.4s;
-}
-
-.monogramDot {
-  opacity: 0;
-  transform-origin: center;
-  animation: dotPop 0.35s ease 0.85s forwards;
-}
-
-@keyframes monogramFadeIn {
-  from { opacity: 0; transform: scale(0.9) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes drawStroke {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes dotPop {
-  from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 .roleSubtitle {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-mono, monospace);
   font-size: 0.78rem;
   font-weight: 600;
@@ -172,11 +124,36 @@
   text-transform: uppercase;
   color: #94a3b8;
   opacity: 0;
-  animation: fadeIn 0.8s ease 0.85s forwards;
+  animation: fadeIn 0.8s ease 0.7s forwards;
 }
 
 .splashContainer[data-theme="light"] .roleSubtitle {
   color: #475569;
+}
+
+.progressMeta {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: #64748b;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 0.4s forwards;
+}
+
+.progressPercent {
+  color: #38bdf8;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.splashContainer[data-theme="light"] .progressPercent {
+  color: #4f46e5;
 }
 
 .name {
@@ -336,6 +313,17 @@
   .loadingTrack {
     max-width: 290px;
     margin-top: 20px;
+  }
+
+  .progressMeta {
+    max-width: 290px;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+  }
+
+  .roleSubtitle {
+    font-size: 0.68rem;
+    letter-spacing: 3.5px;
   }
 
   .skipButton {
