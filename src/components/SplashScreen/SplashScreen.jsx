@@ -4,41 +4,18 @@ import styles from './SplashScreen.module.css';
 
 export default function SplashScreen({ onFinish }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
-  const [progress, setProgress] = useState(0);
   const { theme } = useTheme();
 
   useEffect(() => {
-    // Smooth precision counter 00 -> 100
-    const start = performance.now();
-    const duration = 4800;
-    let frameId;
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const ratio = Math.min(elapsed / duration, 1);
-      // Ease-out curve so it feels natural
-      const eased = 1 - Math.pow(1 - ratio, 2.2);
-      setProgress(Math.round(eased * 100));
-      if (ratio < 1) {
-        frameId = requestAnimationFrame(tick);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-
-    // 5.5s full cinematic viewing time: smooth continuous line loading then curtain slide-up
+    // 5.5s full cinematic viewing time: smooth continuous line loading then graceful fade out
     const timer = setTimeout(() => {
-      setProgress(100);
       setIsFadingOut(true);
       setTimeout(() => {
         onFinish();
       }, 800);
     }, 5500);
 
-    return () => {
-      cancelAnimationFrame(frameId);
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [onFinish]);
 
   const handleSkip = () => {
@@ -49,14 +26,14 @@ export default function SplashScreen({ onFinish }) {
   };
 
   return (
-    <div
+    <div 
       className={`${styles.splashContainer} ${isFadingOut ? styles.fadeOut : ''}`}
       data-theme={theme}
     >
       {/* Ambient Depth Orbs */}
       <div className={styles.glowingOrb} />
       <div className={styles.glowingOrb2} />
-
+      
       {/* Floating Starlight Particles */}
       <div className={styles.particlesContainer}>
         {Array.from({ length: 24 }).map((_, i) => (
@@ -68,22 +45,15 @@ export default function SplashScreen({ onFinish }) {
           }} />
         ))}
       </div>
-
+      
       {/* Main Center Stage */}
       <div className={styles.content}>
         <div className={styles.nameWrapper}>
           <h1 className={styles.name}>ABDUL WASAY ALI</h1>
-
+          
           {/* Continuous Full-Width Loading Track */}
           <div className={styles.loadingTrack}>
             <div className={styles.loadingProgress} />
-          </div>
-
-          {/* Clean Centered Precision Counter */}
-          <div className={styles.progressMeta}>
-            <span className={styles.progressPercent}>
-              {String(progress).padStart(2, '0')}%
-            </span>
           </div>
         </div>
       </div>
