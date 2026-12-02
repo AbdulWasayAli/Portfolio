@@ -69,30 +69,18 @@ export default function SplashScreen({ onFinish }) {
         ))}
       </div>
 
-      {/* Architectural Grid Overlay (matches main canvas) */}
-      <div className={styles.fineGrid} aria-hidden="true" />
-
-      {/* Top Editorial Corner Tag */}
-      <div className={styles.topCornerMeta} aria-hidden="true">
-        <span>PORTFOLIO</span>
-        <span className={styles.metaDot} />
-        <span>2026 EDITION</span>
-      </div>
-
       {/* Main Center Stage */}
       <div className={styles.content}>
         <div className={styles.nameWrapper}>
           <h1 className={styles.name}>ABDUL WASAY ALI</h1>
-          <span className={styles.roleSubtitle}>SOFTWARE ENGINEER</span>
 
           {/* Continuous Full-Width Loading Track */}
           <div className={styles.loadingTrack}>
             <div className={styles.loadingProgress} />
           </div>
 
-          {/* Editorial Location & Precision Counter */}
+          {/* Clean Centered Precision Counter */}
           <div className={styles.progressMeta}>
-            <span className={styles.progressStatus}>KARACHI · PAKISTAN</span>
             <span className={styles.progressPercent}>
               {String(progress).padStart(2, '0')}%
             </span>
