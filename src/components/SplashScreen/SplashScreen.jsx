@@ -4,18 +4,41 @@ import styles from './SplashScreen.module.css';
 
 export default function SplashScreen({ onFinish }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
+  const [progress, setProgress] = useState(0);
   const { theme } = useTheme();
 
   useEffect(() => {
-    // 5.5s full cinematic viewing time: smooth continuous line loading then graceful fade out
+    // Smooth precision counter 00 -> 100
+    const start = performance.now();
+    const duration = 4800;
+    let frameId;
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const ratio = Math.min(elapsed / duration, 1);
+      // Ease-out curve so it feels natural
+      const eased = 1 - Math.pow(1 - ratio, 2.2);
+      setProgress(Math.round(eased * 100));
+      if (ratio < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+
+    // 5.5s full cinematic viewing time: smooth continuous line loading then curtain slide-up
     const timer = setTimeout(() => {
+      setProgress(100);
       setIsFadingOut(true);
       setTimeout(() => {
         onFinish();
       }, 800);
     }, 5500);
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(frameId);
+      clearTimeout(timer);
+    };
   }, [onFinish]);
 
   const handleSkip = () => {
@@ -50,10 +73,21 @@ export default function SplashScreen({ onFinish }) {
       <div className={styles.content}>
         <div className={styles.nameWrapper}>
           <h1 className={styles.name}>ABDUL WASAY ALI</h1>
+          <span className={styles.roleSubtitle}>SOFTWARE ENGINEER</span>
           
           {/* Continuous Full-Width Loading Track */}
           <div className={styles.loadingTrack}>
             <div className={styles.loadingProgress} />
+          </div>
+
+          {/* Precision Monospace Counter */}
+          <div className={styles.progressMeta}>
+            <span className={styles.progressStatus}>
+              {progress < 100 ? 'INITIALIZING PORTFOLIO' : 'READY'}
+            </span>
+            <span className={styles.progressPercent}>
+              {String(progress).padStart(2, '0')}%
+            </span>
           </div>
         </div>
       </div>
