@@ -703,10 +703,10 @@
    LIGHT MODE OVERRIDES FOR HERO
    ===================================================== */
 :global([data-theme="light"]) .heroNameHighlight {
-  background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #4f46e5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #0f172a;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #0f172a;
   filter: none;
 }
 
