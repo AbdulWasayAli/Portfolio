@@ -11,7 +11,7 @@ A high-performance developer portfolio and personal engineering platform built w
 - **Deployment Platform:** Vercel
 
 <div align="center">
-  <img src="public/images/portfolio-preview.webp" alt="Abdul Wasay Ali Portfolio Showcase" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
+  <img src="public/images/og-preview.jpg" alt="Abdul Wasay Ali Portfolio Showcase" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
 </div>
 
 ---
@@ -61,8 +61,9 @@ A high-performance developer portfolio and personal engineering platform built w
 - Themed with single-hue electric cyan (`#38bdf8`) in dark mode and deep sapphire blue (`#2563eb`) in light mode.
 
 ### 8. Luxury Atmospheric Background & Cinematic Splash Screen
-- **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with an ultra-subtle fine grid pattern for a calm, distraction-free backdrop.
-- **Cinematic Splash Screen:** 5.5s full-fidelity brand introduction with a glowing cyber beam expanding outward from the center, adapting seamlessly across Light and Dark themes.
+- **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
+- **Cinematic Splash Screen:** 5.5s first-visit brand introduction featuring a glowing loading track, live precision monospace counter (`00% → 100%`), `INITIALIZING PORTFOLIO` / `READY` status, and a smooth curtain slide-up exit.
+- **Session-Aware Routing:** Uses `sessionStorage` so the splash plays once per browser session, and returning from Case Studies (`Back to Projects`) skips the splash and scrolls directly to `#projects`.
 
 ### 9. Real-Time GitHub Activity Telemetry (`GitHubStats`)
 - Live 1-year contribution graph integrated via `react-github-calendar` dynamically rendered in official GitHub light green palette in Light Mode and Neon Emerald & Cyan in Dark Mode.
@@ -75,6 +76,10 @@ A high-performance developer portfolio and personal engineering platform built w
 ### 11. Hardware-Accelerated Real-Time Scroll Progress Indicator
 - Top reading progress line upgraded to Framer Motion's `useScroll` and `useSpring` with GPU-accelerated `transform: scaleX(...)`.
 - Delivers zero-lag, jitter-free real-time progress tracking perfectly synchronized with user scroll velocity.
+
+### 12. Mobile-First Responsive Architecture & PWA Support
+- **Mobile-Optimized Views:** Single-column Contact grid, 2-column compact mobile Footer, vertical-only scroll reveals on mobile (`overflow-x: hidden`), and a native-style `85vh` bottom-sheet AI chat modal (`z-index: 10001`).
+- **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=3`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
 
 ---
 
@@ -96,9 +101,6 @@ A high-performance developer portfolio and personal engineering platform built w
 |---|---|---|
 | **vite** | `^8.1.1` | Next-generation frontend tooling and bundler |
 | **@vitejs/plugin-react** | `^6.0.3` | Official Babel-based React Fast Refresh plugin |
-| **oxlint** | `^1.71.0` | High-speed Rust-based JavaScript & JSX code linter |
-| **@types/react** | `^19.2.17` | TypeScript definitions for React |
-| **@types/react-dom** | `^19.2.3` | TypeScript definitions for React DOM |
 | **oxlint** | `^1.71.0` | High-speed Rust-based JavaScript & JSX code linter |
 | **@types/react** | `^19.2.17` | TypeScript definitions for React |
 | **@types/react-dom** | `^19.2.3` | TypeScript definitions for React DOM |
