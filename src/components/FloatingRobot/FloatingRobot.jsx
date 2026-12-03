@@ -324,9 +324,8 @@ export default function FloatingRobot() {
               {messages.map((m) => (
                 <div
                   key={m.id}
-                  className={`${styles.messageWrapper} ${
-                    m.sender === 'user' ? styles.userWrapper : styles.botWrapper
-                  }`}
+                  className={`${styles.messageWrapper} ${m.sender === 'user' ? styles.userWrapper : styles.botWrapper
+                    }`}
                 >
                   {m.sender === 'bot' && (
                     <div className={styles.bubbleAvatar}>
@@ -335,9 +334,8 @@ export default function FloatingRobot() {
                   )}
                   <div className={styles.bubbleContentGroup}>
                     <div
-                      className={`${styles.messageBubble} ${
-                        m.sender === 'user' ? styles.userBubble : styles.botBubble
-                      }`}
+                      className={`${styles.messageBubble} ${m.sender === 'user' ? styles.userBubble : styles.botBubble
+                        }`}
                     >
                       {renderMessageText(m.text)}
 
