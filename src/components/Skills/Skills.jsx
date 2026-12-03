@@ -97,7 +97,16 @@ export default function Skills() {
                           )}
                           <span className={styles.skillName}>{skill.name}</span>
                         </div>
-                        <span className={styles.skillLevel}>{skill.context}</span>
+                        <span className={styles.skillLevel}>{skill.level}%</span>
+                      </div>
+                      <div className={styles.progressBar}>
+                        <div
+                          className={`${styles.progressFill} ${animated ? styles.animate : ''}`}
+                          style={{
+                            width: animated ? `${skill.level}%` : '0%',
+                            transitionDelay: `${catIndex * 0.12 + skillIndex * 0.08}s`,
+                          }}
+                        />
                       </div>
                     </div>
                   );
