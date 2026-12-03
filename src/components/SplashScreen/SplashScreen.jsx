@@ -57,18 +57,6 @@ export default function SplashScreen({ onFinish }) {
       <div className={styles.glowingOrb} />
       <div className={styles.glowingOrb2} />
       
-      {/* Floating Starlight Particles */}
-      <div className={styles.particlesContainer}>
-        {Array.from({ length: 24 }).map((_, i) => (
-          <div key={i} className={styles.particle} style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 2.5}s`,
-            animationDuration: `${3 + Math.random() * 2}s`
-          }} />
-        ))}
-      </div>
-      
       {/* Main Center Stage */}
       <div className={styles.content}>
         <div className={styles.nameWrapper}>
