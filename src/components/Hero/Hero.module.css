@@ -340,23 +340,22 @@
   color: #475569;
 }
 
-.highlightWhite {
-  color: #e2e8f0;
-  font-weight: 500;
+.highlightWhite,
+.highlightGradient {
+  background: linear-gradient(180deg, #ffffff 15%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
-:global([data-theme="light"]) .highlightWhite {
-  color: #0f172a;
-}
-
-.highlightGradient {
-  color: #e2e8f0;
-  font-weight: 500;
-}
-
+:global([data-theme="light"]) .highlightWhite,
 :global([data-theme="light"]) .highlightGradient {
-  color: #0f172a;
+  background: linear-gradient(180deg, #0f172a 15%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .heroButtons {
