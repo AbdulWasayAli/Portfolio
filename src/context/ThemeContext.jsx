@@ -9,8 +9,18 @@ export function ThemeProvider({ children }) {
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio-theme', theme);
+
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, [theme]);
 
   const toggleTheme = () => {
