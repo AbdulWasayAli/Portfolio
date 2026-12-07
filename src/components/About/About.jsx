@@ -1,41 +1,7 @@
-import { Briefcase, Layers, GraduationCap, MapPin, ArrowUpRight, Terminal } from 'lucide-react';
 import { aboutData, personalInfo } from '../../data/portfolioData';
 import styles from './About.module.css';
 
 export default function About() {
-  const snapshotItems = [
-    {
-      icon: Briefcase,
-      label: 'Current Role',
-      value: 'MERN Stack Intern',
-      meta: '10Pearls Pakistan · Cohort 10',
-      accent: 'cyan',
-    },
-    {
-      icon: Layers,
-      label: 'Core Focus',
-      value: 'Flutter & MERN Stack',
-      meta: 'iOS, Android & Scalable Web Apps',
-      accent: 'indigo',
-    },
-    {
-      icon: GraduationCap,
-      label: 'Education',
-      value: 'Diploma in Software Eng.',
-      meta: 'Aptech Computer Education (SBTE)',
-      accent: 'emerald',
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Karachi, Pakistan',
-      meta: 'Remote Ready · UTC+5 (PKT)',
-      accent: 'slate',
-    },
-  ];
-
-  const engineeringPillars = ['Clean Architecture', 'Cross-Platform UI', 'RESTful APIs', 'Agile Delivery'];
-
   return (
     <section id="about" className={`section ${styles.about}`}>
       <div className="container">
@@ -46,62 +12,17 @@ export default function About() {
         </div>
 
         <div className={styles.aboutGrid}>
-          {/* Left Column — Executive Engineering Snapshot Bento Card */}
-          <div className={`${styles.snapshotWrapper} reveal-left`}>
-            <div className={styles.snapshotCard}>
-              {/* Header Bar */}
-              <div className={styles.snapshotHeader}>
-                <div className={styles.snapshotBadge}>
-                  <Terminal size={13} className={styles.snapshotBadgeIcon} />
-                  <span>PROFILE SNAPSHOT</span>
-                </div>
-                <div className={styles.availabilityPill}>
-                  <span className={styles.availabilityDot} />
-                  <span>Open to Work</span>
-                </div>
-              </div>
-
-              {/* Structured Info Rows */}
-              <div className={styles.snapshotRows}>
-                {snapshotItems.map((item, idx) => {
-                  const IconComp = item.icon;
-                  return (
-                    <div key={idx} className={styles.snapshotRow}>
-                      <div className={`${styles.rowIconBox} ${styles[`icon_${item.accent}`]}`}>
-                        <IconComp size={17} strokeWidth={2.1} />
-                      </div>
-                      <div className={styles.rowContent}>
-                        <span className={styles.rowLabel}>{item.label}</span>
-                        <div className={styles.rowValue}>{item.value}</div>
-                        <span className={styles.rowMeta}>{item.meta}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Footer Engineering Pillars */}
-              <div className={styles.snapshotFooter}>
-                <div className={styles.pillarsRow}>
-                  {engineeringPillars.map((pillar, idx) => (
-                    <span key={idx} className={styles.pillarTag}>
-                      {pillar}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href="#experience"
-                  className={styles.snapshotLink}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span>Full Track</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+          {/* Image — slide in from left */}
+          <div className={`${styles.imageWrapper} reveal-left`}>
+            <div className={styles.imageContainer}>
+              <img
+                src={personalInfo.profileImage}
+                alt={personalInfo.name}
+                className={styles.profileImage}
+                loading="lazy"
+              />
             </div>
+            <div className={styles.imageBgDecor} />
           </div>
 
           {/* Content — slide in from right */}
