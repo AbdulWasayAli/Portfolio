@@ -224,7 +224,11 @@ export default function Hero() {
             </div>
             <div className={styles.resumeModalBody}>
               <iframe
-                src={`${personalInfo.resumeUrl}#toolbar=1`}
+                src={
+                  typeof window !== 'undefined' && window.innerWidth <= 768
+                    ? '/resume.html'
+                    : `${personalInfo.resumeUrl}#toolbar=1`
+                }
                 title="Resume Preview"
                 className={styles.resumeIframe}
               />

@@ -746,6 +746,30 @@
     width: 155px;
     height: 155px;
   }
+
+  .resumeModalOverlay {
+    padding: 12px;
+  }
+
+  .resumeModalContent {
+    height: 88vh;
+    border-radius: 16px;
+  }
+
+  .resumeModalHeader {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .resumeModalTitle h3 {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  .resumeModalActions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
 }
 
 /* =====================================================
