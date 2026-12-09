@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { navLinks } from '../../data/portfolioData';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
@@ -88,7 +89,13 @@ export default function Navbar() {
                 onClick={() => handleNavClick(link.href)}
               >
                 <span>{link.name}</span>
-                {isActive && <span className={styles.activeLine} />}
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-line"
+                    className={styles.activeLine}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
               </button>
             );
           })}
