@@ -440,7 +440,7 @@
 }
 
 .heroImageContainer:hover {
-  transform: perspective(800px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateY(-5px);
+  transform: translateY(-5px);
   border-color: rgba(108, 99, 255, 0.5);
   box-shadow:
     0 30px 60px -12px rgba(0, 0, 0, 0.75),
