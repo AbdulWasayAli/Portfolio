@@ -154,7 +154,20 @@ export default function Hero() {
           </div>
 
           {/* Hero Image Side */}
-          <div className={styles.heroImageWrapper}>
+          <div
+            className={styles.heroImageWrapper}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width - 0.5;
+              const y = (e.clientY - rect.top) / rect.height - 0.5;
+              e.currentTarget.style.setProperty('--tilt-x', `${(x * 10).toFixed(2)}deg`);
+              e.currentTarget.style.setProperty('--tilt-y', `${(-y * 10).toFixed(2)}deg`);
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.setProperty('--tilt-x', '0deg');
+              e.currentTarget.style.setProperty('--tilt-y', '0deg');
+            }}
+          >
             <div className={styles.heroImageGlow} />
             <div className={styles.heroImageContainer}>
               <img
