@@ -464,15 +464,10 @@
    ===================================================== */
 .quickChips {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  padding: 8px 18px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  scrollbar-width: none;
-  /* Firefox */
-  -ms-overflow-style: none;
-  /* IE/Edge */
 }
 
 .quickChips::-webkit-scrollbar {
