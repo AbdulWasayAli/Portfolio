@@ -154,48 +154,43 @@ portfolio-react/
 ├── public/
 │   ├── images/
 │   │   ├── og-preview.jpg         # High-definition 1200x630 social preview card (WhatsApp/LinkedIn)
-│   │   ├── og-preview.webp        # Next-gen WebP social preview card
-│   │   ├── portfolio-preview.jpg  # Latest showcase banner screenshot
-│   │   ├── portfolio-preview.webp # Next-gen WebP showcase banner
-│   │   ├── blog-*.webp            # Next-gen 16:9 AI tooling article banners
-│   │   └── ...                    # Optimized WebP project screenshots & assets
-│   ├── favicon.svg                # Custom cyber SVG favicon
-│   ├── icons.svg                  # Vector SVG sprite sheet
+│   │   ├── theme_w_logo.png       # Brand favicon & PWA icon
+│   │   ├── 10pearls-logo.png      # Experience timeline company badge
+│   │   └── *.webp                 # Optimized WebP project screenshots & portrait
+│   ├── manifest.json              # PWA web app manifest
 │   ├── resume.pdf                 # Curriculum Vitae (PDF)
-│   └── Abdul_Wasay_Ali_Resume.pdf # Latest verified CV
+│   ├── robots.txt                 # Search engine crawler directives
+│   ├── sitemap.xml                # XML sitemap for SEO
+│   └── sw.js                      # Lightweight PWA service worker
 ├── src/
-│   ├── assets/                    # Static design vectors
 │   ├── components/
 │   │   ├── About/                 # Bio, achievements counter & profile visual
-│   │   ├── AtmosphericBackground/ # Luxury ambient glow spots & fine grid backdrop
-│   │   ├── Blog/                  # Horizontal carousel, cards & editorial article modal
-│   │   ├── Contact/               # Contact cards, form with EmailJS & animated vector modal
-│   │   ├── Experience/            # Educational background & timeline (Matric, Inter, Diploma)
+│   │   ├── AtmosphericBackground/ # Ambient glow spots & fine grid backdrop
+│   │   ├── Contact/               # Contact cards, form with EmailJS & animated modal
+│   │   ├── Experience/            # Work experience & educational timeline
 │   │   ├── FloatingControls/      # Quick WhatsApp & Connect morphing pill buttons + scroll-to-top
 │   │   ├── FloatingRobot/         # Interactive 3D companion & AI chat assistant
 │   │   ├── Footer/                # Social badges & quick navigation links
 │   │   ├── GitHubStats/           # Real-time GitHub contribution calendar & terminal
-│   │   ├── Hero/                  # Fluid typography headline, cyber status deck & CTAs
+│   │   ├── Hero/                  # Playfair Display italic headline, status deck, CV preview & CTAs
 │   │   ├── InteractiveBrandBanner/# Giant spotlight typography banner
-│   │   ├── Navbar/                # Jitter-style floating squircle navbar, drawer & cosmic theme toggle
+│   │   ├── Navbar/                # Floating squircle navbar with sliding active indicator & theme toggle
 │   │   ├── Projects/              # Project grid, filters & 3D tilt cards
 │   │   ├── Skills/                # Categorized skills matrix with tailored SVG badges
-│   │   └── SplashScreen/          # Initial branded loading intro screen
+│   │   └── SplashScreen/          # Initial branded loading intro screen (once per session)
 │   ├── context/
-│   │   └── ThemeContext.jsx       # Global dark/light theme state provider
+│   │   └── ThemeContext.jsx       # Global dark/light theme state provider (zero-lag switch)
 │   ├── data/
-│   │   ├── blogData.js            # Dedicated AI tools & career articles
 │   │   └── portfolioData.js       # Single Source of Truth (Bio, Skills, Projects, Contacts)
 │   ├── pages/
-│   │   ├── BlogDetail.jsx         # Individual blog case study view
-│   │   ├── ProjectDetail.jsx      # Dedicated project engineering case study page
+│   │   ├── ProjectDetail.jsx      # Project case study page with click-to-zoom lightbox
 │   │   └── NotFound.jsx           # 404 error page
 │   ├── styles/
-│   │   ├── globals.css            # CSS resets, utility animations & custom scrollbar
+│   │   ├── globals.css            # CSS resets, utility animations & scroll progress bar
 │   │   └── variables.css          # Color tokens, glassmorphic variables & theme radii
 │   ├── App.jsx                    # Application routes, layout & progress bar
 │   ├── main.jsx                   # React 19 entry point
-│   └── index.css                  # Base stylesheet
+│   └── index.css                  # Base stylesheet & instant theme-switch helper
 ├── api/
 │   └── chat.js                    # Vercel Serverless Function (Google Gemini AI)
 ├── EventEase_Video_Showcase_Guide.pdf # Project showcase guide reference
