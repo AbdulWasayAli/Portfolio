@@ -82,6 +82,32 @@ export default function ProjectDetail() {
             <ArrowLeft size={16} />
             <span>Back to Projects</span>
           </button>
+
+          <div className={styles.topMetaRight}>
+            <span className={styles.projectCounter}>
+              Project {String(projectIndex + 1).padStart(2, '0')} / {String(projectsData.length).padStart(2, '0')}
+            </span>
+            <div className={styles.topQuickNav}>
+              <button
+                onClick={() => prevProject && navigate(`/project/${prevProject.id}`)}
+                disabled={!prevProject}
+                className={styles.quickNavIconBtn}
+                title={prevProject ? `Previous: ${prevProject.title}` : 'First project'}
+                aria-label="Previous project"
+              >
+                <ArrowLeft size={14} />
+              </button>
+              <button
+                onClick={() => nextProject && navigate(`/project/${nextProject.id}`)}
+                disabled={!nextProject}
+                className={styles.quickNavIconBtn}
+                title={nextProject ? `Next: ${nextProject.title}` : 'Last project'}
+                aria-label="Next project"
+              >
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
         </div>
       </nav>
 

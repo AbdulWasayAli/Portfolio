@@ -771,3 +771,60 @@
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
   cursor: default;
 }
+
+/* Top Bar Right: Project Counter & Quick Nav */
+.topMetaRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.projectCounter {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.topQuickNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quickNavIconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quickNavIconBtn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+
+.quickNavIconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+:global([data-theme="light"]) .projectCounter {
+  color: #64748b;
+}
+
+:global([data-theme="light"]) .quickNavIconBtn {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
