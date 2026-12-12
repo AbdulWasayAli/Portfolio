@@ -4,7 +4,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
-## Live Demo & Repository
+## 🌐 Live Demo & Repository
 - **Live Website:** [https://abdulwasayali.vercel.app/](https://abdulwasayali.vercel.app/)
 - **GitHub Repository:** [https://github.com/AbdulWasayAli/Portfolio](https://github.com/AbdulWasayAli/Portfolio)
 - **Developer:** Abdul Wasay Ali ([@AbdulWasayAli](https://github.com/AbdulWasayAli))
@@ -16,7 +16,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
-## Key Features & Component Engineering
+## ⚡ Key Features & Component Engineering
 
 ### 1. Smart Auto-Hide Floating Squircle Navigation (`Navbar`)
 - Floating capsule navigation bar (`border-radius: 20px`, `min-height: 76px`, `max-width: 1280px`).
@@ -83,7 +83,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
-## Complete Tech Stack & Dependencies
+## 🛠️ Complete Tech Stack & Dependencies
 
 ### Dependencies (`package.json`)
 | Package | Version | Purpose |
@@ -107,7 +107,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
-## Projects Featured in Portfolio
+## 💼 Projects Featured in Portfolio
 
 All projects are loaded directly from `src/data/portfolioData.js` and link to dedicated case study pages:
 
@@ -147,7 +147,7 @@ All projects are loaded directly from `src/data/portfolioData.js` and link to de
 
 ---
 
-## Project Architecture & Directory Structure
+## 📐 Project Architecture & Directory Structure
 
 ```bash
 portfolio-react/
@@ -202,7 +202,7 @@ portfolio-react/
 
 ---
 
-## Getting Started (Run Locally)
+## ⚙️ Getting Started (Run Locally)
 
 ### 1. Prerequisites
 - **Node.js**: `v18.0.0` or higher
@@ -239,7 +239,7 @@ npm run lint
 
 ---
 
-## Contact & Connect
+## 📬 Contact & Connect
 
 - **Developer:** Abdul Wasay Ali
 - **Email:** [wasay3105@gmail.com](mailto:wasay3105@gmail.com)
