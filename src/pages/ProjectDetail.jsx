@@ -94,8 +94,6 @@ export default function ProjectDetail() {
               {getCategoryIcon(project.category)}
               <span>{project.category.toUpperCase()}</span>
             </span>
-            <span className={styles.badgeDivider}>•</span>
-            <span className={styles.roleTag}>Architected & Developed by Abdul Wasay Ali</span>
           </div>
 
           <h1 className={styles.projectHeroTitle}>{project.title}</h1>
