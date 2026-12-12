@@ -264,20 +264,101 @@
 
 /* Desktop web frames vs Mobile screenshots */
 .mediaFrame[data-category="mobile"] {
-  max-height: 560px;
-  padding: 30px;
+  max-height: 600px;
+  padding: 36px 30px;
   background: radial-gradient(circle at 50% 40%, #1a1638 0%, #0b0917 100%);
 }
 
+.phoneDeviceBezel {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 10px;
+  border-radius: 28px;
+  background: #090d16;
+  border: 2px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.phoneNotch {
+  width: 58px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  margin-bottom: 10px;
+}
+
 .mediaFrame[data-category="mobile"] .showcaseImage {
-  max-height: 500px;
+  max-height: 480px;
   width: auto;
-  border-radius: 14px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  border-radius: 18px;
+  box-shadow: none;
 }
 
 .mediaFrame:not([data-category="mobile"]) {
-  max-height: 520px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.browserTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 12px;
+}
+
+.browserDots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 54px;
+}
+
+.browserDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.88;
+}
+
+.dotClose {
+  background: #ff5f56;
+}
+
+.dotMin {
+  background: #ffbd2e;
+}
+
+.dotMax {
+  background: #27c93f;
+}
+
+.browserUrlPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browserBarSpacer {
+  min-width: 54px;
 }
 
 .showcaseImage {
@@ -620,6 +701,21 @@
   background: #ffffff;
   border-color: rgba(15, 23, 42, 0.1);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="light"]) .browserTopBar {
+  background: #f1f5f9;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .browserUrlPill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #475569;
+}
+
+:global([data-theme="light"]) .mediaFrame[data-category="mobile"] {
+  background: radial-gradient(circle at 50% 40%, #eef2ff 0%, #e2e8f0 100%);
 }
 
 :global([data-theme="light"]) .bentoCard {

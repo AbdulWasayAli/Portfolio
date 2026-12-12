@@ -11,7 +11,8 @@ import {
   Sparkles,
   Smartphone,
   Globe,
-  Palette
+  Palette,
+  Lock
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import styles from './ProjectDetail.module.css';
@@ -32,7 +33,18 @@ export default function ProjectDetail() {
   }, [id]);
 
   if (!project) {
-    return (
+    const displayUrl = (() => {
+    if (project.live && project.live !== '#') {
+      try {
+        return new URL(project.live).hostname.replace(/^www\./, '');
+      } catch {
+        return project.live;
+      }
+    }
+    return `${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.app`;
+  })();
+
+  return (
       <div className={styles.notFoundWrapper}>
         <div className={styles.notFoundCard}>
           <h2>Project Not Found</h2>
@@ -68,6 +80,17 @@ export default function ProjectDetail() {
         return <Palette size={14} />;
     }
   };
+
+  const displayUrl = (() => {
+    if (project.live && project.live !== '#') {
+      try {
+        return new URL(project.live).hostname.replace(/^www\./, '');
+      } catch {
+        return project.live;
+      }
+    }
+    return `${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.app`;
+  })();
 
   return (
     <div className={styles.pageContainer}>
@@ -152,12 +175,38 @@ export default function ProjectDetail() {
         {/* High-Definition Media Showcase Stage */}
         <section className={styles.showcaseStage}>
           <div className={styles.mediaFrame} data-category={project.category}>
+            {project.category !== 'mobile' && (
+              <div className={styles.browserTopBar}>
+                <div className={styles.browserDots}>
+                  <span className={`${styles.browserDot} ${styles.dotClose}`} />
+                  <span className={`${styles.browserDot} ${styles.dotMin}`} />
+                  <span className={`${styles.browserDot} ${styles.dotMax}`} />
+                </div>
+                <div className={styles.browserUrlPill}>
+                  <Lock size={11} />
+                  <span>{displayUrl}</span>
+                </div>
+                <div className={styles.browserBarSpacer} />
+              </div>
+            )}
+
             {project.image ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className={styles.showcaseImage}
-              />
+              project.category === 'mobile' ? (
+                <div className={styles.phoneDeviceBezel}>
+                  <div className={styles.phoneNotch} />
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className={styles.showcaseImage}
+                  />
+                </div>
+              ) : (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className={styles.showcaseImage}
+                />
+              )
             ) : (
               <div className={styles.placeholderMedia}>
                 <Sparkles size={36} />
