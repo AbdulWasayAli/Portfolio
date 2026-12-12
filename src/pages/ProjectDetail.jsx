@@ -22,6 +22,8 @@ import {
   Code2,
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import AtmosphericBackground from '../components/AtmosphericBackground/AtmosphericBackground';
+import Logo from '../components/Navbar/Logo';
 import styles from './ProjectDetail.module.css';
 
 const categoryMeta = {
@@ -106,9 +108,14 @@ export default function ProjectDetail() {
 
   return (
     <div className={styles.pageContainer}>
+      <AtmosphericBackground />
+
       {/* Top navigation */}
       <nav className={styles.topNavigation}>
         <div className={styles.navInner}>
+          <Link to="/" className={styles.brandLink} aria-label="Go to homepage">
+            <Logo />
+          </Link>
           <button onClick={() => navigate('/#projects')} className={styles.backNavBtn}>
             <ArrowLeft size={16} />
             <span>Back to Projects</span>
@@ -370,26 +377,18 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        {/* Previous / Next project pagination */}
+        {/* Previous / Next project navigation */}
         <footer className={styles.projectFooterNav}>
           {prevProject ? (
             <button
               onClick={() => navigate(`/project/${prevProject.id}`)}
               className={`${styles.navProjectCard} ${styles.prevCard}`}
             >
-              <ArrowLeft size={20} className={styles.navArrow} />
-              {prevProject.image && (
-                <img
-                  src={prevProject.image}
-                  alt=""
-                  className={styles.navThumb}
-                  aria-hidden="true"
-                />
-              )}
-              <div className={styles.navInfo}>
+              <ArrowLeft size={18} className={styles.navArrow} />
+              <span className={styles.navInfo}>
                 <span className={styles.navSub}>Previous Project</span>
                 <span className={styles.navTitle}>{prevProject.title}</span>
-              </div>
+              </span>
             </button>
           ) : (
             <div className={styles.navSpacer} />
@@ -400,19 +399,11 @@ export default function ProjectDetail() {
               onClick={() => navigate(`/project/${nextProject.id}`)}
               className={`${styles.navProjectCard} ${styles.nextCard}`}
             >
-              <div className={styles.navInfo}>
+              <span className={styles.navInfo}>
                 <span className={styles.navSub}>Next Project</span>
                 <span className={styles.navTitle}>{nextProject.title}</span>
-              </div>
-              {nextProject.image && (
-                <img
-                  src={nextProject.image}
-                  alt=""
-                  className={styles.navThumb}
-                  aria-hidden="true"
-                />
-              )}
-              <ArrowRight size={20} className={styles.navArrow} />
+              </span>
+              <ArrowRight size={18} className={styles.navArrow} />
             </button>
           ) : (
             <div className={styles.navSpacer} />
