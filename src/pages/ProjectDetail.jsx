@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -21,12 +22,10 @@ import {
   Target,
   Lightbulb,
   TrendingUp,
-  Share2,
   Check,
   Code2,
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
-import ThemeToggle from '../components/Navbar/ThemeToggle';
 import styles from './ProjectDetail.module.css';
 
 const categoryMeta = {
@@ -70,12 +69,10 @@ export default function ProjectDetail() {
       : null;
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setLightboxOpen(false);
-    setCopied(false);
   }, [id]);
 
   useEffect(() => {
@@ -134,16 +131,6 @@ export default function ProjectDetail() {
     { icon: Clock, label: 'Duration', value: project.duration || '—' },
   ];
 
-  const handleShare = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
     <div className={styles.pageContainer}>
       {/* Ambient background glows */}
@@ -157,18 +144,6 @@ export default function ProjectDetail() {
             <ArrowLeft size={16} />
             <span>Back to Projects</span>
           </button>
-          <div className={styles.navRightActions}>
-            <button
-              type="button"
-              onClick={handleShare}
-              className={styles.shareBtn}
-              aria-label="Copy project link"
-            >
-              {copied ? <Check size={15} /> : <Share2 size={15} />}
-              <span>{copied ? 'Copied!' : 'Share'}</span>
-            </button>
-            <ThemeToggle />
-          </div>
         </div>
       </nav>
 
@@ -308,35 +283,38 @@ export default function ProjectDetail() {
           </div>
         </motion.section>
 
-        {/* Full-screen image lightbox */}
-        {lightboxOpen && project.image && (
-          <div
-            className={styles.lightboxOverlay}
-            onClick={() => setLightboxOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${project.title} full preview`}
-          >
-            <button
-              className={styles.lightboxCloseBtn}
+        {/* Full-screen image lightbox (rendered on body to stay above the navbar) */}
+        {lightboxOpen &&
+          project.image &&
+          createPortal(
+            <div
+              className={styles.lightboxOverlay}
               onClick={() => setLightboxOpen(false)}
-              aria-label="Close preview"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${project.title} full preview`}
             >
-              <X size={20} />
-            </button>
-            <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
-              <img
-                src={project.image}
-                alt={project.title}
-                className={styles.lightboxImage}
-              />
-              <div className={styles.lightboxCaption}>
-                <span>{project.title}</span>
-                <span className={styles.lightboxHint}>Esc to close</span>
+              <button
+                className={styles.lightboxCloseBtn}
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close preview"
+              >
+                <X size={20} />
+              </button>
+              <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className={styles.lightboxImage}
+                />
+                <div className={styles.lightboxCaption}>
+                  <span>{project.title}</span>
+                  <span className={styles.lightboxHint}>Esc to close</span>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body
+          )}
 
         {/* Case study content */}
         <div className={styles.contentLayout}>
@@ -467,15 +445,6 @@ export default function ProjectDetail() {
                   {status}
                 </span>
               </div>
-
-              <button
-                type="button"
-                className={styles.shareButton}
-                onClick={handleShare}
-              >
-                {copied ? <Check size={15} /> : <Share2 size={15} />}
-                {copied ? 'Link copied!' : 'Share this project'}
-              </button>
             </motion.div>
           </aside>
         </div>

@@ -96,34 +96,6 @@
   transform: translateX(-2px);
 }
 
-.navRightActions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.shareBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c5c2de;
-  padding: 8px 15px;
-  border-radius: 12px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.shareBtn:hover {
-  background: rgba(0, 229, 255, 0.12);
-  border-color: rgba(0, 229, 255, 0.4);
-  color: #00e5ff;
-}
-
 /* ========================================================================= */
 /* MAIN CONTENT                                                              */
 /* ========================================================================= */
@@ -856,29 +828,6 @@
   gap: 10px;
 }
 
-.shareButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 11px 16px;
-  border-radius: 12px;
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.32);
-  color: #00e5ff;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.shareButton:hover {
-  background: rgba(0, 229, 255, 0.18);
-  border-color: rgba(0, 229, 255, 0.5);
-  transform: translateY(-1px);
-}
-
 /* ========================================================================= */
 /* PREV / NEXT PAGINATION                                                    */
 /* ========================================================================= */
@@ -987,29 +936,52 @@
 .lightboxOverlay {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  background: rgba(2, 6, 23, 0.92);
+  z-index: 100000;
+  background: rgba(2, 6, 23, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 32px 24px;
   cursor: zoom-out;
+  animation: lightboxFade 0.2s ease both;
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .lightboxInner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   max-width: 94vw;
   max-height: 90vh;
   cursor: default;
+  animation: lightboxPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lightboxPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .lightboxCloseBtn {
   position: fixed;
+  z-index: 2;
   top: 20px;
   right: 24px;
   width: 42px;
@@ -1032,9 +1004,10 @@
 
 .lightboxImage {
   max-width: 92vw;
-  max-height: 80vh;
+  max-height: 78vh;
   object-fit: contain;
   border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
   cursor: default;
 }
@@ -1127,12 +1100,6 @@
   background: rgba(56, 189, 248, 0.12);
   border-color: rgba(56, 189, 248, 0.4);
   color: #0f172a;
-}
-
-:global([data-theme="light"]) .shareBtn {
-  background: rgba(15, 23, 42, 0.04);
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #475569;
 }
 
 :global([data-theme="light"]) .projectHeroTitle {
@@ -1270,12 +1237,6 @@
   background: #e2e8f0;
 }
 
-:global([data-theme="light"]) .shareButton {
-  background: rgba(0, 229, 255, 0.08);
-  border-color: rgba(0, 150, 199, 0.28);
-  color: #0e7490;
-}
-
 :global([data-theme="light"]) .projectFooterNav {
   border-top-color: rgba(15, 23, 42, 0.1);
 }
@@ -1330,8 +1291,7 @@
   }
 
   .sideTitle,
-  .sideStatusRow,
-  .shareButton {
+  .sideStatusRow {
     grid-column: 1 / -1;
   }
 }
@@ -1458,5 +1418,10 @@
   .storyCard,
   .sectionCard {
     transition: none !important;
+  }
+
+  .lightboxOverlay,
+  .lightboxInner {
+    animation: none !important;
   }
 }
