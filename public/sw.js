@@ -1,7 +1,6 @@
 // Lightweight Service Worker for Progressive Web App (PWA) installation
-const CACHE_NAME = 'wasay-portfolio-v1';
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 

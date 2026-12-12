@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Mail, FileText, MessageSquare, Send, CheckCircle2, Sparkles, X, AlertCircle, Copy, Check } from 'lucide-react';
+import { User, Mail, FileText, MessageSquare, Send, X, AlertCircle, Copy, Check } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { personalInfo } from '../../data/portfolioData';
 import styles from './Contact.module.css';

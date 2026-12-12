@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowLeft, Sparkles, Compass } from 'lucide-react';
+import { ArrowLeft, Sparkles } from 'lucide-react';
 import './NotFound.css';
 
 const NotFound = () => {
