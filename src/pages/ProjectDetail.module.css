@@ -30,16 +30,11 @@
 /* TOP NAVIGATION */
 /* ========================================================================= */
 .topNavigation {
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 100;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(10, 8, 23, 0.78);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 24px;
+  background: transparent;
+  border-bottom: none;
+  padding: 20px 24px 8px;
 }
 
 .navInner {
@@ -606,8 +601,8 @@
 }
 
 :global([data-theme="light"]) .topNavigation {
-  background: rgba(255, 255, 255, 0.85);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
+  background: transparent;
+  border-bottom: none;
 }
 
 :global([data-theme="light"]) .backNavBtn {
