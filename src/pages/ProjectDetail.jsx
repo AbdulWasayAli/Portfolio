@@ -108,14 +108,6 @@ export default function ProjectDetail() {
   const hasGithub = project.github && project.github !== '#';
   const hasLive = project.live && project.live !== '#';
 
-  const slug = project.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-  const domain = hasLive
-    ? project.live.replace(/^https?:\/\//, '').replace(/\/$/, '')
-    : `abdulwasayali.dev/projects/${slug}`;
-
   const facts = [
     { icon: Calendar, label: 'Year', value: project.year || '2025' },
     { icon: User, label: 'Role', value: project.role || 'Developer' },
@@ -234,18 +226,6 @@ export default function ProjectDetail() {
                 </div>
               ) : (
                 <div className={styles.browserWindow}>
-                  <div className={styles.browserChrome}>
-                    <div className={styles.browserDots} aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div className={styles.browserAddress}>
-                      <Globe size={11} />
-                      <span>{domain}</span>
-                    </div>
-                    <span className={styles.browserSpacer} aria-hidden="true" />
-                  </div>
                   <div className={styles.browserViewport}>
                     <img
                       src={project.image}

@@ -293,68 +293,6 @@
     0 0 90px -18px rgba(56, 189, 248, 0.34);
 }
 
-.browserChrome {
-  height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 16px;
-  background: linear-gradient(180deg, #161d2e 0%, #0f1521 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.browserDots {
-  display: flex;
-  gap: 7px;
-  flex-shrink: 0;
-}
-
-.browserDots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.4);
-}
-
-.browserDots span:nth-child(1) {
-  background: #ff5f57;
-}
-
-.browserDots span:nth-child(2) {
-  background: #febc2e;
-}
-
-.browserDots span:nth-child(3) {
-  background: #28c840;
-}
-
-.browserAddress {
-  flex: 1;
-  max-width: 420px;
-  margin: 0 auto;
-  height: 24px;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #98a2b8;
-  font-size: 0.7rem;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.browserAddress span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.browserSpacer {
-  flex: 0 0 52px;
-}
-
 .browserViewport {
   aspect-ratio: 2.2 / 1;
   overflow: hidden;
@@ -1089,17 +1027,6 @@
     0 0 60px -30px rgba(56, 189, 248, 0.4);
 }
 
-:global([data-theme="light"]) .browserChrome {
-  background: linear-gradient(180deg, #f1f5f9 0%, #e8edf5 100%);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .browserAddress {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.08);
-  color: #64748b;
-}
-
 :global([data-theme="light"]) .browserViewport {
   background: #eef2f7;
 }
@@ -1287,19 +1214,6 @@
 
   .storyCard {
     padding: 22px;
-  }
-
-  .browserChrome {
-    gap: 8px;
-    padding: 0 10px;
-  }
-
-  .browserAddress {
-    max-width: none;
-  }
-
-  .browserSpacer {
-    flex: 0 0 44px;
   }
 
   .browserViewport {
