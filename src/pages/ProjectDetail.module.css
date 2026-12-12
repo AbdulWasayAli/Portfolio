@@ -5,8 +5,8 @@
 .pageContainer {
   /* Dark theme tokens (default) */
   --pd-bg: #0a0d14;
-  --pd-surface: #10141d;
-  --pd-surface-soft: #151b26;
+  --pd-surface: #11161f;
+  --pd-surface-soft: #171d29;
   --pd-border: rgba(255, 255, 255, 0.08);
   --pd-border-strong: rgba(255, 255, 255, 0.16);
   --pd-text: #f2f5fa;
@@ -21,9 +21,14 @@
   --pd-nav-bg: rgba(10, 13, 20, 0.78);
   --pd-viewport-bg: #0b0f17;
   --pd-shadow: 0 26px 60px -32px rgba(0, 0, 0, 0.9);
+  --pd-glow: rgba(72, 112, 224, 0.17);
+  --pd-card-sheen: rgba(255, 255, 255, 0.035);
+  --pd-card-shadow: 0 22px 44px -40px rgba(0, 0, 0, 0.95);
 
   min-height: 100vh;
-  background: var(--pd-bg);
+  background:
+    radial-gradient(1100px 440px at 50% -170px, var(--pd-glow) 0%, transparent 72%),
+    var(--pd-bg);
   color: var(--pd-text);
   position: relative;
   overflow: hidden; /* fallback */
@@ -49,6 +54,9 @@
   --pd-nav-bg: rgba(246, 247, 250, 0.82);
   --pd-viewport-bg: #eef1f6;
   --pd-shadow: 0 24px 56px -34px rgba(15, 23, 42, 0.32);
+  --pd-glow: rgba(37, 99, 235, 0.07);
+  --pd-card-sheen: rgba(255, 255, 255, 0.9);
+  --pd-card-shadow: 0 18px 40px -34px rgba(15, 23, 42, 0.22);
 }
 
 /* ========================================================================= */
@@ -88,13 +96,25 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.backNavBtn svg {
+  transition: transform 0.22s ease;
 }
 
 .backNavBtn:hover {
-  border-color: var(--pd-accent-border);
+  background: var(--pd-surface-soft);
+  border-color: var(--pd-border-strong);
   color: var(--pd-text);
-  transform: translateX(-2px);
+}
+
+.backNavBtn:hover svg {
+  transform: translateX(-3px);
+}
+
+.backNavBtn:active {
+  background: var(--pd-surface);
 }
 
 /* ========================================================================= */
@@ -117,6 +137,14 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  position: relative;
+}
+
+.caseStudyHero::after {
+  content: '';
+  height: 1px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, var(--pd-border-strong) 0%, transparent 72%);
 }
 
 .metaBadgeRow {
@@ -385,13 +413,16 @@
   gap: 20px;
   padding: 30px;
   border-radius: 16px;
-  background: var(--pd-surface);
+  background: linear-gradient(180deg, var(--pd-card-sheen) 0%, transparent 55%),
+    var(--pd-surface);
   border: 1px solid var(--pd-border);
-  transition: border-color 0.3s ease;
+  box-shadow: var(--pd-card-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .sectionCard:hover {
   border-color: var(--pd-border-strong);
+  box-shadow: var(--pd-card-shadow), 0 0 0 1px var(--pd-accent-soft);
 }
 
 .sectionHeading {
@@ -419,7 +450,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.1px;
-  color: var(--pd-text-dim);
+  color: var(--pd-accent);
 }
 
 .sectionTitle {
@@ -450,14 +481,17 @@
   gap: 9px;
   padding: 28px;
   border-radius: 16px;
-  background: var(--pd-surface);
+  background: linear-gradient(180deg, var(--pd-card-sheen) 0%, transparent 55%),
+    var(--pd-surface);
   border: 1px solid var(--pd-border);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--pd-card-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .storyCard:hover {
   transform: translateY(-3px);
   border-color: var(--pd-border-strong);
+  box-shadow: var(--pd-card-shadow), 0 0 0 1px var(--pd-accent-soft);
 }
 
 .storyIcon {
@@ -510,6 +544,11 @@
   font-size: 0.94rem;
   line-height: 1.55;
   color: var(--pd-text-soft);
+  transition: border-color 0.22s ease;
+}
+
+.featureItem:hover {
+  border-color: var(--pd-accent-border);
 }
 
 .bulletCheck {
@@ -561,6 +600,11 @@
   border-radius: 12px;
   background: var(--pd-surface-soft);
   border: 1px solid var(--pd-border);
+  transition: border-color 0.22s ease;
+}
+
+.outcomeItem:hover {
+  border-color: var(--pd-accent-border);
 }
 
 .outcomeIndex {
@@ -588,10 +632,10 @@
 /* ========================================================================= */
 
 .projectFooterNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
   padding-top: 34px;
   border-top: 1px solid var(--pd-border);
 }
@@ -599,21 +643,25 @@
 .navProjectCard {
   display: flex;
   align-items: center;
-  gap: 14px;
-  max-width: 48%;
+  gap: 12px;
+  width: 100%;
+  min-height: 86px;
   padding: 14px 18px;
   border-radius: 14px;
-  background: var(--pd-surface);
+  background: linear-gradient(180deg, var(--pd-card-sheen) 0%, transparent 60%),
+    var(--pd-surface);
   border: 1px solid var(--pd-border);
   color: var(--pd-text);
   cursor: pointer;
   text-align: left;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .navProjectCard:hover {
   border-color: var(--pd-accent-border);
   transform: translateY(-2px);
+  box-shadow: var(--pd-card-shadow);
 }
 
 .prevCard {
@@ -621,7 +669,8 @@
 }
 
 .nextCard {
-  margin-left: auto;
+  justify-content: flex-end;
+  text-align: right;
 }
 
 .nextCard .navInfo {
@@ -629,17 +678,18 @@
 }
 
 .navThumb {
-  width: 66px;
-  height: 48px;
+  width: 60px;
+  height: 44px;
   object-fit: cover;
   object-position: top center;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid var(--pd-border);
   flex-shrink: 0;
 }
 
 .navInfo {
   min-width: 0;
+  flex: 1;
 }
 
 .navSub {
@@ -654,10 +704,10 @@
 .navTitle {
   display: block;
   margin-top: 2px;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--pd-text);
-  max-width: 240px;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -919,21 +969,11 @@
   }
 
   .projectFooterNav {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .navProjectCard {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .nextCard {
-    margin-left: 0;
+    grid-template-columns: 1fr;
   }
 
   .navTitle {
-    max-width: none;
+    max-width: 100%;
   }
 }
 

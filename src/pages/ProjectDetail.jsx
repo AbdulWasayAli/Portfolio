@@ -272,7 +272,7 @@ export default function ProjectDetail() {
           <motion.section className={styles.sectionCard} {...fadeUp}>
             <SectionHeading
               icon={Layers}
-              eyebrow="Executive Summary"
+              eyebrow="01 · Executive Summary"
               title="Project Overview & Problem Statement"
             />
             <p className={styles.bodyText}>
@@ -314,7 +314,7 @@ export default function ProjectDetail() {
             <motion.section className={styles.sectionCard} {...fadeUp}>
               <SectionHeading
                 icon={CheckCircle2}
-                eyebrow="Product Capabilities"
+                eyebrow="02 · Product Capabilities"
                 title="Key Features & Engineering Deliverables"
               />
               <ul className={styles.featuresList}>
@@ -334,7 +334,7 @@ export default function ProjectDetail() {
             <motion.section className={styles.sectionCard} {...fadeUp}>
               <SectionHeading
                 icon={Cpu}
-                eyebrow="Under The Hood"
+                eyebrow="03 · Under The Hood"
                 title="Architecture & Tech Stack"
               />
               <p className={styles.bodyText}>{project.architecture}</p>
@@ -353,7 +353,7 @@ export default function ProjectDetail() {
             <motion.section className={styles.sectionCard} {...fadeUp}>
               <SectionHeading
                 icon={TrendingUp}
-                eyebrow="Outcome & Impact"
+                eyebrow="04 · Outcome & Impact"
                 title="What This Project Delivered"
               />
               <div className={styles.outcomeList}>
