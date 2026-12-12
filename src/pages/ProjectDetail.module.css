@@ -68,14 +68,6 @@
   transform: translateX(-2px);
 }
 
-.backNavBtn:hover {
-  background: rgba(108, 99, 255, 0.18);
-  border-color: rgba(108, 99, 255, 0.5);
-  color: #ffffff;
-  transform: translateX(-3px);
-  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.25);
-}
-
 .navRightActions {
   display: flex;
   align-items: center;
