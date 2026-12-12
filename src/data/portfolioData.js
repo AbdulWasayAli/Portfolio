@@ -154,6 +154,20 @@ export const projectsData = [
       "Responsive watch showcase website built with modern design principles, featuring product displays and smooth animations.",
     overview:
       "A high-end luxury timepiece showcase designed to provide an immersive retail experience. Focused on micro-interactions, responsive fluid grids, and sleek aesthetic visuals tailored for premium horology collectors.",
+    year: "2024",
+    role: "Frontend Developer",
+    platform: "Web",
+    status: "Completed",
+    duration: "2 weeks",
+    challenge:
+      "Luxury timepieces demand a shopping experience that feels as premium as the product — without heavy libraries slowing the page down.",
+    solution:
+      "Built a lightweight showcase with a fluid Bootstrap grid, cinematic product imagery, and CSS-only micro-interactions that load instantly.",
+    outcome: [
+      "Fully responsive product showcase across every breakpoint",
+      "Smooth hover and reveal interactions with zero JS overhead",
+      "Production-ready semantic markup and optimized image delivery",
+    ],
     image: "/images/watch.webp",
     category: "design",
     tags: ["HTML", "CSS", "Bootstrap"],
@@ -175,6 +189,20 @@ export const projectsData = [
       "A responsive tourism and cultural exploration website showcasing heritage landmarks categorized across regional zones with immersive visual layouts and modern typography.",
     overview:
       "An educational and tourism discovery portal dedicated to preserving and celebrating cultural heritage monuments. Features regional filtering, historical timelines, and curated architectural photo galleries.",
+    year: "2024",
+    role: "Frontend Developer",
+    platform: "Web",
+    status: "Live",
+    duration: "3 weeks",
+    challenge:
+      "Heritage content is scattered and text-heavy, making it difficult for travelers to discover landmarks by region.",
+    solution:
+      "Designed a visual-first tourism portal where visitors filter landmarks by province, browse curated galleries, and read concise historical summaries.",
+    outcome: [
+      "Interactive regional taxonomy for faster landmark discovery",
+      "Optimized galleries with lazy-loaded imagery",
+      "Cross-browser, fully responsive travel guide",
+    ],
     image: "/images/historical.webp",
     category: "design",
     tags: ["HTML5", "CSS3", "Bootstrap", "Responsive Design"],
@@ -196,6 +224,20 @@ export const projectsData = [
       "Interactive front-end e-commerce web app featuring category-based product browsing, dynamic cart management, form validation checkout, PDF bill generation, and responsive AOS animations.",
     overview:
       "A feature-rich electronics e-commerce web application engineered with Vanilla JavaScript. Provides real-time cart state management, checkout validation, and client-side printable PDF invoices without requiring heavy frameworks.",
+    year: "2025",
+    role: "Frontend Developer",
+    platform: "Web",
+    status: "Live",
+    duration: "4 weeks",
+    challenge:
+      "Small electronics retailers need a complete cart and checkout flow without the cost of maintaining a backend.",
+    solution:
+      "Engineered a client-side commerce experience with persistent cart state, category filtering, checkout validation, and automated PDF invoices.",
+    outcome: [
+      "Cart state persists across reloads with LocalStorage",
+      "Automated client-side PDF invoice generation",
+      "Accessible validation feedback during checkout",
+    ],
     image: "/images/eletronic.webp",
     category: "design",
     tags: ["JavaScript", "HTML5", "CSS3", "Bootstrap", "AOS", "Client-Side Cart"],
@@ -218,6 +260,20 @@ export const projectsData = [
       "Full-stack logistics and shipment management platform built with PHP & MySQL. Features end-to-end parcel tracking, multi-branch agent workflows, customer consignment management, and secure role-based portals.",
     overview:
       "A comprehensive enterprise shipment dispatch and logistics automation platform. Connects branch operators, delivery riders, and recipients through centralized parcel tracking, barcode tracking numbers, and automated status milestones.",
+    year: "2025",
+    role: "Full-Stack Developer",
+    platform: "Web",
+    status: "Completed",
+    duration: "6 weeks",
+    challenge:
+      "Branch operators, riders, and recipients all needed one shared source of truth for parcel status.",
+    solution:
+      "Built a PHP and MySQL logistics platform with role-based portals, unique tracking numbers, and automated status milestones.",
+    outcome: [
+      "Role-based access for admins, agents, and riders",
+      "Trackable consignments with branch-to-branch manifests",
+      "Analytics tracking on-time delivery performance",
+    ],
     image: "/images/courier.webp",
     category: "development",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap", "CRUD"],
@@ -240,6 +296,20 @@ export const projectsData = [
       "Enterprise greeting card web app built with ASP.NET Core MVC & EF Core. Features automated SMTP email delivery, Pro subscription tiers, role-based auth, and an analytics-driven admin reporting dashboard.",
     overview:
       "An automated digital greeting and card customization engine. Users can personalize cards for holidays and milestones, schedule delivery dates in advance, and deliver them directly to recipients via high-reliability SMTP mailing queues.",
+    year: "2025",
+    role: "Full-Stack Developer",
+    platform: "Web",
+    status: "Live",
+    duration: "8 weeks",
+    challenge:
+      "Sending personalized greetings at the right moment is easy to forget and hard to automate reliably.",
+    solution:
+      "Created an ASP.NET Core platform with card personalization, scheduled SMTP delivery, Pro memberships, and an analytics dashboard.",
+    outcome: [
+      "Automated scheduled card delivery",
+      "Identity-based roles and membership management",
+      "Delivery analytics for administrators",
+    ],
     image: "/images/E-Greetings.webp",
     category: "development",
     tags: ["ASP.NET Core", "C#", "EF Core", "SQL Server", "SMTP"],
@@ -262,6 +332,20 @@ export const projectsData = [
       "Full-featured event management mobile app built with Flutter and Firebase, delivering an end-to-end event lifecycle for Attendees, Organizers, and Administrators.",
     overview:
       "A cross-platform mobile application designed to simplify event hosting and ticketing. From discovering local hackathons and workshops to live attendee check-in and QR ticket validation, EventEase manages the entire event journey.",
+    year: "2025",
+    role: "Flutter Developer",
+    platform: "iOS & Android",
+    status: "Completed",
+    duration: "6 weeks",
+    challenge:
+      "Organizers juggle discovery, ticketing, and on-site check-in across disconnected tools.",
+    solution:
+      "Delivered a Flutter app with multi-role auth, real-time event discovery, QR ticketing, and push notifications.",
+    outcome: [
+      "End-to-end event lifecycle in a single app",
+      "QR tickets for fast on-site check-in",
+      "Real-time attendee rosters on Cloud Firestore",
+    ],
     image: "/images/mobile1.webp",
     category: "mobile",
     tags: ["Flutter", "Dart", "Firebase", "Role-Based Auth"],
@@ -284,6 +368,20 @@ export const projectsData = [
       "A Flutter currency companion offering real-time exchange rates, instant conversion, rate alerts, market news, and user accounts in a sleek gold-themed UI with dark mode.",
     overview:
       "A sleek fintech mobile application providing travelers, traders, and businesses with instant currency conversion, historical rate trend charts, and customizable rate alerts in an ultra-luxurious gold and dark glass UI.",
+    year: "2025",
+    role: "Flutter Developer",
+    platform: "iOS & Android",
+    status: "Completed",
+    duration: "4 weeks",
+    challenge:
+      "Travelers need fast, offline-friendly currency conversion without the clutter of heavy finance apps.",
+    solution:
+      "Built a gold-themed Flutter tracker with live rates, cached offline conversion, threshold alerts, and historical charts.",
+    outcome: [
+      "Live exchange rates for 160+ currencies",
+      "Offline conversion with cached benchmark rates",
+      "Custom alerts for favorable rate spikes",
+    ],
     image: "/images/mobile2.webp",
     category: "mobile",
     tags: ["Flutter", "Dart", "REST API", "State Management"],
