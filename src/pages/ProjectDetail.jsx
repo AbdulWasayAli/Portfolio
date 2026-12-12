@@ -15,10 +15,6 @@ import {
   Palette,
   X,
   Maximize2,
-  Calendar,
-  User,
-  Monitor,
-  Clock,
   Target,
   Lightbulb,
   TrendingUp,
@@ -108,19 +104,8 @@ export default function ProjectDetail() {
   const hasGithub = project.github && project.github !== '#';
   const hasLive = project.live && project.live !== '#';
 
-  const facts = [
-    { icon: Calendar, label: 'Year', value: project.year || '2025' },
-    { icon: User, label: 'Role', value: project.role || 'Developer' },
-    { icon: Monitor, label: 'Platform', value: project.platform || 'Web' },
-    { icon: Clock, label: 'Duration', value: project.duration || '—' },
-  ];
-
   return (
     <div className={styles.pageContainer}>
-      {/* Ambient background glows */}
-      <div className={styles.ambientGlowTop} />
-      <div className={styles.ambientGlowBottom} />
-
       {/* Top navigation */}
       <nav className={styles.topNavigation}>
         <div className={styles.navInner}>
@@ -144,7 +129,6 @@ export default function ProjectDetail() {
               <CategoryIcon size={14} />
               <span>{meta.label}</span>
             </span>
-            {project.year && <span className={styles.metaYear}>{project.year}</span>}
           </div>
 
           <h1 className={styles.projectHeroTitle}>{project.title}</h1>
@@ -198,7 +182,6 @@ export default function ProjectDetail() {
           {...fadeUp}
           transition={{ ...fadeUp.transition, delay: 0.05 }}
         >
-          <div className={styles.showcaseAura} aria-hidden="true" />
           <div
             className={`${styles.mediaFrame} ${project.image ? styles.clickableMedia : ''}`}
             onClick={() => project.image && setLightboxOpen(true)}
@@ -285,126 +268,106 @@ export default function ProjectDetail() {
           )}
 
         {/* Case study content */}
-        <div className={styles.contentLayout}>
-          <div className={styles.mainColumn}>
-            <motion.section className={styles.sectionCard} {...fadeUp}>
-              <SectionHeading
-                icon={Layers}
-                eyebrow="Executive Summary"
-                title="Project Overview & Problem Statement"
-              />
+        <div className={styles.contentColumn}>
+          <motion.section className={styles.sectionCard} {...fadeUp}>
+            <SectionHeading
+              icon={Layers}
+              eyebrow="Executive Summary"
+              title="Project Overview & Problem Statement"
+            />
+            <p className={styles.bodyText}>
+              {project.overview || project.description}
+            </p>
+          </motion.section>
+
+          <div className={styles.storyGrid}>
+            <motion.article
+              className={`${styles.storyCard} ${styles.challengeCard}`}
+              {...fadeUp}
+            >
+              <div className={`${styles.storyIcon} ${styles.storyIconWarm}`}>
+                <Target size={18} />
+              </div>
+              <span className={styles.eyebrow}>The Challenge</span>
+              <h3 className={styles.storyTitle}>What needed solving</h3>
               <p className={styles.bodyText}>
-                {project.overview || project.description}
+                {project.challenge || project.description}
               </p>
-            </motion.section>
+            </motion.article>
 
-            <div className={styles.storyGrid}>
-              <motion.article
-                className={`${styles.storyCard} ${styles.challengeCard}`}
-                {...fadeUp}
-              >
-                <div className={`${styles.storyIcon} ${styles.storyIconWarm}`}>
-                  <Target size={18} />
-                </div>
-                <span className={styles.eyebrow}>The Challenge</span>
-                <h3 className={styles.storyTitle}>What needed solving</h3>
-                <p className={styles.bodyText}>
-                  {project.challenge || project.description}
-                </p>
-              </motion.article>
-
-              <motion.article
-                className={`${styles.storyCard} ${styles.solutionCard}`}
-                {...fadeUp}
-              >
-                <div className={`${styles.storyIcon} ${styles.storyIconCool}`}>
-                  <Lightbulb size={18} />
-                </div>
-                <span className={styles.eyebrow}>The Solution</span>
-                <h3 className={styles.storyTitle}>How I approached it</h3>
-                <p className={styles.bodyText}>
-                  {project.solution || project.architecture || project.description}
-                </p>
-              </motion.article>
-            </div>
-
-            {project.keyFeatures && project.keyFeatures.length > 0 && (
-              <motion.section className={styles.sectionCard} {...fadeUp}>
-                <SectionHeading
-                  icon={CheckCircle2}
-                  eyebrow="Product Capabilities"
-                  title="Key Features & Engineering Deliverables"
-                />
-                <ul className={styles.featuresList}>
-                  {project.keyFeatures.map((feat, index) => (
-                    <li key={index} className={styles.featureItem}>
-                      <span className={styles.bulletCheck}>
-                        <Check size={13} />
-                      </span>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.section>
-            )}
-
-            {project.architecture && (
-              <motion.section className={styles.sectionCard} {...fadeUp}>
-                <SectionHeading
-                  icon={Cpu}
-                  eyebrow="Under The Hood"
-                  title="Architecture & Tech Stack"
-                />
-                <p className={styles.bodyText}>{project.architecture}</p>
-                <div className={styles.stackChips}>
-                  {project.tags.map((tag, idx) => (
-                    <span key={idx} className={styles.stackChip}>
-                      <Code2 size={12} />
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.section>
-            )}
-
-            {project.outcome && project.outcome.length > 0 && (
-              <motion.section className={styles.sectionCard} {...fadeUp}>
-                <SectionHeading
-                  icon={TrendingUp}
-                  eyebrow="Outcome & Impact"
-                  title="What This Project Delivered"
-                />
-                <div className={styles.outcomeList}>
-                  {project.outcome.map((item, index) => (
-                    <div key={index} className={styles.outcomeItem}>
-                      <span className={styles.outcomeIndex}>
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <p>{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.section>
-            )}
+            <motion.article
+              className={`${styles.storyCard} ${styles.solutionCard}`}
+              {...fadeUp}
+            >
+              <div className={`${styles.storyIcon} ${styles.storyIconCool}`}>
+                <Lightbulb size={18} />
+              </div>
+              <span className={styles.eyebrow}>The Solution</span>
+              <h3 className={styles.storyTitle}>How I approached it</h3>
+              <p className={styles.bodyText}>
+                {project.solution || project.architecture || project.description}
+              </p>
+            </motion.article>
           </div>
 
-          {/* Sticky project snapshot */}
-          <aside className={styles.sideColumn}>
-            <motion.div className={styles.sideCard} {...fadeUp}>
-              <h3 className={styles.sideTitle}>Project Snapshot</h3>
-              <ul className={styles.factsList}>
-                {facts.map(({ icon: Icon, label, value }) => (
-                  <li key={label} className={styles.factRow}>
-                    <span className={styles.factIcon}>
-                      <Icon size={15} />
+          {project.keyFeatures && project.keyFeatures.length > 0 && (
+            <motion.section className={styles.sectionCard} {...fadeUp}>
+              <SectionHeading
+                icon={CheckCircle2}
+                eyebrow="Product Capabilities"
+                title="Key Features & Engineering Deliverables"
+              />
+              <ul className={styles.featuresList}>
+                {project.keyFeatures.map((feat, index) => (
+                  <li key={index} className={styles.featureItem}>
+                    <span className={styles.bulletCheck}>
+                      <Check size={13} />
                     </span>
-                    <span className={styles.factLabel}>{label}</span>
-                    <span className={styles.factValue}>{value}</span>
+                    <span>{feat}</span>
                   </li>
                 ))}
               </ul>
-            </motion.div>
-          </aside>
+            </motion.section>
+          )}
+
+          {project.architecture && (
+            <motion.section className={styles.sectionCard} {...fadeUp}>
+              <SectionHeading
+                icon={Cpu}
+                eyebrow="Under The Hood"
+                title="Architecture & Tech Stack"
+              />
+              <p className={styles.bodyText}>{project.architecture}</p>
+              <div className={styles.stackChips}>
+                {project.tags.map((tag, idx) => (
+                  <span key={idx} className={styles.stackChip}>
+                    <Code2 size={12} />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.section>
+          )}
+
+          {project.outcome && project.outcome.length > 0 && (
+            <motion.section className={styles.sectionCard} {...fadeUp}>
+              <SectionHeading
+                icon={TrendingUp}
+                eyebrow="Outcome & Impact"
+                title="What This Project Delivered"
+              />
+              <div className={styles.outcomeList}>
+                {project.outcome.map((item, index) => (
+                  <div key={index} className={styles.outcomeItem}>
+                    <span className={styles.outcomeIndex}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <p>{item}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          )}
         </div>
 
         {/* Previous / Next project pagination */}
