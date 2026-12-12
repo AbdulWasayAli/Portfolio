@@ -110,7 +110,7 @@ export default function ProjectDetail() {
     <div className={styles.pageContainer}>
       <AtmosphericBackground />
 
-      {/* Top navigation */}
+      {/* Top navigation bar */}
       <nav className={styles.topNavigation}>
         <div className={styles.navInner}>
           <Link to="/" className={styles.brandLink} aria-label="Go to homepage">
