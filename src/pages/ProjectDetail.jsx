@@ -6,7 +6,6 @@ import {
   Layers, 
   CheckCircle2, 
   Cpu, 
-  Share2, 
   ArrowRight,
   Sparkles,
   Smartphone,
@@ -59,19 +58,6 @@ export default function ProjectDetail() {
     );
   }
 
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: `${project.title} — Abdul Wasay Ali`,
-        text: project.description,
-        url: window.location.href,
-      }).catch(() => {});
-    } else {
-      const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
-      window.open(shareUrl, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   const getCategoryIcon = (cat) => {
     switch (cat) {
       case 'mobile':
@@ -96,13 +82,6 @@ export default function ProjectDetail() {
             <ArrowLeft size={16} />
             <span>Back to Projects</span>
           </button>
-
-          <div className={styles.navRightActions}>
-            <button onClick={handleShare} className={styles.shareBtn} title="Share Case Study">
-              <Share2 size={15} />
-              <span>Share</span>
-            </button>
-          </div>
         </div>
       </nav>
 
