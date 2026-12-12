@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   ArrowLeft, 
@@ -11,7 +11,9 @@ import {
   Sparkles,
   Smartphone,
   Globe,
-  Palette
+  Palette,
+  X,
+  Maximize2
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import styles from './ProjectDetail.module.css';
@@ -27,9 +29,21 @@ export default function ProjectDetail() {
   const prevProject = projectIndex > 0 ? projectsData[projectIndex - 1] : null;
   const nextProject = projectIndex < projectsData.length - 1 ? projectsData[projectIndex + 1] : null;
 
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    setLightboxOpen(false);
   }, [id]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxOpen]);
 
   if (!project) {
     return (
@@ -151,7 +165,20 @@ export default function ProjectDetail() {
 
         {/* High-Definition Media Showcase Stage */}
         <section className={styles.showcaseStage}>
-          <div className={styles.mediaFrame} data-category={project.category}>
+          <div
+            className={`${styles.mediaFrame} ${project.image ? styles.clickableMedia : ''}`}
+            data-category={project.category}
+            onClick={() => project.image && setLightboxOpen(true)}
+            role={project.image ? 'button' : undefined}
+            tabIndex={project.image ? 0 : undefined}
+            onKeyDown={(e) => {
+              if (project.image && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                setLightboxOpen(true);
+              }
+            }}
+            aria-label={project.image ? `Zoom ${project.title} preview` : undefined}
+          >
             {project.image ? (
               project.category === 'mobile' ? (
                 <div className={styles.phoneDeviceBezel}>
@@ -175,9 +202,40 @@ export default function ProjectDetail() {
                 <span>Engineering Showcase</span>
               </div>
             )}
+            {project.image && (
+              <span className={styles.zoomHintPill}>
+                <Maximize2 size={13} />
+                <span>Click to expand</span>
+              </span>
+            )}
             <div className={styles.glassReflection} />
           </div>
         </section>
+
+        {/* Full-Screen Image Lightbox Modal */}
+        {lightboxOpen && project.image && (
+          <div
+            className={styles.lightboxOverlay}
+            onClick={() => setLightboxOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${project.title} full preview`}
+          >
+            <button
+              className={styles.lightboxCloseBtn}
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close preview"
+            >
+              <X size={20} />
+            </button>
+            <img
+              src={project.image}
+              alt={project.title}
+              className={styles.lightboxImage}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        )}
 
         {/* Deep Dive Bento Grid */}
         <div className={styles.deepDiveGrid}>
