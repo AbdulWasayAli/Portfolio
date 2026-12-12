@@ -116,7 +116,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 920px;
+  max-width: 100%;
 }
 
 .metaBadgeRow {
@@ -141,44 +141,6 @@
   text-transform: uppercase;
 }
 
-.statusBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: 20px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
-}
-
-.statusLive {
-  color: #34d399;
-  background: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.35);
-}
-
-.statusDone {
-  color: #a49dff;
-  background: rgba(108, 99, 255, 0.15);
-  border-color: rgba(108, 99, 255, 0.38);
-}
-
-.statusWip {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.35);
-}
-
 .metaYear {
   font-size: 0.82rem;
   font-weight: 600;
@@ -188,10 +150,11 @@
 
 .projectHeroTitle {
   margin: 0;
-  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  font-size: clamp(2rem, 3.7vw, 3.15rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.6px;
+  line-height: 1.08;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
   color: #ffffff;
   background: linear-gradient(135deg, #ffffff 42%, #c4b5fd 100%);
   -webkit-background-clip: text;
@@ -816,18 +779,6 @@
   text-align: right;
 }
 
-.sideDivider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.sideStatusRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 /* ========================================================================= */
 /* PREV / NEXT PAGINATION                                                    */
 /* ========================================================================= */
@@ -1233,10 +1184,6 @@
   color: #0f172a;
 }
 
-:global([data-theme="light"]) .sideDivider {
-  background: #e2e8f0;
-}
-
 :global([data-theme="light"]) .projectFooterNav {
   border-top-color: rgba(15, 23, 42, 0.1);
 }
@@ -1283,16 +1230,10 @@
     position: static;
   }
 
-  .sideCard {
+  .factsList {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 24px;
-    align-items: start;
-  }
-
-  .sideTitle,
-  .sideStatusRow {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
   }
 }
 
@@ -1308,6 +1249,8 @@
 
   .projectHeroTitle {
     font-size: 2.05rem;
+    white-space: normal;
+    line-height: 1.15;
   }
 
   .projectHeroSubtitle {

@@ -105,14 +105,6 @@ export default function ProjectDetail() {
   const meta = categoryMeta[project.category] || categoryMeta.design;
   const CategoryIcon = meta.icon;
 
-  const status = project.status || 'Completed';
-  const statusKey = status.toLowerCase();
-  const statusClass = statusKey.includes('live')
-    ? styles.statusLive
-    : statusKey.includes('progress')
-      ? styles.statusWip
-      : styles.statusDone;
-
   const hasGithub = project.github && project.github !== '#';
   const hasLive = project.live && project.live !== '#';
 
@@ -159,10 +151,6 @@ export default function ProjectDetail() {
             <span className={styles.categoryBadge}>
               <CategoryIcon size={14} />
               <span>{meta.label}</span>
-            </span>
-            <span className={`${styles.statusBadge} ${statusClass}`}>
-              <span className={styles.statusDot} />
-              {status}
             </span>
             {project.year && <span className={styles.metaYear}>{project.year}</span>}
           </div>
@@ -435,16 +423,6 @@ export default function ProjectDetail() {
                   </li>
                 ))}
               </ul>
-
-              <div className={styles.sideDivider} />
-
-              <div className={styles.sideStatusRow}>
-                <span className={styles.factLabel}>Status</span>
-                <span className={`${styles.statusBadge} ${statusClass}`}>
-                  <span className={styles.statusDot} />
-                  {status}
-                </span>
-              </div>
             </motion.div>
           </aside>
         </div>
