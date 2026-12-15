@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Pin } from 'lucide-react';
 import AtmosphericBackground from '../components/AtmosphericBackground/AtmosphericBackground';
 import './NotFound.css';
 
@@ -9,6 +9,10 @@ const NotFound = () => {
       <AtmosphericBackground />
 
       <div className="not-found-content">
+        <span className="not-found-pin" aria-hidden="true">
+          <Pin size={26} strokeWidth={2.2} />
+        </span>
+
         <h1 className="error-code" aria-label="404">
           <span aria-hidden="true">4</span>
           <span className="error-zero" aria-hidden="true" />

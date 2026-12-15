@@ -87,17 +87,16 @@
   }
 }
 
-/* Thin accent hairline along the top edge of the card */
-.not-found-content::before {
-  content: '';
+/* Pushpin at the top edge — the note is pinned here and sways from it */
+.not-found-pin {
   position: absolute;
-  top: -1px;
+  top: -22px;
   left: 50%;
-  width: 72px;
-  height: 2px;
-  transform: translateX(-50%);
-  border-radius: var(--radius-full);
-  background: var(--primary);
+  display: inline-flex;
+  transform: translateX(-50%) rotate(18deg);
+  color: var(--primary);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  pointer-events: none;
 }
 
 /* 4 0 4 — the zero is a ring so the mark feels designed, not stock */
@@ -180,6 +179,10 @@
   background: rgba(255, 255, 255, 0.82);
   border-color: rgba(15, 23, 42, 0.08);
   box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.3);
+}
+
+[data-theme="light"] .not-found-pin {
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.18));
 }
 
 @media (prefers-reduced-motion: reduce) {
