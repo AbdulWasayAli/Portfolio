@@ -87,15 +87,24 @@
   }
 }
 
-/* Pushpin at the top edge — the note is pinned here and sways from it */
+/* Pushpin medallion at the top edge — the note hangs from this point */
 .not-found-pin {
   position: absolute;
-  top: -20px;
+  top: -23px;
   left: 50%;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
   transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
   color: var(--primary);
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+  box-shadow:
+    0 14px 28px -14px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   pointer-events: none;
 }
 
@@ -182,7 +191,9 @@
 }
 
 [data-theme="light"] .not-found-pin {
-  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.18));
+  box-shadow:
+    0 10px 22px -12px rgba(15, 23, 42, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {
