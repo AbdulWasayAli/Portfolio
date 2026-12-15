@@ -22,6 +22,7 @@ import {
   Code2,
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import ArchitectureFlow from '../components/Projects/ArchitectureFlow';
 import AtmosphericBackground from '../components/AtmosphericBackground/AtmosphericBackground';
 import Logo from '../components/Navbar/Logo';
 import styles from './ProjectDetail.module.css';
@@ -345,6 +346,7 @@ export default function ProjectDetail() {
                 title="Architecture & Tech Stack"
               />
               <p className={styles.bodyText}>{project.architecture}</p>
+              <ArchitectureFlow flow={project.architectureFlow} />
               <div className={styles.stackChips}>
                 {project.tags.map((tag, idx) => (
                   <span key={idx} className={styles.stackChip}>
