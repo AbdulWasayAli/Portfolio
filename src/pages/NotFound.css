@@ -90,12 +90,12 @@
 /* Pushpin at the top edge — the note is pinned here and sways from it */
 .not-found-pin {
   position: absolute;
-  top: -22px;
+  top: -20px;
   left: 50%;
   display: inline-flex;
-  transform: translateX(-50%) rotate(18deg);
+  transform: translateX(-50%);
   color: var(--primary);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
   pointer-events: none;
 }
 

@@ -10,7 +10,7 @@ const NotFound = () => {
 
       <div className="not-found-content">
         <span className="not-found-pin" aria-hidden="true">
-          <Pin size={26} strokeWidth={2.2} />
+          <Pin size={34} strokeWidth={2} />
         </span>
 
         <h1 className="error-code" aria-label="404">
