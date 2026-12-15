@@ -314,6 +314,73 @@
   border-radius: 4px;
 }
 
+/* Graceful fallback when both contribution APIs are unreachable */
+.calendarFallback {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.calendarFallbackIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.calendarFallbackText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendarFallbackTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.calendarFallbackDesc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.calendarFallbackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.calendarFallbackLink:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+}
+
 /* ========================================================
    High-End Glassmorphic Floating Tooltip (GitHub Style)
    ======================================================== */
@@ -372,6 +439,30 @@
   color: #0f172a;
 }
 
+[data-theme="light"] .calendarFallback {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+}
+
+[data-theme="light"] .calendarFallbackTitle {
+  color: #0f172a;
+}
+
+[data-theme="light"] .calendarFallbackDesc {
+  color: #64748b;
+}
+
+[data-theme="light"] .calendarFallbackLink {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: #0f172a;
+}
+
+[data-theme="light"] .calendarFallbackLink:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .metricsGrid {
@@ -385,5 +476,17 @@
   }
   .bentoCard {
     padding: 20px 16px;
+  }
+
+  .calendarFallback {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .calendarFallbackLink {
+    align-self: stretch;
+    justify-content: center;
   }
 }

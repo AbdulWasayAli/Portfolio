@@ -7,14 +7,14 @@
   --pd-bg: #0a0d14;
   --pd-surface: #11161f;
   --pd-surface-soft: #171d29;
-  --pd-border: rgba(255, 255, 255, 0.08);
-  --pd-border-strong: rgba(255, 255, 255, 0.16);
-  --pd-text: #f2f5fa;
-  --pd-text-soft: #aab4c5;
-  --pd-text-dim: #7f8a9c;
-  --pd-accent: #5b8cff;
-  --pd-accent-soft: rgba(91, 140, 255, 0.12);
-  --pd-accent-border: rgba(91, 140, 255, 0.34);
+  --pd-border: rgba(255, 255, 255, 0.12);
+  --pd-border-strong: rgba(255, 255, 255, 0.22);
+  --pd-text: #f8fafc;
+  --pd-text-soft: #cbd5e1;
+  --pd-text-dim: #94a3b8;
+  --pd-accent: #38bdf8;
+  --pd-accent-soft: rgba(56, 189, 248, 0.16);
+  --pd-accent-border: rgba(56, 189, 248, 0.42);
   --pd-warm: #f87171;
   --pd-warm-soft: rgba(248, 113, 113, 0.12);
   --pd-warm-border: rgba(248, 113, 113, 0.3);
@@ -829,80 +829,6 @@
 .lightboxHint {
   color: #64748b;
   font-weight: 500;
-}
-
-/* ========================================================================= */
-/* NOT FOUND                                                                 */
-/* ========================================================================= */
-
-.notFoundWrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: #0a0d14;
-}
-
-:global([data-theme="light"]) .notFoundWrapper {
-  background: #f6f7fa;
-}
-
-.notFoundCard {
-  text-align: center;
-  background: #10141d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 48px 32px;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-:global([data-theme="light"]) .notFoundCard {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.notFoundCard h2 {
-  font-size: 1.8rem;
-  margin: 0;
-  color: #ffffff;
-}
-
-:global([data-theme="light"]) .notFoundCard h2 {
-  color: #0f172a;
-}
-
-.notFoundCard p {
-  color: #aab4c5;
-  margin: 0;
-}
-
-:global([data-theme="light"]) .notFoundCard p {
-  color: #475569;
-}
-
-.backBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #5b8cff;
-  background: rgba(91, 140, 255, 0.12);
-  border: 1px solid rgba(91, 140, 255, 0.32);
-  transition: all 0.25s ease;
-}
-
-.backBtn:hover {
-  background: rgba(91, 140, 255, 0.2);
 }
 
 /* ========================================================================= */

@@ -25,6 +25,7 @@ import { projectsData } from '../data/portfolioData';
 import ArchitectureFlow from '../components/Projects/ArchitectureFlow';
 import AtmosphericBackground from '../components/AtmosphericBackground/AtmosphericBackground';
 import Logo from '../components/Navbar/Logo';
+import NotFound from './NotFound';
 import styles from './ProjectDetail.module.css';
 
 const categoryMeta = {
@@ -88,17 +89,7 @@ export default function ProjectDetail() {
   }, [lightboxOpen]);
 
   if (!project) {
-    return (
-      <div className={styles.notFoundWrapper}>
-        <div className={styles.notFoundCard}>
-          <h2>Project Not Found</h2>
-          <p>The requested engineering project does not exist or may have been relocated.</p>
-          <Link to="/#projects" className={styles.backBtn}>
-            <ArrowLeft size={16} /> Return to Projects
-          </Link>
-        </div>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const meta = categoryMeta[project.category] || categoryMeta.design;

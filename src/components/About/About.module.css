@@ -409,3 +409,87 @@
   border-color: rgba(108, 99, 255, 0.4);
   box-shadow: 0 24px 50px rgba(108, 99, 255, 0.18);
 }
+
+/* Currently Building / Live Focus Card */
+.currentFocusCard {
+  margin-bottom: var(--space-xl);
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.focusHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.focusLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+.focusBadge {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.focusItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.focusLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.focusValue {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .focusGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+:global([data-theme="light"]) .currentFocusCard {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="light"]) .focusBadge {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .focusLiveDot {
+  background: #0284c7;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.5);
+}
+
+:global([data-theme="light"]) .focusValue {
+  color: #0f172a;
+}

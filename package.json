@@ -14,8 +14,8 @@
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.61.0",
     "react": "^19.2.7",
+    "react-activity-calendar": "^3.2.1",
     "react-dom": "^19.2.7",
-    "react-github-calendar": "^5.0.9",
     "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
