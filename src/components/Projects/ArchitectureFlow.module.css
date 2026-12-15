@@ -1,0 +1,187 @@
+.flowContainer {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nodesRow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.nodeGroup {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+
+.nodeCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nodeCard:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(15, 23, 42, 0.92);
+  transform: translateY(-2px);
+}
+
+.nodeActive {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15) inset;
+}
+
+.nodeStep {
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.nodeActive .nodeStep {
+  color: #38bdf8;
+}
+
+.nodeTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.connectorArrow {
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.detailPanel {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(9, 13, 22, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.detailBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+.techPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.techPill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: #bae6fd;
+}
+
+.detailRole {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .nodesRow {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nodeGroup {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .connectorArrow {
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* Light Mode */
+:global([data-theme="light"]) .nodeCard {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="light"]) .nodeCard:hover {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.4);
+}
+
+:global([data-theme="light"]) .nodeActive {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.5);
+}
+
+:global([data-theme="light"]) .nodeActive .nodeStep,
+:global([data-theme="light"]) .detailBadge {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .nodeTitle {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .detailPanel {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .techPill {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.22);
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .detailRole {
+  color: #475569;
+}
