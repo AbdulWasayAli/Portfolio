@@ -28,6 +28,33 @@
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  transform-origin: 50% 60%;
+  animation:
+    cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    cardSway 6s ease-in-out 0.7s infinite;
+}
+
+/* Entrance: fade + rise, landing slightly tilted into the sway */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotate(-1.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.4deg);
+  }
+}
+
+/* Idle: slow, gentle left-right sway like a paper note */
+@keyframes cardSway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
 }
 
 /* Thin accent hairline along the top edge of the card */
@@ -123,6 +150,12 @@
   background: rgba(255, 255, 255, 0.82);
   border-color: rgba(15, 23, 42, 0.08);
   box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-content {
+    animation: none;
+  }
 }
 
 @media (max-width: 600px) {
