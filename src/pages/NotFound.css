@@ -30,8 +30,8 @@
   -webkit-backdrop-filter: blur(14px);
   transform-origin: 50% 0%;
   animation:
-    cardDrop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-    cardSway 6s ease-in-out 0.9s infinite;
+    cardDrop 1.7s cubic-bezier(0.19, 0.82, 0.3, 1) both,
+    cardSway 6s ease-in-out 1.7s infinite;
 }
 
 /* Entrance: the card drops in from above, settles, then hangs like a note */
