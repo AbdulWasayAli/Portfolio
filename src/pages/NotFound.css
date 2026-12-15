@@ -43,37 +43,13 @@
   background: var(--primary);
 }
 
-.not-found-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-color);
-  background: var(--bg-tertiary);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.not-found-eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 /* 4 0 4 — the zero is a ring so the mark feels designed, not stock */
 .error-code {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.06em;
-  margin: 26px 0 14px;
+  margin: 0 0 18px;
   font-family: var(--font-display);
   font-size: clamp(5rem, 15vw, 7.5rem);
   font-weight: 800;
@@ -101,42 +77,10 @@
 
 .error-message {
   max-width: 42ch;
-  margin: 0 auto 26px;
+  margin: 0 auto 30px;
   font-size: 0.94rem;
   line-height: 1.7;
   color: var(--text-secondary);
-}
-
-/* Mono route chip — a quiet nod to the engineering aesthetic */
-.error-path {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  margin-bottom: 30px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: var(--bg-tertiary);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.error-path-route {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.error-path-arrow {
-  color: var(--text-muted);
-  opacity: 0.7;
-}
-
-.error-path-status {
-  font-weight: 700;
-  color: var(--accent-warm);
 }
 
 .not-found-actions {
@@ -181,10 +125,6 @@
   box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.3);
 }
 
-[data-theme="light"] .error-path {
-  background: rgba(15, 23, 42, 0.03);
-}
-
 @media (max-width: 600px) {
   .not-found-container {
     padding: 80px 18px 48px;
@@ -193,10 +133,6 @@
   .not-found-content {
     padding: 40px 22px 34px;
     border-radius: var(--radius-lg);
-  }
-
-  .error-code {
-    margin-top: 22px;
   }
 
   .not-found-actions {
