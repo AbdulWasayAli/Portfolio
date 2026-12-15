@@ -178,6 +178,26 @@ export const projectsData = [
       "Smooth CSS transitions and custom typography layout"
     ],
     architecture: "Lightweight frontend built with semantic HTML5, modern modular CSS3 variables, and customized Bootstrap grid components.",
+    architectureFlow: [
+      {
+        layer: "Presentation",
+        title: "Semantic UI & Grid",
+        tech: ["HTML5", "Bootstrap 5"],
+        role: "Structures luxury timepiece showcases, collection cards, and responsive product layouts."
+      },
+      {
+        layer: "Styling",
+        title: "Design Tokens & CSS3",
+        tech: ["CSS3", "Custom Variables"],
+        role: "Delivers dark-luxury typography, hover transitions, and consistent spacing across viewports."
+      },
+      {
+        layer: "Delivery",
+        title: "Static Asset Pipeline",
+        tech: ["Optimized Media", "GitHub Pages"],
+        role: "Serves fast-loading product imagery with zero backend overhead."
+      }
+    ],
     github: "#",
     live: "#",
   },
@@ -213,6 +233,26 @@ export const projectsData = [
       "Cross-browser fluid responsiveness and intuitive travel guide navigation"
     ],
     architecture: "Built with pure semantic HTML5, Bootstrap 5 responsive utility system, and custom CSS design tokens for timeless cultural aesthetic.",
+    architectureFlow: [
+      {
+        layer: "Structure",
+        title: "Semantic Content Layer",
+        tech: ["HTML5", "ARIA Landmarks"],
+        role: "Organizes historical site narratives, timelines, and heritage galleries cleanly."
+      },
+      {
+        layer: "Layout",
+        title: "Responsive Grid System",
+        tech: ["Bootstrap 5", "CSS3"],
+        role: "Adapts multi-column heritage cards seamlessly across mobile, tablet, and desktop."
+      },
+      {
+        layer: "Navigation",
+        title: "Curated Discovery Flow",
+        tech: ["Anchor Routing", "Smooth Scroll"],
+        role: "Enables effortless browsing between regional landmarks and historical eras."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/Historical-Places",
     live: "https://abdulwasayali.github.io/Historical-Places",
   },
@@ -249,6 +289,26 @@ export const projectsData = [
       "Scroll-triggered visual reveal animations powered by AOS"
     ],
     architecture: "Engineered using native ES6+ JavaScript modules, LocalStorage state persistence, jsPDF for invoice synthesis, and Bootstrap grid styling.",
+    architectureFlow: [
+      {
+        layer: "UI & Motion",
+        title: "Storefront & AOS",
+        tech: ["HTML5", "Bootstrap", "AOS"],
+        role: "Renders product catalogs, category filters, and scroll-triggered entrance animations."
+      },
+      {
+        layer: "State & Logic",
+        title: "ES6+ Cart Engine",
+        tech: ["JavaScript ES6+", "LocalStorage"],
+        role: "Manages cart items, quantity updates, and persistent checkout state client-side."
+      },
+      {
+        layer: "Output",
+        title: "Invoice Synthesis",
+        tech: ["jsPDF", "DOM Print"],
+        role: "Generates downloadable PDF order receipts directly in the browser."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/Electronic-Store",
     live: "https://abdulwasayali.github.io/Electronic-Store/main.html",
   },
@@ -285,6 +345,26 @@ export const projectsData = [
       "Comprehensive CRUD parcel routing and branch-to-branch manifest logs"
     ],
     architecture: "Full-Stack MVC architecture using Object-Oriented PHP, normalized relational MySQL database schemas, secure prepared statements, and Bootstrap UI.",
+    architectureFlow: [
+      {
+        layer: "Client",
+        title: "Role-Based Dashboards",
+        tech: ["Bootstrap", "HTML5/CSS3"],
+        role: "Provides separate portals for Customers, Agents, and Admins to track shipments."
+      },
+      {
+        layer: "Controller",
+        title: "OOP PHP MVC Layer",
+        tech: ["PHP", "Session Auth"],
+        role: "Handles parcel booking, status transitions, and role-based access control."
+      },
+      {
+        layer: "Database",
+        title: "Relational MySQL",
+        tech: ["MySQL", "Prepared Statements"],
+        role: "Stores normalized shipment, user, and tracking history records securely."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/Courier-Management-System",
     live: "#",
   },
@@ -321,6 +401,26 @@ export const projectsData = [
       "Comprehensive Admin dashboard visualizing card delivery volume and top templates"
     ],
     architecture: "Architected on ASP.NET Core MVC, Entity Framework Core Code-First ORM, Microsoft SQL Server, and Dependency Injection services for SMTP.",
+    architectureFlow: [
+      {
+        layer: "View",
+        title: "Razor & Bootstrap UI",
+        tech: ["Razor Views", "CSS3"],
+        role: "Delivers interactive card customization, template previews, and scheduling forms."
+      },
+      {
+        layer: "Application",
+        title: "ASP.NET Core MVC",
+        tech: ["C#", ".NET Core", "DI"],
+        role: "Orchestrates request routing, validation, and injected SMTP email scheduling."
+      },
+      {
+        layer: "Data",
+        title: "EF Core & SQL Server",
+        tech: ["EF Core", "SQL Server"],
+        role: "Persists user templates, recipient lists, and scheduled delivery jobs via Code-First ORM."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/Greetings-Project",
     live: "https://greetings.runasp.net/",
   },
@@ -357,6 +457,26 @@ export const projectsData = [
       "Push notifications keeping participants updated on schedule changes"
     ],
     architecture: "Developed with Flutter for cross-platform iOS & Android performance, Dart, Provider/Bloc state management, and Firebase Auth & Cloud Firestore.",
+    architectureFlow: [
+      {
+        layer: "UI Layer",
+        title: "Flutter Cross-Platform",
+        tech: ["Flutter", "Dart"],
+        role: "Renders 60fps native-feel event feeds, ticket passes, and organizer dashboards."
+      },
+      {
+        layer: "State",
+        title: "Provider / Bloc",
+        tech: ["Provider", "Bloc"],
+        role: "Separates business logic from UI for predictable event booking and RSVP updates."
+      },
+      {
+        layer: "Backend",
+        title: "Firebase Cloud Suite",
+        tech: ["Firebase Auth", "Cloud Firestore"],
+        role: "Handles real-time event sync, user authentication, and attendee management."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/EventEast",
     live: "#",
   },
@@ -393,6 +513,26 @@ export const projectsData = [
       "Luxury dark mode theme with metallic gold accent design language"
     ],
     architecture: "Built with Flutter & Dart, HTTP client networking, local secure caching with Hive/Shared Preferences, and interactive charting libraries.",
+    architectureFlow: [
+      {
+        layer: "UI & Charts",
+        title: "Flutter & Trend Graphs",
+        tech: ["Flutter", "Dart"],
+        role: "Displays live multi-currency conversion cards and interactive historical rate charts."
+      },
+      {
+        layer: "Networking",
+        title: "REST API Client",
+        tech: ["HTTP Client", "JSON"],
+        role: "Fetches real-time exchange rates with clean error handling and fallback states."
+      },
+      {
+        layer: "Local Cache",
+        title: "Offline Persistence",
+        tech: ["Hive", "SharedPreferences"],
+        role: "Caches latest rates locally so conversions still work seamlessly offline."
+      }
+    ],
     github: "https://github.com/AbdulWasayAli/Currency-Mobile-Application",
     live: "#",
   },
