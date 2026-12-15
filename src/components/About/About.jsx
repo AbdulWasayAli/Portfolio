@@ -48,6 +48,28 @@ export default function About() {
               ))}
             </div>
 
+            {/* Currently Building / Live Focus Card */}
+            <div className={styles.currentFocusCard}>
+              <div className={styles.focusHeader}>
+                <span className={styles.focusLiveDot} />
+                <span className={styles.focusBadge}>CURRENTLY</span>
+              </div>
+              <div className={styles.focusGrid}>
+                <div className={styles.focusItem}>
+                  <span className={styles.focusLabel}>Building</span>
+                  <span className={styles.focusValue}>MERN Stack Apps @ 10Pearls (Cohort 10)</span>
+                </div>
+                <div className={styles.focusItem}>
+                  <span className={styles.focusLabel}>Exploring</span>
+                  <span className={styles.focusValue}>TypeScript, System Design &amp; Scalable APIs</span>
+                </div>
+                <div className={styles.focusItem}>
+                  <span className={styles.focusLabel}>Status</span>
+                  <span className={styles.focusValue}>Open for Flutter &amp; MERN Roles</span>
+                </div>
+              </div>
+            </div>
+
             {/* Buttons */}
             <div className={styles.aboutButtons}>
               <a
