@@ -28,25 +28,32 @@
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transform-origin: 50% 60%;
+  transform-origin: 50% 0%;
   animation:
-    cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
-    cardSway 6s ease-in-out 0.7s infinite;
+    cardDrop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+    cardSway 6s ease-in-out 0.9s infinite;
 }
 
-/* Entrance: fade + rise, landing slightly tilted into the sway */
-@keyframes cardEnter {
-  from {
+/* Entrance: the card drops in from above, settles, then hangs like a note */
+@keyframes cardDrop {
+  0% {
     opacity: 0;
-    transform: translateY(22px) rotate(-1.4deg);
+    transform: translateY(-160px) rotate(-2deg);
   }
-  to {
+  55% {
+    opacity: 1;
+    transform: translateY(6px) rotate(-1deg);
+  }
+  78% {
+    transform: translateY(-3px) rotate(-1.6deg);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) rotate(-1.4deg);
   }
 }
 
-/* Idle: slow, gentle left-right sway like a paper note */
+/* Idle: gentle left-right pendulum sway from the top edge */
 @keyframes cardSway {
   0%,
   100% {
