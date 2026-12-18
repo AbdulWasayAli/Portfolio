@@ -31,11 +31,10 @@
   transform-origin: 50% 0%;
   animation:
     cardDrop 1.7s cubic-bezier(0.19, 0.82, 0.3, 1) both,
-    cardSettle 3.2s ease-in-out 1.7s forwards,
-    cardSway 6s ease-in-out 4.9s infinite;
+    cardSettle 4.2s ease-in-out 1.7s forwards;
 }
 
-/* Entrance: the card drops in from above, settles, then hangs like a note */
+/* Entrance: the card drops in from above, settling tilted like a pinned note */
 @keyframes cardDrop {
   0% {
     opacity: 0;
@@ -54,36 +53,31 @@
   }
 }
 
-/* Landing: a few quick, damped swings that settle into the slow sway */
+/* Landing: quick, damped left-right swings that slow down and rest at center */
 @keyframes cardSettle {
   0% {
     transform: rotate(-1.4deg);
   }
-  16% {
-    transform: rotate(3.6deg);
+  10% {
+    transform: rotate(4.4deg);
   }
-  36% {
-    transform: rotate(-3deg);
+  24% {
+    transform: rotate(-4deg);
   }
-  58% {
-    transform: rotate(2.2deg);
+  41% {
+    transform: rotate(3.1deg);
   }
-  82% {
-    transform: rotate(-1.7deg);
+  60% {
+    transform: rotate(-2.2deg);
+  }
+  78% {
+    transform: rotate(1.2deg);
+  }
+  91% {
+    transform: rotate(-0.45deg);
   }
   100% {
-    transform: rotate(-1.4deg);
-  }
-}
-
-/* Idle: gentle left-right pendulum sway from the top edge */
-@keyframes cardSway {
-  0%,
-  100% {
-    transform: rotate(-1.4deg);
-  }
-  50% {
-    transform: rotate(1.4deg);
+    transform: rotate(0deg);
   }
 }
 
