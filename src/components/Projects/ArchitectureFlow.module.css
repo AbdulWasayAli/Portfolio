@@ -1,8 +1,8 @@
 .flowContainer {
-  margin-top: 18px;
+  margin-top: 2px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .nodesRow {
@@ -26,25 +26,23 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: var(--pd-surface-soft, rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--pd-border, rgba(255, 255, 255, 0.08));
   cursor: pointer;
   text-align: left;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
 }
 
 .nodeCard:hover {
-  border-color: rgba(56, 189, 248, 0.38);
-  background: rgba(15, 23, 42, 0.92);
-  transform: translateY(-2px);
+  border-color: var(--pd-border-strong, rgba(255, 255, 255, 0.16));
+  transform: translateY(-1px);
 }
 
 .nodeActive {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15) inset;
+  background: var(--pd-accent-soft, rgba(108, 99, 255, 0.12));
+  border-color: var(--pd-accent-border, rgba(108, 99, 255, 0.34));
 }
 
 .nodeStep {
@@ -53,17 +51,17 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--pd-text-dim, #6c7390);
 }
 
 .nodeActive .nodeStep {
-  color: #38bdf8;
+  color: var(--pd-accent, #9089ff);
 }
 
 .nodeTitle {
   font-size: 13.5px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--pd-text, #f0f2ff);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -71,17 +69,17 @@
 }
 
 .connectorArrow {
-  color: #475569;
+  color: var(--pd-text-dim, #6c7390);
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
 }
 
 .detailPanel {
-  padding: 14px 16px;
+  padding: 15px 17px;
   border-radius: 12px;
-  background: rgba(9, 13, 22, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--pd-surface-soft, rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--pd-border, rgba(255, 255, 255, 0.08));
 }
 
 .detailHeader {
@@ -102,7 +100,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #38bdf8;
+  color: var(--pd-accent, #9089ff);
 }
 
 .techPills {
@@ -116,16 +114,16 @@
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  color: #bae6fd;
+  background: var(--pd-accent-soft, rgba(108, 99, 255, 0.12));
+  border: 1px solid var(--pd-accent-border, rgba(108, 99, 255, 0.34));
+  color: var(--pd-accent, #9089ff);
 }
 
 .detailRole {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.55;
-  color: #94a3b8;
+  line-height: 1.6;
+  color: var(--pd-text-soft, #a5acc6);
 }
 
 @media (max-width: 768px) {
@@ -144,44 +142,4 @@
     justify-content: center;
     transform: rotate(90deg);
   }
-}
-
-/* Light Mode */
-:global([data-theme="light"]) .nodeCard {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.1);
-}
-
-:global([data-theme="light"]) .nodeCard:hover {
-  background: #ffffff;
-  border-color: rgba(2, 132, 199, 0.4);
-}
-
-:global([data-theme="light"]) .nodeActive {
-  background: rgba(2, 132, 199, 0.06);
-  border-color: rgba(2, 132, 199, 0.5);
-}
-
-:global([data-theme="light"]) .nodeActive .nodeStep,
-:global([data-theme="light"]) .detailBadge {
-  color: #0284c7;
-}
-
-:global([data-theme="light"]) .nodeTitle {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .detailPanel {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .techPill {
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.22);
-  color: #0369a1;
-}
-
-:global([data-theme="light"]) .detailRole {
-  color: #475569;
 }
