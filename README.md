@@ -22,7 +22,7 @@ A high-performance developer portfolio and personal engineering platform built w
 - Floating capsule navigation bar (`border-radius: 20px`, `min-height: 76px`, `max-width: 1280px`).
 - **Smart Scroll Behavior:** Automatically and smoothly hides on scroll-down to provide an immersive, distraction-free reading experience, and reveals instantly on scroll-up.
 - Active section indicator features a subtle gradient line that transitions smoothly across navigation items.
-- Clean vector brand logo with dual-tone gradient strokes (`#8b5cf6` to `#00e5ff`) and interactive hover micro-states.
+- Refined brand mark: solid indigo squircle with a crisp white **W** monogram, subtle hover sheen, and clean **Wasay** wordmark set in Outfit.
 - Interactive **Minimalist Glassmorphic Theme Toggle** with crisp Lucide Moon and Sun icons and smooth spring transitions.
 - Responsive navigation drawer for mobile devices.
 
@@ -163,7 +163,10 @@ portfolio-react/
 ├── public/
 │   ├── images/
 │   │   ├── og-preview.jpg         # High-definition 1200x630 social preview card (WhatsApp/LinkedIn)
-│   │   ├── theme_w_logo.png       # Brand favicon & PWA icon
+│   │   ├── logo-mark.svg          # Indigo W monogram favicon (SVG)
+│   │   ├── logo-192.png           # PWA icon (192)
+│   │   ├── logo-512.png           # PWA icon (512)
+│   │   ├── logo-touch-icon.png    # Apple touch icon (180)
 │   │   ├── 10pearls-logo.png      # Experience timeline company badge
 │   │   └── *.webp                 # Optimized WebP project screenshots & portrait
 │   ├── manifest.json              # PWA web app manifest

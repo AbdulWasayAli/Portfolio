@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wasay logo">
+  <defs>
+    <linearGradient id="wasayBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c73ff"/>
+      <stop offset="0.55" stop-color="#5b52e8"/>
+      <stop offset="1" stop-color="#4a41cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#wasayBg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g transform="translate(8 8) scale(1.5)">
+    <path d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

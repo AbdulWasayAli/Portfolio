@@ -1,157 +1,146 @@
+/* ========================================================================= */
+/* BRAND LOGO — refined indigo monogram mark + clean Outfit wordmark         */
+/* Single-hue, theme-aware, no rainbow gradients or neon glow.              */
+/* ========================================================================= */
+
 .logoWrapper {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   cursor: pointer;
   text-decoration: none;
   user-select: none;
   position: relative;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.logoWrapper:hover {
-  transform: translateY(-2px);
-}
-
-.ambientGlow {
-  position: absolute;
-  top: 50%;
-  left: 22px;
-  transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(0, 229, 255, 0.4) 0%,
-    rgba(108, 99, 255, 0.3) 50%,
-    transparent 75%
-  );
-  filter: blur(15px);
-  opacity: 0.5;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  z-index: 0;
-}
-
-.logoWrapper:hover .ambientGlow {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1.45);
-  filter: blur(20px);
-}
-
-.logoIconBox {
+/* Solid indigo squircle mark — consistent in both themes */
+.logoMark {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(16, 20, 38, 0.95) 0%, rgba(8, 10, 20, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(145deg, #7c73ff 0%, #5b52e8 55%, #4a41cf 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 6px 16px -8px rgba(91, 82, 232, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
   overflow: hidden;
-  z-index: 1;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.logoWrapper:hover .logoIconBox {
-  border-color: rgba(0, 229, 255, 0.45);
-  box-shadow: 
-    0 10px 28px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(0, 229, 255, 0.25),
-    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+.logoWrapper:hover .logoMark {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 10px 22px -8px rgba(91, 82, 232, 0.75),
+    0 4px 10px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
-.sheen {
+/* Subtle diagonal sheen sweep on hover */
+.markSheen {
   position: absolute;
-  top: -50%;
-  left: -150%;
-  width: 200%;
-  height: 200%;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  width: 55%;
   background: linear-gradient(
-    60deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.18) 50%,
-    transparent 65%
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
   );
-  transform: rotate(25deg);
+  transform: translateX(-160%) skewX(-20deg);
   pointer-events: none;
-  transition: left 0.7s ease;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.logoWrapper:hover .sheen {
-  left: 100%;
+.logoWrapper:hover .markSheen {
+  transform: translateX(340%) skewX(-20deg);
 }
 
 .logoSvg {
   display: block;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(15, 10, 60, 0.35));
 }
 
+/* Wordmark */
 .logoText {
   display: inline-flex;
   align-items: baseline;
-  font-family: var(--font-primary, sans-serif);
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-primary, #ffffff);
-  position: relative;
+  font-family: var(--font-display, 'Outfit', 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--text-primary, #f0f2ff);
 }
 
-.nameBase {
-  color: #ffffff;
-  transition: color 0.3s ease;
+.name {
+  color: inherit;
 }
 
-.nameY {
-  background: linear-gradient(135deg, #00e5ff 0%, #34d399 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-left: 0.5px;
-  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
+.accentDot {
+  width: 4px;
+  height: 4px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--primary-light, #8b83ff);
+  box-shadow: 0 0 0 1px rgba(139, 131, 255, 0.22);
+  align-self: flex-end;
+  margin-bottom: 2px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Light Theme Logo Enhancements */
-:global([data-theme="light"]) .logoIconBox {
-  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 
-    0 4px 16px rgba(15, 23, 42, 0.08),
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    inset 0 1px 1px #ffffff;
+.logoWrapper:hover .accentDot {
+  transform: scale(1.3);
 }
 
-:global([data-theme="light"]) .logoWrapper:hover .logoIconBox {
-  border-color: rgba(108, 99, 255, 0.45);
-  box-shadow: 
-    0 8px 24px rgba(108, 99, 255, 0.15),
-    0 0 16px rgba(0, 212, 170, 0.2),
-    inset 0 1px 2px #ffffff;
+/* Light theme refinements */
+:global([data-theme="light"]) .logoMark {
+  background: linear-gradient(145deg, #6f66ff 0%, #574ee3 55%, #463dcc 100%);
+  box-shadow:
+    0 6px 16px -8px rgba(87, 78, 227, 0.55),
+    0 2px 6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.16);
 }
 
-:global([data-theme="light"]) .ambientGlow {
-  background: radial-gradient(
-    circle,
-    rgba(108, 99, 255, 0.25) 0%,
-    rgba(0, 212, 170, 0.18) 50%,
-    transparent 75%
-  );
-  opacity: 0.4;
+:global([data-theme="light"]) .accentDot {
+  background: #5b52e8;
+  box-shadow: 0 0 0 1px rgba(91, 82, 232, 0.18);
 }
 
-:global([data-theme="light"]) .nameBase {
-  color: #0f172a;
+/* Responsive sizing */
+@media (max-width: 480px) {
+  .logoWrapper {
+    gap: 8px;
+  }
+
+  .logoMark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .logoText {
+    font-size: 1.2rem;
+  }
 }
 
-:global([data-theme="light"]) .nameY {
-  background: linear-gradient(135deg, #6c63ff 0%, #00d4aa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 6px rgba(108, 99, 255, 0.25));
+@media (prefers-reduced-motion: reduce) {
+  .logoMark,
+  .markSheen,
+  .accentDot {
+    transition: none !important;
+  }
 }
