@@ -1,6 +1,6 @@
 # Abdul Wasay Ali — Software Engineer & Mobile App Developer Portfolio
 
-A high-performance developer portfolio and personal engineering platform built with **React 19**, **Vite 8**, **React Router v7**, **Framer Motion**, and **CSS Modules**. Designed with an authoritative executive aesthetic (Silicon Valley standard), luxury glassmorphic surfaces, fluid micro-interactions, an interactive AI companion widget, light/dark mode systems, dedicated **Engineering Case Study Pages (`/project/:id`)**, and production-ready architecture.
+A high-performance developer portfolio and personal engineering platform built with **React 19**, **Vite 8**, **React Router v7**, **Framer Motion**, and **CSS Modules**. Designed with an authoritative executive aesthetic (Silicon Valley standard), luxury glassmorphic surfaces, fluid micro-interactions, an interactive AI companion widget, light/dark mode systems, dedicated **Engineering Case Study Pages (`/project/:id`)**, a branded animated **404 page**, production-ready SPA routing on Vercel, and clean modular architecture.
 
 ---
 
@@ -45,41 +45,50 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 5. Dedicated Project Case Studies (`/project/:id`)
 - Deep engineering writeups replacing shallow popups using React Router v7.
-- **Executive Summary:** Clear problem statements and technical objectives.
-- **Product Capabilities:** Interactive feature checklist cards with vibrant cyan indicators.
-- **System Architecture:** Detailed breakdown of database schemas, state management, and backend APIs.
-- **Showcase Stage:** Full-fidelity media viewport with responsive aspect ratios for mobile and desktop screens.
-- **Direct Navigation:** Previous/next project navigation and native web share API integration.
+- **Single-Accent Theme System:** One consistent indigo accent (`#5b52e8` light / `#9089ff` dark) drives headings, icon tiles, tags, highlights, and navigation controls; surfaces stay neutral for a calm, executive look.
+- **Icon-Led Section Headings:** Clean, scannable sections — *Project Overview*, *The Challenge*, *The Solution*, *Key Features & Deliverables*, *Architecture & Tech Stack*, and *Outcome & Impact* — each with a consistent 40px rounded icon tile.
+- **Always-Visible Content:** Case-study sections render immediately with no scroll-gated opacity, so every part of the page is readable from load.
+- **Interactive Architecture Flow (`ArchitectureFlow`):** Clickable layer cards reveal each layer's role and technology stack, fully themed via shared CSS variables in both light and dark modes.
+- **Showcase Stage:** Responsive browser-window mockup for web projects and phone-bezel mockup for mobile apps, with a click-to-zoom lightbox (`Esc` to close) rendered via React portal above the navigation bar.
+- **Direct Navigation:** Previous/next project pagination, Back to Projects button, and a sticky translucent top bar with brand link and theme-aware surfaces.
 
-### 6. Career & Educational Track (`Experience`)
+### 6. Branded Animated 404 Page (`NotFound`)
+- Shares the site-wide `AtmosphericBackground` and a glass card built entirely from theme tokens for seamless dark and light mode support.
+- Displays a styled `4 [ring] 4` mark and a glossy pushpin medallion composed with the Lucide `Pin` icon (filled head, radial highlight, inset shadows).
+- **Hanging-Note Motion:** The card drops in from the top over 1.7s, then settles through quick left-right damped swings that slow down and rest at center (`0deg`) — no endless idle sway.
+- Focused recovery action: a single **Back to Home** button; `prefers-reduced-motion` disables the animation.
+- Rendered automatically for unknown routes (`*`) and invalid project IDs passed to `/project/:id`.
+
+### 7. Career & Educational Track (`Experience`)
 - **10Pearls Shine Internship Program (Cohort 10):** Production MERN stack engineering track.
 - **Diploma in Software Engineering:** 3-year comprehensive track at Aptech Computer Education (2024 — 2027).
 - **Theme-Adaptive Nodes:** Crisp pure white ceramic timeline nodes with deep indigo icons in Light Mode and obsidian nodes in Dark Mode.
 
-### 7. Giant Interactive Spotlight Brand Banner (`InteractiveBrandBanner`)
+### 8. Giant Interactive Spotlight Brand Banner (`InteractiveBrandBanner`)
 - Bold typography (**ABDUL WASAY ALI**) illuminated by an interactive cursor spotlight reveal.
 - Themed with single-hue electric cyan (`#38bdf8`) in dark mode and deep sapphire blue (`#2563eb`) in light mode.
 
-### 8. Luxury Atmospheric Background & Cinematic Splash Screen
+### 9. Luxury Atmospheric Background & Cinematic Splash Screen
 - **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
 - **Cinematic Splash Screen:** 5.5s first-visit brand introduction featuring a glowing loading track, live precision monospace counter (`00% → 100%`), `INITIALIZING PORTFOLIO` / `READY` status, and a smooth curtain slide-up exit.
 - **Session-Aware Routing:** Uses `sessionStorage` so the splash plays once per browser session, and returning from Case Studies (`Back to Projects`) skips the splash and scrolls directly to `#projects`.
 
-### 9. Real-Time GitHub Activity Telemetry (`GitHubStats`)
-- Live 1-year contribution graph integrated via `react-github-calendar` dynamically rendered in official GitHub light green palette in Light Mode and Neon Emerald & Cyan in Dark Mode.
-- Real-time GitHub REST API metrics (stars, repositories, and continuous integration activity stream).
+### 10. Real-Time GitHub Activity Telemetry (`GitHubStats`)
+- Live 1-year contribution graph rendered via `react-activity-calendar` with a theme-aware palette (GitHub greens in Light Mode, vibrant emerald tones in Dark Mode).
+- GitHub REST API metrics (stars, repositories) and contribution data fetched with resilient multi-source fallback and local caching when API rate limits are hit.
 
-### 10. Performance & Asset Optimization (WebP Pipeline)
+### 11. Performance & Asset Optimization (WebP Pipeline)
 - Project media assets, showcase banners, and profile visuals optimized in next-generation **WebP** format.
 - Substantial reduction in total media payload, ensuring fast Largest Contentful Paint (LCP) and smooth 60fps rendering across desktop and mobile devices.
 
-### 11. Hardware-Accelerated Real-Time Scroll Progress Indicator
+### 12. Hardware-Accelerated Real-Time Scroll Progress Indicator
 - Top reading progress line upgraded to Framer Motion's `useScroll` and `useSpring` with GPU-accelerated `transform: scaleX(...)`.
 - Delivers zero-lag, jitter-free real-time progress tracking perfectly synchronized with user scroll velocity.
 
-### 12. Mobile-First Responsive Architecture & PWA Support
+### 13. Mobile-First Responsive Architecture, PWA & SPA Routing
 - **Mobile-Optimized Views:** Single-column Contact grid, 2-column compact mobile Footer, vertical-only scroll reveals on mobile (`overflow-x: hidden`), and a native-style `85vh` bottom-sheet AI chat modal (`z-index: 10001`).
 - **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=3`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
+- **Vercel SPA Rewrites (`vercel.json`):** A single rewrite rule sends all non-API paths to `/index.html`, so direct visits to client routes (e.g. `/project/2`) and unknown URLs (e.g. `/project/2dsd`) load the SPA correctly and render the branded 404 page, while `/api/chat` continues to hit the serverless function.
 
 ---
 
@@ -94,7 +103,7 @@ A high-performance developer portfolio and personal engineering platform built w
 | **framer-motion** | `^12.42.2` | Fluid spring physics, layout animations & transitions |
 | **@emailjs/browser** | `^5.0.3` | Client-side email dispatch engine |
 | **lucide-react** | `^1.61.0` | Crisp vector icons system |
-| **react-github-calendar** | `^5.0.9` | Live interactive GitHub contribution activity calendar |
+| **react-activity-calendar** | `^3.2.1` | Theme-aware GitHub contribution activity calendar |
 
 ### Dev Dependencies
 | Package | Version | Purpose |
@@ -175,7 +184,7 @@ portfolio-react/
 │   │   ├── Hero/                  # Playfair Display italic headline, status deck, CV preview & CTAs
 │   │   ├── InteractiveBrandBanner/# Giant spotlight typography banner
 │   │   ├── Navbar/                # Floating squircle navbar with sliding active indicator & theme toggle
-│   │   ├── Projects/              # Project grid, filters & 3D tilt cards
+│   │   ├── Projects/              # Project grid, filters, 3D tilt cards & ArchitectureFlow diagram
 │   │   ├── Skills/                # Categorized skills matrix with tailored SVG badges
 │   │   └── SplashScreen/          # Initial branded loading intro screen (once per session)
 │   ├── context/
@@ -184,7 +193,9 @@ portfolio-react/
 │   │   └── portfolioData.js       # Single Source of Truth (Bio, Skills, Projects, Contacts)
 │   ├── pages/
 │   │   ├── ProjectDetail.jsx      # Project case study page with click-to-zoom lightbox
-│   │   └── NotFound.jsx           # 404 error page
+│   │   ├── ProjectDetail.module.css # Themed case-study layout, showcase mockups & lightbox
+│   │   ├── NotFound.jsx           # Branded 404 page with hanging-note animation
+│   │   └── NotFound.css           # 404 glass card, pin medallion & reduced-motion rules
 │   ├── styles/
 │   │   ├── globals.css            # CSS resets, utility animations & scroll progress bar
 │   │   └── variables.css          # Color tokens, glassmorphic variables & theme radii
@@ -196,6 +207,7 @@ portfolio-react/
 ├── EventEase_Video_Showcase_Guide.pdf # Project showcase guide reference
 ├── .oxlintrc.json                 # Oxlint configuration
 ├── package.json                   # Dependencies & scripts
+├── vercel.json                    # SPA rewrite rule (non-API routes → /index.html)
 ├── vite.config.js                 # Vite build configurations
 └── README.md                      # Comprehensive documentation
 ```
@@ -236,6 +248,10 @@ Creates an optimized, minified production build inside the `dist/` directory.
 ```bash
 npm run lint
 ```
+
+### 6. Deploying to Vercel
+- The repo is deployed on Vercel with the Vite preset (output directory `dist`).
+- `vercel.json` rewrites all paths except `/api/*` to `/index.html`, enabling client-side routing and the custom 404 page on direct URL visits while keeping `/api/chat` as a serverless function.
 
 ---
 
