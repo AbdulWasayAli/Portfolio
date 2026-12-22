@@ -125,7 +125,7 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary), var(--accent));
+  background: linear-gradient(180deg, var(--primary-light), var(--primary));
   border-radius: var(--radius-full);
 }
 
@@ -142,13 +142,13 @@ textarea {
   left: 0;
   right: 0;
   height: 3.5px;
-  background: linear-gradient(90deg, #6c63ff 0%, #00e5ff 60%, #38bdf8 100%);
+  background: linear-gradient(90deg, #8b83ff 0%, #6c63ff 100%);
   z-index: 99999;
   transform-origin: 0% 50%;
   pointer-events: none;
   box-shadow:
-    0 0 12px rgba(0, 229, 255, 0.7),
-    0 0 24px rgba(108, 99, 255, 0.5);
+    0 0 12px rgba(108, 99, 255, 0.55),
+    0 0 24px rgba(108, 99, 255, 0.3);
 }
 
 /* =============================================

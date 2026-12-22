@@ -56,10 +56,10 @@
 
 .jitterBar.scrolled {
   background: rgba(8, 12, 24, 0.92);
-  border-color: rgba(56, 189, 248, 0.22);
+  border-color: rgba(124, 115, 255, 0.28);
   box-shadow: 
     0 24px 50px -10px rgba(0, 0, 0, 0.75),
-    0 0 24px rgba(56, 189, 248, 0.12),
+    0 0 24px rgba(124, 115, 255, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
 }
@@ -151,8 +151,8 @@
   right: 6px;
   height: 2.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8), 0 0 4px #38bdf8;
+  background: linear-gradient(90deg, #8b83ff, #6c63ff);
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.55), 0 0 4px rgba(139, 131, 255, 0.65);
   animation: lineGlow 0.25s ease-out;
 }
 
@@ -168,8 +168,8 @@
 }
 
 :global([data-theme="light"]) .activeLine {
-  background: linear-gradient(90deg, #4f46e5, #6366f1);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  background: linear-gradient(90deg, #7c73ff, #5b52e8);
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.35);
 }
 
 /* Right Actions (Theme Toggle & Mobile Menu) */
