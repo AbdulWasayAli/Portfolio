@@ -1,20 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wasay logo">
   <defs>
     <linearGradient id="wasayBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1a1b30"/>
-      <stop offset="0.68" stop-color="#0c0d17"/>
-      <stop offset="1" stop-color="#080910"/>
+      <stop offset="0" stop-color="#7c73ff"/>
+      <stop offset="0.55" stop-color="#5b52e8"/>
+      <stop offset="1" stop-color="#4a41cf"/>
     </linearGradient>
-    <radialGradient id="wasayBloom" cx="0.78" cy="0.1" r="0.75">
-      <stop offset="0" stop-color="#7c73ff" stop-opacity="0.45"/>
-      <stop offset="0.58" stop-color="#7c73ff" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#wasayBg)"/>
-  <rect width="64" height="64" rx="16" fill="url(#wasayBloom)"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
-  <g transform="translate(8 8) scale(1.5)" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6.5 9L12 23L16 14.2" stroke="#ffffff"/>
-    <path d="M16 14.2L20 23L25.5 9" stroke="#9d97ff"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g transform="translate(8 8) scale(1.5)">
+    <path d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

@@ -20,8 +20,8 @@ export default function Logo() {
         <span className={styles.markSheen} aria-hidden="true" />
 
         <svg
-          width="26"
-          height="26"
+          width="22"
+          height="22"
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -29,16 +29,9 @@ export default function Logo() {
           aria-hidden="true"
         >
           <path
-            d="M6.5 9L12 23L16 14.2"
-            stroke="#ffffff"
-            strokeWidth="2.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M16 14.2L20 23L25.5 9"
-            stroke="#9d97ff"
-            strokeWidth="2.7"
+            d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5"
+            stroke="currentColor"
+            strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
