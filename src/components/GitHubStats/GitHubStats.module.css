@@ -18,7 +18,7 @@
   transform: translate(-50%, -50%);
   width: 650px;
   height: 450px;
-  background: radial-gradient(circle, rgba(108, 99, 255, 0.08) 0%, rgba(56, 189, 248, 0.04) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(85px);
   pointer-events: none;
@@ -31,20 +31,15 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-sm);
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .gradientHeading {
-  background: linear-gradient(180deg, #ffffff 15%, #94a3b8 100%);
+  background: var(--heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
   display: inline-block;
-}
-
-[data-theme="light"] .gradientHeading {
-  background: linear-gradient(180deg, #0f172a 15%, #475569 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .sectionSubtitle {
@@ -70,9 +65,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 22px;
-  background: linear-gradient(145deg, rgba(16, 20, 34, 0.75) 0%, rgba(10, 13, 24, 0.85) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -84,14 +80,14 @@
 }
 
 .githubIcon {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .profileHandle {
   font-family: var(--font-mono, monospace);
   font-size: 13px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text-soft);
   letter-spacing: 0.2px;
 }
 
@@ -101,9 +97,9 @@
   gap: 6px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--text-soft);
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -111,9 +107,9 @@
 }
 
 .viewProfileBtn:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: var(--ui-bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
@@ -125,8 +121,8 @@
 }
 
 .metricCard {
-  background: linear-gradient(145deg, rgba(16, 20, 34, 0.75) 0%, rgba(10, 13, 24, 0.88) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 20px 22px;
   display: flex;
@@ -141,26 +137,8 @@
 
 .metricCard:hover {
   transform: translateY(-3px);
-}
-
-.metricRepos:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
-}
-
-.metricStars:hover {
-  border-color: rgba(251, 191, 36, 0.4);
-  box-shadow: 0 12px 30px -10px rgba(251, 191, 36, 0.2);
-}
-
-.metricFollowers:hover {
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.2);
-}
-
-.metricStreak:hover {
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.2);
+  border-color: var(--primary-border);
+  box-shadow: 0 12px 30px -10px var(--primary-glow);
 }
 
 .iconWrap {
@@ -170,35 +148,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--primary-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--primary-border);
   transition: transform 0.25s ease;
 }
 
 .metricCard:hover .iconWrap {
   transform: scale(1.1);
-}
-
-.iconWrapBlue {
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.iconWrapGold {
-  background: rgba(251, 191, 36, 0.1);
-  color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.2);
-}
-
-.iconWrapGreen {
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.2);
-}
-
-.iconWrapPurple {
-  background: rgba(139, 92, 246, 0.1);
-  color: #a78bfa;
-  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 .metricHeader {
@@ -210,18 +167,18 @@
 .metricLabel {
   font-size: 11.5px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
 
 .metricIcon {
-  color: #64748b;
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 .metricCard:hover .metricIcon {
-  color: #cbd5e1;
+  color: var(--accent-text);
 }
 
 .metricMain {
@@ -234,40 +191,41 @@
   font-family: var(--font-display, sans-serif);
   font-size: 26px;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: -0.5px;
   line-height: 1;
 }
 
 .metricSub {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 /* Generic Bento Card (Heatmap Wrapper) */
 .bentoCard {
-  background: linear-gradient(145deg, rgba(16, 20, 34, 0.75) 0%, rgba(10, 13, 24, 0.85) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 26px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  box-shadow: var(--card-shadow);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: border-color 0.25s ease;
 }
 
 .bentoCard:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--border-strong);
 }
 
 .cardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 16px;
 }
 
@@ -277,21 +235,21 @@
   gap: 9px;
   font-size: 14px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--text-primary);
   letter-spacing: 0.2px;
 }
 
 .cardTitleIcon {
-  color: #38bdf8;
+  color: var(--accent-text);
 }
 
 .cardBadge {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 600;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
   padding: 3px 10px;
   border-radius: var(--radius-sm);
 }
@@ -310,7 +268,7 @@
 }
 
 .calendarWrapper::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--ui-border-strong);
   border-radius: 4px;
 }
 
@@ -322,8 +280,8 @@
   gap: 16px;
   padding: 20px 22px;
   border-radius: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-soft);
 }
 
 .calendarFallbackIcon {
@@ -334,9 +292,9 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--accent-text);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
 }
 
 .calendarFallbackText {
@@ -350,13 +308,13 @@
 .calendarFallbackTitle {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text-primary);
 }
 
 .calendarFallbackDesc {
   font-size: 0.8rem;
   line-height: 1.5;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .calendarFallbackLink {
@@ -366,9 +324,9 @@
   flex-shrink: 0;
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #e2e8f0;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-bg);
+  color: var(--text-soft);
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
@@ -376,17 +334,18 @@
 }
 
 .calendarFallbackLink:hover {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #f8fafc;
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--text-primary);
 }
 
 /* ========================================================
    High-End Glassmorphic Floating Tooltip (GitHub Style)
+   Tooltip intentionally stays dark in both themes.
    ======================================================== */
 :global(.react-activity-calendar__tooltip) {
-  background: #090d16 !important;
-  color: #f8fafc !important;
+  background: var(--surface-tooltip) !important;
+  color: var(--text-on-accent) !important;
   font-family: var(--font-primary, sans-serif) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -402,65 +361,7 @@
 }
 
 :global(.react-activity-calendar__tooltip-arrow) {
-  fill: #090d16 !important;
-}
-
-[data-theme="light"] :global(.react-activity-calendar__tooltip) {
-  background: #1e293b !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-[data-theme="light"] :global(.react-activity-calendar__tooltip-arrow) {
-  fill: #1e293b !important;
-}
-
-/* Light Theme Overrides */
-[data-theme="light"] .dashboardHeader,
-[data-theme="light"] .metricCard,
-[data-theme="light"] .bentoCard {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-}
-
-[data-theme="light"] .metricNumber,
-[data-theme="light"] .cardTitle {
-  color: #0f172a;
-}
-
-[data-theme="light"] .profileHandle {
-  color: #334155;
-}
-
-[data-theme="light"] .viewProfileBtn {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
-  color: #0f172a;
-}
-
-[data-theme="light"] .calendarFallback {
-  border-color: rgba(15, 23, 42, 0.14);
-  background: #f8fafc;
-}
-
-[data-theme="light"] .calendarFallbackTitle {
-  color: #0f172a;
-}
-
-[data-theme="light"] .calendarFallbackDesc {
-  color: #64748b;
-}
-
-[data-theme="light"] .calendarFallbackLink {
-  border-color: rgba(15, 23, 42, 0.12);
-  background: #ffffff;
-  color: #0f172a;
-}
-
-[data-theme="light"] .calendarFallbackLink:hover {
-  background: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.3);
+  fill: var(--surface-tooltip) !important;
 }
 
 /* Responsive */

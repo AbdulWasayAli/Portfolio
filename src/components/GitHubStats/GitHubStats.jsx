@@ -220,10 +220,10 @@ export default function GitHubStats() {
           {/* Metric Cards Row */}
           <div className={styles.metricsGrid}>
             {/* Repositories */}
-            <div className={`${styles.metricCard} ${styles.metricRepos}`}>
+            <div className={styles.metricCard}>
               <div className={styles.metricHeader}>
                 <span className={styles.metricLabel}>Repositories</span>
-                <div className={`${styles.iconWrap} ${styles.iconWrapBlue}`}>
+                <div className={styles.iconWrap}>
                   <FolderGit2 size={16} />
                 </div>
               </div>
@@ -236,10 +236,10 @@ export default function GitHubStats() {
             </div>
 
             {/* Total Stars */}
-            <div className={`${styles.metricCard} ${styles.metricStars}`}>
+            <div className={styles.metricCard}>
               <div className={styles.metricHeader}>
                 <span className={styles.metricLabel}>Total Stars</span>
-                <div className={`${styles.iconWrap} ${styles.iconWrapGold}`}>
+                <div className={styles.iconWrap}>
                   <Star size={16} />
                 </div>
               </div>
@@ -250,10 +250,10 @@ export default function GitHubStats() {
             </div>
 
             {/* Followers */}
-            <div className={`${styles.metricCard} ${styles.metricFollowers}`}>
+            <div className={styles.metricCard}>
               <div className={styles.metricHeader}>
                 <span className={styles.metricLabel}>Followers</span>
-                <div className={`${styles.iconWrap} ${styles.iconWrapGreen}`}>
+                <div className={styles.iconWrap}>
                   <Users size={16} />
                 </div>
               </div>
@@ -266,10 +266,10 @@ export default function GitHubStats() {
             </div>
 
             {/* Active Cadence */}
-            <div className={`${styles.metricCard} ${styles.metricStreak}`}>
+            <div className={styles.metricCard}>
               <div className={styles.metricHeader}>
                 <span className={styles.metricLabel}>Coding Streak</span>
-                <div className={`${styles.iconWrap} ${styles.iconWrapPurple}`}>
+                <div className={styles.iconWrap}>
                   <Flame size={16} />
                 </div>
               </div>

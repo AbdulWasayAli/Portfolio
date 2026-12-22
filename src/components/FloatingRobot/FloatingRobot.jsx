@@ -16,17 +16,17 @@ function BrandLogoSvg({ size = 20, glow = false }) {
     >
       <defs>
         <linearGradient id="brandGrad1" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8b5cf6" />
-          <stop offset="50%" stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#00e5ff" />
+          <stop offset="0%" stopColor="#a5a0ff" />
+          <stop offset="50%" stopColor="#8b83ff" />
+          <stop offset="100%" stopColor="#6c63ff" />
         </linearGradient>
         <linearGradient id="brandGrad2" x1="16" y1="10" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00e5ff" />
-          <stop offset="100%" stopColor="#34d399" />
+          <stop offset="0%" stopColor="#8b83ff" />
+          <stop offset="100%" stopColor="#5b52e8" />
         </linearGradient>
         {glow && (
           <filter id="brandNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#00e5ff" floodOpacity="0.5" />
+            <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#8b83ff" floodOpacity="0.5" />
           </filter>
         )}
       </defs>
@@ -56,7 +56,7 @@ function BrandLogoSvg({ size = 20, glow = false }) {
         cx="16"
         cy="13"
         r="2"
-        fill="#00e5ff"
+        fill="#a5a0ff"
       />
     </svg>
   );

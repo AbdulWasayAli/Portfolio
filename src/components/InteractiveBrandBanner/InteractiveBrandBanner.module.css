@@ -1,5 +1,5 @@
 /* ========================================================
-   InteractiveBrandBanner — Exact Sheryians Spotlight Style
+   InteractiveBrandBanner — Spotlight Text Reveal
    Color 100% Strictly Inside Letters • Slow & Fluid Motion
    ======================================================== */
 
@@ -48,32 +48,16 @@
   text-transform: uppercase;
 }
 
-/* 1. Base Outline Text
-   - Filled with dark background color to hide internal variable font seams
-   - Crisp, clean 1.2px outline stroke (identical to Sheryians video)
-*/
+/* 1. Base Outline Text — filled with the page background to hide seams */
 .baseOutlineText {
-  color: var(--bg-primary, #030307);
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.22);
-  text-stroke: 1.2px rgba(255, 255, 255, 0.22);
+  color: var(--bg-primary);
+  -webkit-text-stroke: 1.2px var(--outline-color);
+  text-stroke: 1.2px var(--outline-color);
   filter: none;
   transition: -webkit-text-stroke 0.3s ease;
 }
 
-:global([data-theme="light"]) .baseOutlineText {
-  color: #f8fafc;
-  -webkit-text-stroke: 1.2px rgba(15, 23, 42, 0.28);
-  text-stroke: 1.2px rgba(15, 23, 42, 0.28);
-}
-
-/* 2. Fluid Spotlight Text Overlay
-   - Clean, Solid Authentic Color (No cheap rainbow gradient)
-   - Dark Mode: Pure Electric Sky / Ice Cyan (#38bdf8 / #60a5fa)
-   - Light Mode: Deep Royal Indigo / Sapphire (#2563eb / #1d4ed8)
-   - Color is STRICTLY clipped to the letters (-webkit-background-clip: text)
-   - filter: none (ZERO drop shadow, ZERO blur outside letters)
-   - Gentle, smooth circular mask matching the video
-*/
+/* 2. Fluid Spotlight Text Overlay — indigo only, theme-aware */
 .spotlightText {
   position: absolute;
   top: 0;
@@ -81,8 +65,8 @@
   right: 0;
   bottom: 0;
   pointer-events: none;
-  background-color: #38bdf8;
-  background-image: linear-gradient(180deg, #67e8f9 0%, #38bdf8 60%, #0284c7 100%);
+  background-color: var(--primary);
+  background-image: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -101,15 +85,6 @@
     transparent 80%
   );
   transition: opacity 0.3s ease-out;
-}
-
-:global([data-theme="light"]) .spotlightText {
-  background-color: #2563eb;
-  background-image: linear-gradient(180deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: none;
 }
 
 @media (max-width: 768px) {

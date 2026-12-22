@@ -51,7 +51,7 @@
 .orb3 {
   width: 350px;
   height: 350px;
-  background: radial-gradient(circle, #ff6b6b 0%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
   top: 50%;
   left: 40%;
   animation-delay: 4s;
@@ -87,10 +87,10 @@
   width: 100%;
   height: 100%;
   background-image:
-    linear-gradient(var(--border-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
   background-size: 60px 60px;
-  opacity: 0.15;
+  opacity: 0.5;
 }
 
 /* Particles */
@@ -153,7 +153,7 @@
 .greeting {
   display: inline-block;
   font-size: var(--fs-md);
-  color: var(--primary);
+  color: var(--accent-text);
   font-weight: var(--fw-semibold);
   margin-bottom: var(--space-xs);
   letter-spacing: 1px;
@@ -173,7 +173,7 @@
 }
 
 .heroNameHighlight {
-  background: linear-gradient(180deg, #ffffff 15%, #94a3b8 100%);
+  background: var(--heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -181,14 +181,7 @@
   padding: 0 0.14em 0 0.06em;
   margin-left: -0.06em;
   cursor: default;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
-}
-
-:global([data-theme="light"]) .heroNameHighlight {
-  background: linear-gradient(180deg, #0f172a 15%, #475569 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: none;
+  filter: var(--highlight-filter);
 }
 
 /* === Clean, High-End Developer Identity Bar (Apple/Linear Aesthetic) === */
@@ -196,16 +189,16 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  background: rgba(10, 14, 28, 0.72);
-  border: 1px solid rgba(108, 99, 255, 0.35);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--primary-border);
   border-radius: 999px;
   padding: 6px 18px 6px 16px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow:
-    0 8px 24px -6px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(108, 99, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    var(--shadow-md),
+    0 0 16px var(--primary-soft),
+    var(--inset-highlight);
   margin-bottom: var(--space-xl);
   max-width: 100%;
   animation: fadeInUp 0.6s ease 0.2s both;
@@ -218,12 +211,11 @@
 
 .unifiedStatusDeck:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 229, 255, 0.55);
+  border-color: var(--primary);
   box-shadow:
-    0 12px 32px -6px rgba(0, 0, 0, 0.65),
-    0 0 20px rgba(0, 229, 255, 0.2),
-    0 0 28px rgba(108, 99, 255, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    var(--shadow-lg),
+    0 0 24px var(--primary-glow),
+    var(--inset-highlight);
 }
 
 .identityBadge {
@@ -238,14 +230,14 @@
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #f1f5f9;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
 .deckDivider {
   width: 1px;
   height: 16px;
-  background: rgba(108, 99, 255, 0.35);
+  background: var(--primary-border);
   margin: 0 14px;
   flex-shrink: 0;
 }
@@ -268,7 +260,7 @@
 .specialtyText {
   font-size: 13.5px;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--text-soft);
   letter-spacing: 0.2px;
 }
 
@@ -276,9 +268,9 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 600;
-  color: #00e5ff;
-  background: rgba(0, 229, 255, 0.08);
-  border: 1px solid rgba(0, 229, 255, 0.25);
+  color: var(--accent-text);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   padding: 2.5px 9px;
   border-radius: 999px;
   letter-spacing: 0.3px;
@@ -286,48 +278,13 @@
 }
 
 .specialtyTag:hover {
-  background: rgba(0, 229, 255, 0.16);
-  border-color: rgba(0, 229, 255, 0.5);
-}
-
-/* Light Mode Overrides for Status Deck */
-:global([data-theme="light"]) .unifiedStatusDeck {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(108, 99, 255, 0.25);
-  box-shadow:
-    0 4px 16px rgba(15, 23, 42, 0.06),
-    0 0 12px rgba(108, 99, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-:global([data-theme="light"]) .unifiedStatusDeck:hover {
-  border-color: rgba(108, 99, 255, 0.5);
-  box-shadow:
-    0 8px 24px rgba(108, 99, 255, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-:global([data-theme="light"]) .identityTitle {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .deckDivider {
-  background: rgba(108, 99, 255, 0.2);
-}
-
-:global([data-theme="light"]) .specialtyText {
-  color: #475569;
-}
-
-:global([data-theme="light"]) .specialtyTag {
-  color: #6c63ff;
-  background: rgba(108, 99, 255, 0.08);
-  border-color: rgba(108, 99, 255, 0.22);
+  background: var(--primary-soft-hover);
+  border-color: var(--primary);
 }
 
 .heroDescription {
   font-size: clamp(1.02rem, 1.25vw, 1.15rem);
-  color: #94a3b8;
+  color: var(--text-secondary);
   line-height: 1.7;
   letter-spacing: -0.01em;
   margin-bottom: var(--space-2xl);
@@ -336,26 +293,14 @@
   font-weight: 400;
 }
 
-:global([data-theme="light"]) .heroDescription {
-  color: #475569;
-}
-
 .highlightWhite,
 .highlightGradient {
-  background: linear-gradient(180deg, #ffffff 15%, #94a3b8 100%);
+  background: var(--heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   font-weight: 600;
   letter-spacing: 0;
-}
-
-:global([data-theme="light"]) .highlightWhite,
-:global([data-theme="light"]) .highlightGradient {
-  background: linear-gradient(180deg, #0f172a 15%, #475569 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .heroButtons {
@@ -387,9 +332,9 @@
 }
 
 .socialLink:hover {
-  color: var(--primary);
+  color: var(--accent-text);
   border-color: var(--primary);
-  background: rgba(108, 99, 255, 0.1);
+  background: var(--primary-soft);
   transform: translateY(-3px);
   box-shadow: 0 6px 20px var(--primary-glow);
 }
@@ -427,11 +372,9 @@
   height: 350px;
   border-radius: 50%;
   padding: 3px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    0 24px 48px -12px rgba(0, 0, 0, 0.65),
-    0 4px 16px rgba(0, 0, 0, 0.4);
+  background: var(--gradient-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-xl);
   z-index: 1;
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -441,10 +384,10 @@
 
 .heroImageContainer:hover {
   transform: translateY(-5px);
-  border-color: rgba(108, 99, 255, 0.5);
+  border-color: var(--primary-border);
   box-shadow:
-    0 30px 60px -12px rgba(0, 0, 0, 0.75),
-    0 0 25px rgba(108, 99, 255, 0.2);
+    var(--shadow-xl),
+    0 0 25px var(--primary-soft);
 }
 
 .heroProfileImg {
@@ -484,7 +427,7 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1.5px solid var(--border-hover);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 12px var(--primary-glow);
+  box-shadow: var(--shadow-md), 0 0 12px var(--primary-glow);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   animation: floatCapsule 2.5s ease-in-out infinite;
 }
@@ -499,21 +442,21 @@
 }
 
 .scrollArrowSvg {
-  color: var(--primary);
+  color: var(--accent-text);
   animation: bounceArrow 1.6s ease-in-out infinite;
   transition: color var(--transition-fast);
 }
 
 .scrollCapsule:hover {
   border-color: var(--primary);
-  background: rgba(108, 99, 255, 0.12);
+  background: var(--primary-soft);
   box-shadow: 0 10px 30px var(--primary-glow);
   transform: scale(1.08);
 }
 
 .scrollCapsule:hover .scrollText,
 .scrollCapsule:hover .scrollArrowSvg {
-  color: var(--primary);
+  color: var(--accent-text);
 }
 
 @keyframes floatCapsule {
@@ -544,7 +487,7 @@
 .resumeModalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 15, 30, 0.85);
+  background: var(--surface-overlay);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 10000;
@@ -575,7 +518,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--primary-glow);
+  box-shadow: var(--shadow-xl), 0 0 40px var(--primary-glow);
   animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -619,7 +562,7 @@
 }
 
 .resumeCloseBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ui-bg);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   width: 34px;
@@ -634,9 +577,9 @@
 }
 
 .resumeCloseBtn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: #ef4444;
-  color: #ef4444;
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
   transform: rotate(90deg);
 }
 
@@ -644,7 +587,7 @@
   flex: 1;
   width: 100%;
   height: 100%;
-  background: #1e293b;
+  background: var(--surface-screen);
 }
 
 .resumeIframe {
@@ -770,70 +713,4 @@
     gap: 8px;
     flex-shrink: 0;
   }
-}
-
-/* =====================================================
-   LIGHT MODE OVERRIDES FOR HERO
-   ===================================================== */
-:global([data-theme="light"]) .heroNameHighlight {
-  color: #0f172a;
-  background: none;
-  -webkit-background-clip: unset;
-  -webkit-text-fill-color: #0f172a;
-  filter: none;
-}
-
-:global([data-theme="light"]) .unifiedStatusDeck {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 10px 30px -8px rgba(15, 23, 42, 0.08),
-    0 0 20px -2px rgba(99, 102, 241, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .identityTitle {
-  color: #0f172a;
-  text-shadow: none;
-}
-
-:global([data-theme="light"]) .specialtyText {
-  background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #475569 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-:global([data-theme="light"]) .specialtyTag {
-  background: rgba(108, 99, 255, 0.1);
-  color: #6366f1;
-  border: 1px solid rgba(108, 99, 255, 0.2);
-}
-
-:global([data-theme="light"]) .gridOverlay {
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  opacity: 0.6;
-}
-
-:global([data-theme="light"]) .heroImageContainer {
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12), 0 0 35px rgba(108, 99, 255, 0.15);
-}
-
-:global([data-theme="light"]) .heroImageContainer {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
-}
-
-:global([data-theme="light"]) .heroImageContainer:hover {
-  border-color: rgba(108, 99, 255, 0.4);
-  box-shadow: 0 24px 50px -10px rgba(108, 99, 255, 0.2);
-}
-
-:global([data-theme="light"]) .scrollCapsule {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }

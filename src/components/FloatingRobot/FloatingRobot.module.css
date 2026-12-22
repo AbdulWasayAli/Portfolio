@@ -1,6 +1,6 @@
 /* ========================================================
    FloatingRobot.module.css — Ultra-Premium AI Assistant
-   Linear / Vercel obsidian glassmorphism + violet aura
+   Linear / Vercel glassmorphism + indigo aura
    ======================================================== */
 
 .companionContainer {
@@ -14,7 +14,7 @@
 }
 
 /* =====================================================
-   CHAT WINDOW — Ultra-Luxurious Obsidian Glass
+   CHAT WINDOW — Glass Surface
    ===================================================== */
 .chatWindow {
   pointer-events: auto;
@@ -26,14 +26,14 @@
   max-width: calc(100vw - 150px);
   height: 590px;
   max-height: calc(100vh - 160px);
-  background: rgba(15, 23, 42, 0.88);
+  background: var(--surface-chat);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--border-strong);
   border-radius: 24px;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 24px 64px -12px rgba(2, 6, 23, 0.85);
+    var(--shadow-xl),
+    0 0 0 1px var(--ui-bg) inset;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -44,7 +44,7 @@
 .topAccentBar {
   height: 1px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--border-subtle);
   flex-shrink: 0;
 }
 
@@ -56,8 +56,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--ui-bg);
+  border-bottom: 1px solid var(--border-subtle);
   position: relative;
 }
 
@@ -83,12 +83,12 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: #0d1117;
-  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: var(--surface-screen);
+  border: 1px solid var(--primary-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(0, 229, 255, 0.2);
+  box-shadow: 0 4px 14px var(--primary-soft);
   z-index: 1;
 }
 
@@ -99,11 +99,11 @@
   right: -1px;
   width: 9px;
   height: 9px;
-  background: #10b981;
-  border: 1.5px solid #0b0d13;
+  background: var(--success);
+  border: 1.5px solid var(--surface-raised);
   border-radius: 50%;
   z-index: 2;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 6px var(--success);
 }
 
 /* Header Text */
@@ -122,7 +122,7 @@
 .botTitle {
   font-size: 15.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -134,15 +134,15 @@
   justify-content: center;
   width: 17px;
   height: 17px;
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  background: var(--gradient-primary);
   border-radius: 50%;
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+  color: var(--text-on-accent);
+  box-shadow: 0 0 8px var(--primary-glow);
 }
 
 .botStatus {
   font-size: 11.5px;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -150,10 +150,10 @@
 .statusLiveDot {
   width: 6.5px;
   height: 6.5px;
-  background: #10b981;
+  background: var(--success);
   border-radius: 50%;
   animation: liveBeacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+  box-shadow: 0 0 6px var(--success);
 }
 
 @keyframes liveBeacon {
@@ -172,9 +172,9 @@
 
 /* Close button */
 .closeBtn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #a1a1aa;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--text-muted);
   width: 32px;
   height: 32px;
   display: flex;
@@ -186,9 +186,9 @@
 }
 
 .closeBtn:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
   transform: scale(1.06);
 }
 
@@ -214,7 +214,7 @@
 }
 
 .messagesContainer::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--ui-border-strong);
   border-radius: 4px;
 }
 
@@ -239,14 +239,14 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: #0d1117;
-  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: var(--surface-screen);
+  border: 1px solid var(--primary-border);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin-bottom: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Bubbles */
@@ -276,17 +276,17 @@
 }
 
 .boldText {
-  color: #ffffff;
+  color: var(--text-primary);
   font-weight: 650;
 }
 
 .userBubble {
-  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-  color: #ffffff;
+  background: var(--gradient-primary);
+  color: var(--text-on-accent);
   border-bottom-right-radius: 4px;
   box-shadow:
-    0 4px 18px -2px rgba(124, 58, 237, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    0 4px 18px -2px var(--primary-glow),
+    var(--inset-highlight);
   width: fit-content;
   max-width: 100%;
   word-break: normal;
@@ -294,14 +294,16 @@
   text-align: left;
 }
 
+.userBubble .boldText {
+  color: var(--text-on-accent);
+}
+
 .botBubble {
-  background: rgba(23, 27, 38, 0.7);
-  color: #d1d5db;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-bot-bubble);
+  color: var(--text-soft);
+  border: 1px solid var(--border-subtle);
   border-bottom-left-radius: 4px;
-  box-shadow:
-    0 4px 16px -4px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  box-shadow: var(--shadow-sm);
   width: fit-content;
   max-width: 100%;
 }
@@ -326,9 +328,9 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 500;
   padding: 3px 8px;
@@ -338,16 +340,16 @@
 }
 
 .voiceBtn:hover {
-  background: rgba(139, 92, 246, 0.18);
-  border-color: rgba(167, 139, 250, 0.4);
-  color: #c084fc;
+  background: var(--primary-soft-hover);
+  border-color: var(--primary-border);
+  color: var(--accent-text);
   transform: translateY(-1px);
 }
 
 .voiceBtnActive {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
   animation: voicePulse 1.5s infinite;
 }
 
@@ -374,8 +376,8 @@
 .projectMiniCard {
   display: block;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--ui-bg);
+  border: 1px solid var(--border-subtle);
   padding: 8px 12px;
   border-radius: 12px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -383,8 +385,8 @@
 }
 
 .projectMiniCard:hover {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(167, 139, 250, 0.4);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
   transform: translateX(3px);
 }
 
@@ -397,23 +399,23 @@
 .projectMiniName {
   font-size: 12.5px;
   font-weight: 650;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .projectMiniIcon {
-  color: #a78bfa;
+  color: var(--accent-text);
 }
 
 .projectMiniTag {
   display: block;
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
 .projectMiniTech {
   font-size: 10.5px;
-  color: #a78bfa;
+  color: var(--accent-text);
   margin-top: 4px;
   font-family: monospace;
 }
@@ -429,7 +431,7 @@
 .typingDots span {
   width: 6.5px;
   height: 6.5px;
-  background: #a78bfa;
+  background: var(--primary-light);
   border-radius: 50%;
   opacity: 0.4;
   animation: typingBounce 1.4s infinite ease-in-out;
@@ -466,7 +468,7 @@
   flex-wrap: wrap;
   gap: 7px;
   padding: 10px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .quickChips::-webkit-scrollbar {
@@ -478,9 +480,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #94a3b8;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--text-muted);
   font-size: 11.5px;
   font-weight: 500;
   padding: 6px 13px;
@@ -493,20 +495,20 @@
 }
 
 .chipIcon {
-  color: #00e5ff;
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
 .chipBtn:hover {
-  background: rgba(0, 229, 255, 0.12);
-  border-color: rgba(0, 229, 255, 0.4);
-  color: #ffffff;
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--text-primary);
   transform: translateY(-1.5px);
-  box-shadow: 0 4px 14px -2px rgba(0, 229, 255, 0.25);
+  box-shadow: 0 4px 14px -2px var(--primary-soft);
 }
 
 .chipBtn:hover .chipIcon {
-  color: #ffffff;
+  color: var(--accent-text);
 }
 
 /* =====================================================
@@ -514,26 +516,26 @@
    ===================================================== */
 .chatInputForm {
   padding: 10px 18px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .inputWrapper {
   display: flex;
   align-items: center;
-  background: rgba(20, 24, 35, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--surface-soft);
+  border: 1px solid var(--ui-border);
   border-radius: 16px;
   padding: 4px 5px 4px 15px;
   transition: all 0.25s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) inset;
+  box-shadow: var(--input-inset-shadow);
 }
 
 .inputWrapper:focus-within {
-  border-color: rgba(167, 139, 250, 0.6);
+  border-color: var(--primary);
   box-shadow:
-    0 0 0 3px rgba(139, 92, 246, 0.15),
-    0 4px 20px -4px rgba(139, 92, 246, 0.25);
-  background: rgba(24, 28, 42, 0.95);
+    0 0 0 3px var(--primary-soft),
+    0 4px 20px -4px var(--primary-soft);
+  background: var(--surface-input-focus);
 }
 
 .chatInput {
@@ -541,21 +543,22 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
+  color: var(--text-primary);
   font-size: 13.5px;
   padding: 9px 0;
   font-weight: 400;
 }
 
 .chatInput::placeholder {
-  color: #4b5563;
+  color: var(--text-placeholder);
+  opacity: 1;
   font-weight: 400;
 }
 
 .sendBtn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--ui-bg);
   border: none;
-  color: #4b5563;
+  color: var(--text-muted);
   width: 34px;
   height: 34px;
   border-radius: 11px;
@@ -568,15 +571,15 @@
 }
 
 .sendBtnActive {
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  color: #ffffff;
+  background: var(--gradient-primary);
+  color: var(--text-on-accent);
   cursor: pointer;
-  box-shadow: 0 4px 16px -2px rgba(139, 92, 246, 0.6);
+  box-shadow: 0 4px 16px -2px var(--primary-glow);
 }
 
 .sendBtnActive:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 22px -1px rgba(139, 92, 246, 0.8);
+  box-shadow: 0 6px 22px -1px var(--primary-glow);
 }
 
 
@@ -605,13 +608,13 @@
   position: absolute;
   top: 5px;
   right: -2px;
-  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-  color: #ffffff;
+  background: var(--gradient-primary);
+  color: var(--text-on-accent);
   font-size: 9px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 12px var(--primary-glow);
   z-index: 10;
   animation: alertPulse 1.8s infinite;
 }
@@ -648,7 +651,7 @@
   top: 35%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(108, 99, 255, 0.25) 0%, rgba(0, 212, 170, 0.12) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-glow) 0%, var(--primary-soft) 50%, transparent 70%);
   border-radius: 50%;
   filter: blur(18px);
   pointer-events: none;
@@ -676,7 +679,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px dashed rgba(108, 99, 255, 0.22);
+  border: 1px dashed var(--primary-soft-hover);
   pointer-events: none;
   animation: orbitSpin 12s linear infinite;
 }
@@ -688,9 +691,9 @@
   left: 50%;
   width: 6px;
   height: 6px;
-  background: var(--accent, #00d4aa);
+  background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent, #00d4aa);
+  box-shadow: 0 0 8px var(--accent);
   transform: translateX(-50%);
 }
 
@@ -726,9 +729,9 @@
 .antennaBall {
   width: 8px;
   height: 8px;
-  background: var(--accent, #00d4aa);
+  background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent, #00d4aa);
+  box-shadow: 0 0 8px var(--accent);
   animation: blinkBall 2s ease-in-out infinite alternate;
 }
 
@@ -746,7 +749,7 @@
 .antennaStem {
   width: 2px;
   height: 7px;
-  background: linear-gradient(to bottom, var(--accent, #00d4aa), #3b3a58);
+  background: linear-gradient(to bottom, var(--accent), var(--border-strong));
 }
 
 /* Head */
@@ -754,13 +757,13 @@
   position: relative;
   width: 58px;
   height: 44px;
-  background: linear-gradient(145deg, #1e1d32, #141324);
-  border: 1.5px solid rgba(108, 99, 255, 0.35);
+  background: var(--robot-surface);
+  border: 1.5px solid var(--border-control);
   border-radius: 15px 15px 13px 13px;
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 12px rgba(108, 99, 255, 0.15);
+    var(--shadow-md),
+    var(--inset-highlight),
+    0 0 12px var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -769,7 +772,7 @@
 }
 
 .robotStage:hover .head {
-  border-color: rgba(0, 212, 170, 0.5);
+  border-color: var(--primary-border);
 }
 
 /* Visor Screen */
@@ -777,9 +780,9 @@
   position: relative;
   width: 44px;
   height: 29px;
-  background: #090812;
+  background: var(--surface-screen);
   border-radius: 9px;
-  border: 1px solid rgba(108, 99, 255, 0.28);
+  border: 1px solid var(--border-screen);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -795,7 +798,8 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(0, 212, 170, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+  opacity: 0.7;
   animation: scan 2.4s linear infinite;
   pointer-events: none;
 }
@@ -821,7 +825,7 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: rgba(0, 212, 170, 0.08);
+  background: var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -830,9 +834,9 @@
 .eye {
   width: 6.5px;
   height: 6.5px;
-  background: var(--accent, #00d4aa);
+  background: var(--accent-light);
   border-radius: 50%;
-  box-shadow: 0 0 7px var(--accent, #00d4aa);
+  box-shadow: 0 0 7px var(--accent-light);
   transition: transform 0.06s ease-out;
 }
 
@@ -861,7 +865,8 @@
 .mouth span {
   width: 3px;
   height: 2px;
-  background: rgba(108, 99, 255, 0.45);
+  background: var(--accent);
+  opacity: 0.45;
   border-radius: 1px;
 }
 
@@ -872,8 +877,8 @@
   transform: translateY(-50%);
   width: 4px;
   height: 13px;
-  background: #25243e;
-  border: 1px solid rgba(108, 99, 255, 0.3);
+  background: var(--surface-control);
+  border: 1px solid var(--border-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -892,7 +897,7 @@
 .earDot {
   width: 2px;
   height: 2px;
-  background: var(--accent, #00d4aa);
+  background: var(--accent-light);
   border-radius: 50%;
 }
 
@@ -900,9 +905,9 @@
 .neck {
   width: 13px;
   height: 4px;
-  background: #1b1a2e;
-  border-left: 1px solid rgba(108, 99, 255, 0.3);
-  border-right: 1px solid rgba(108, 99, 255, 0.3);
+  background: var(--surface-neck);
+  border-left: 1px solid var(--border-control);
+  border-right: 1px solid var(--border-control);
 }
 
 /* Chest */
@@ -910,23 +915,23 @@
   position: relative;
   width: 46px;
   height: 34px;
-  background: linear-gradient(145deg, #1b1a2e, #131222);
-  border: 1.5px solid rgba(108, 99, 255, 0.28);
+  background: var(--robot-surface-chest);
+  border: 1.5px solid var(--border-screen);
   border-radius: 9px 9px 13px 13px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-md);
 }
 
 .coreReactor {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--accent, #00d4aa) 30%, var(--primary, #6c63ff) 80%);
-  box-shadow: 0 0 8px var(--accent, #00d4aa);
+  background: radial-gradient(circle, var(--accent-light) 30%, var(--primary) 80%);
+  box-shadow: 0 0 8px var(--accent);
   animation: corePulse 2s ease-in-out infinite alternate;
 }
 
@@ -950,7 +955,7 @@
 .chestLines span {
   width: 6px;
   height: 1.5px;
-  background: rgba(108, 99, 255, 0.35);
+  background: var(--border-control);
   border-radius: 1px;
 }
 
@@ -975,15 +980,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #25243e;
-  border: 1px solid rgba(108, 99, 255, 0.3);
+  background: var(--surface-control);
+  border: 1px solid var(--border-control);
 }
 
 .forearm {
   width: 4.5px;
   height: 15px;
-  background: linear-gradient(to bottom, #1b1a2e, #131222);
-  border: 1px solid rgba(108, 99, 255, 0.25);
+  background: var(--robot-arm);
+  border: 1px solid var(--border-control);
   border-radius: 3px;
   margin-top: -2px;
 }
@@ -995,23 +1000,23 @@
   gap: 5px;
   margin-top: 7px;
   padding: 3px 9px;
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.22);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   border-radius: 999px;
   transition: all 0.3s ease;
 }
 
 .robotStage:hover .statusPill {
-  border-color: rgba(0, 212, 170, 0.4);
-  background: rgba(0, 212, 170, 0.08);
+  border-color: var(--primary);
+  background: var(--primary-soft-hover);
 }
 
 .statusDot {
   width: 5px;
   height: 5px;
-  background: var(--accent, #00d4aa);
+  background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 5px var(--accent, #00d4aa);
+  box-shadow: 0 0 5px var(--accent);
   animation: blinkDot 1.6s ease-in-out infinite;
 }
 
@@ -1030,7 +1035,7 @@
 .statusText {
   font-size: 9px;
   font-family: var(--font-mono, monospace);
-  color: #c4c1f5;
+  color: var(--accent-text);
   letter-spacing: 0.3px;
 }
 
@@ -1098,120 +1103,4 @@
   .chatInput {
     font-size: 13px;
   }
-}
-
-/* =====================================================
-   LIGHT MODE OVERRIDES FOR AI ASSISTANT CHAT
-   ===================================================== */
-:global([data-theme="light"]) .chatWindow {
-  background: rgba(255, 255, 255, 0.96);
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.18), 0 0 40px rgba(108, 99, 255, 0.12);
-}
-
-:global([data-theme="light"]) .chatHeader {
-  background: rgba(15, 23, 42, 0.02);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .head {
-  background: linear-gradient(145deg, #ffffff, #f1f5f9);
-  border-color: rgba(15, 23, 42, 0.15);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .visor {
-  background: #0f172a;
-  border-color: rgba(15, 23, 42, 0.2);
-}
-
-:global([data-theme="light"]) .chest {
-  background: linear-gradient(145deg, #ffffff, #f1f5f9);
-  border-color: rgba(15, 23, 42, 0.15);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-}
-
-:global([data-theme="light"]) .ear {
-  background: #e2e8f0;
-  border-color: rgba(15, 23, 42, 0.15);
-}
-
-:global([data-theme="light"]) .neck {
-  background: #cbd5e1;
-  border-color: rgba(15, 23, 42, 0.15);
-}
-
-:global([data-theme="light"]) .armSegment {
-  background: #e2e8f0;
-  border-color: rgba(15, 23, 42, 0.15);
-}
-
-:global([data-theme="light"]) .thrusterNozzle {
-  background: #e2e8f0;
-  border-color: rgba(15, 23, 42, 0.15);
-}
-
-:global([data-theme="light"]) .statusPill {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-}
-
-:global([data-theme="light"]) .statusText {
-  color: #475569;
-}
-
-:global([data-theme="light"]) .botTitle {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .botStatus {
-  color: #64748b;
-}
-
-:global([data-theme="light"]) .botBubble {
-  background: #f1f5f9;
-  color: #1e293b;
-  border-color: #e2e8f0;
-}
-
-:global([data-theme="light"]) .boldText {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .projectMiniCard {
-  background: #ffffff;
-  border-color: #e2e8f0;
-}
-
-:global([data-theme="light"]) .projectMiniName {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .projectMiniTag {
-  color: #64748b;
-}
-
-:global([data-theme="light"]) .chipBtn {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
-  color: #475569;
-}
-
-:global([data-theme="light"]) .chipBtn:hover {
-  background: rgba(108, 99, 255, 0.12);
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .inputWrapper {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-:global([data-theme="light"]) .chatInput {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .chatInput::placeholder {
-  color: #94a3b8;
 }

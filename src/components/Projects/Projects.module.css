@@ -4,7 +4,7 @@
   overflow: hidden;
 }
 
-/* Ambient Floating Neon Orbs for Projects */
+/* Ambient Floating Indigo Orbs for Projects */
 .projects::before {
   content: '';
   position: absolute;
@@ -12,7 +12,7 @@
   right: -5%;
   width: 550px;
   height: 550px;
-  background: radial-gradient(circle, rgba(108, 99, 255, 0.14) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(90px);
   pointer-events: none;
@@ -27,7 +27,7 @@
   left: -8%;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(0, 212, 170, 0.12) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-soft-hover) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(85px);
   pointer-events: none;
@@ -73,7 +73,7 @@
   position: absolute;
   top: 50%; left: 50%;
   width: 0; height: 0;
-  background: rgba(108,99,255,0.15);
+  background: var(--primary-soft);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   transition: width 0.4s, height 0.4s;
@@ -91,7 +91,7 @@
 
 .filterBtn.active {
   background: var(--gradient-primary);
-  color: #fff;
+  color: var(--text-on-accent);
   border-color: transparent;
   box-shadow: 0 4px 18px var(--primary-glow);
 }
@@ -105,23 +105,24 @@
 
 .projectCard {
   position: relative;
-  background: rgba(18, 24, 38, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   animation: cardReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.28s ease, 
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
               box-shadow 0.28s ease;
   cursor: pointer;
 }
 
 .projectCard:hover {
   transform: translateY(-5px);
-  border-color: rgba(108, 99, 255, 0.35);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 20px rgba(108, 99, 255, 0.15);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-lg), 0 0 20px var(--primary-soft);
 }
 
 /* Image */
@@ -129,102 +130,11 @@
   position: relative;
   overflow: hidden;
   height: 230px;
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--bg-tertiary);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
-}
-
-/* Corner Floating Live Preview Pill (Subtle Glassmorphism) */
-.cornerLivePill {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  color: #ffffff;
-  text-decoration: none;
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-
-.cornerLivePill:hover {
-  transform: translateY(-2px);
-  background: rgba(15, 23, 42, 0.9);
-  border-color: rgba(0, 255, 170, 0.45);
-  box-shadow: 0 6px 20px rgba(0, 255, 170, 0.25), 0 2px 8px rgba(0, 0, 0, 0.5);
-  color: #ffffff;
-}
-
-.titleActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.liveSiteLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  border-radius: 9999px;
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(108, 99, 255, 0.35) 0%, rgba(0, 229, 255, 0.2) 100%);
-  box-shadow: 0 2px 10px rgba(0, 229, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-
-.liveSiteLink:hover {
-  color: #ffffff;
-  border-color: rgba(0, 229, 255, 0.7);
-  background: linear-gradient(135deg, rgba(108, 99, 255, 0.55) 0%, rgba(0, 229, 255, 0.4) 100%);
-  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-}
-
-.cornerLivePill:hover {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 6px 24px rgba(0, 229, 255, 0.6), 0 2px 10px rgba(0, 0, 0, 0.4);
-  color: #ffffff;
-}
-
-/* Pulsing radar dot */
-.livePulseDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00ffaa;
-  box-shadow: 0 0 8px #00ffaa;
-  animation: liveRadarPulse 1.8s infinite;
-}
-
-@keyframes liveRadarPulse {
-  0% { transform: scale(0.9); opacity: 0.85; }
-  50% { transform: scale(1.35); opacity: 1; }
-  100% { transform: scale(0.9); opacity: 0.85; }
 }
 
 .projectImage {
@@ -232,7 +142,7 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: brightness(0.92);
+  filter: brightness(var(--project-image-brightness));
 }
 
 /* Mobile apps look amazing when fitted properly without aggressive cropping */
@@ -243,7 +153,7 @@
 
 .projectCard:hover .projectImage {
   transform: scale(1.06);
-  filter: brightness(0.85);
+  filter: brightness(var(--project-image-brightness-hover));
 }
 
 .comingSoonPlaceholder {
@@ -262,7 +172,7 @@
 .imageOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(10,10,20,0.9) 0%, rgba(10,10,20,0.2) 60%, transparent 100%);
+  background: var(--image-overlay);
   opacity: 0;
   transition: opacity 0.4s ease;
   display: flex;
@@ -284,7 +194,6 @@
   border-radius: var(--radius-full);
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
-  transition: all var(--transition-fast);
   transform: translateY(10px);
   opacity: 0;
   transition: all 0.3s ease;
@@ -300,24 +209,25 @@
 }
 
 .githubBtn {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--media-control-bg);
+  color: var(--media-control-text);
+  border: 1px solid var(--media-control-border);
   backdrop-filter: blur(8px);
 }
 
 .githubBtn:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--media-control-bg-hover);
 }
 
 .liveBtn {
-  background: var(--primary);
-  color: #fff;
+  background: var(--gradient-primary);
+  color: var(--text-on-accent);
+  border: 1px solid transparent;
   box-shadow: 0 4px 12px var(--primary-glow);
 }
 
 .liveBtn:hover {
-  background: var(--primary-light);
+  background: var(--gradient-accent);
 }
 
 /* Content */
@@ -341,6 +251,7 @@
 .projectTitle {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
+  color: var(--text-primary);
   margin-bottom: 0;
   transition: color var(--transition-fast);
 }
@@ -359,20 +270,20 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--text-muted);
   text-decoration: none;
   transition: all 0.25s ease;
   cursor: pointer;
 }
 
 .titleIconBtn:hover {
-  background: rgba(108, 99, 255, 0.25);
-  border-color: rgba(108, 99, 255, 0.45);
-  color: #ffffff;
+  background: var(--primary-soft-hover);
+  border-color: var(--primary-border);
+  color: var(--accent-text);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+  box-shadow: 0 4px 12px var(--primary-soft);
 }
 
 .detailHint {
@@ -382,9 +293,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.2);
-  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--accent-text);
   opacity: 0.6;
   transition: all 0.3s ease;
   flex-shrink: 0;
@@ -393,13 +304,13 @@
 .projectCard:hover .detailHint {
   opacity: 1;
   background: var(--primary);
-  color: #fff;
+  color: var(--text-on-accent);
   transform: translate(2px, -2px);
   box-shadow: 0 4px 10px var(--primary-glow);
 }
 
 .projectCard:hover .projectTitle {
-  color: var(--primary);
+  color: var(--accent-text);
 }
 
 .projectDesc {
@@ -421,15 +332,15 @@
   font-family: var(--font-mono);
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: rgba(108, 99, 255, 0.08);
-  color: var(--primary);
-  border: 1px solid rgba(108, 99, 255, 0.2);
+  background: var(--primary-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--primary-border);
   transition: all var(--transition-fast);
 }
 
 .projectCard:hover .tag {
-  background: rgba(108, 99, 255, 0.15);
-  border-color: rgba(108, 99, 255, 0.35);
+  background: var(--primary-soft-hover);
+  border-color: var(--primary-border);
 }
 
 /* === Responsive === */
@@ -440,144 +351,4 @@
 @media (max-width: 576px) {
   .projectsGrid { grid-template-columns: 1fr; }
   .imageWrapper { height: 190px; }
-}
-
-/* =====================================================
-   LIGHT MODE OVERRIDES FOR PROJECTS
-   ===================================================== */
-:global([data-theme="light"]) .projectCard {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-}
-
-:global([data-theme="light"]) .projectCardActive,
-:global([data-theme="light"]) .projectCard:hover {
-  border-color: rgba(108, 99, 255, 0.4);
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1), 0 0 25px rgba(108, 99, 255, 0.12);
-}
-
-:global([data-theme="light"]) .imageWrapper {
-  background: #f1f5f9;
-}
-
-:global([data-theme="light"]) .projectImage {
-  filter: brightness(0.98);
-}
-
-:global([data-theme="light"]) .projectCard:hover .projectImage {
-  filter: brightness(0.95);
-}
-
-:global([data-theme="light"]) .filterBtn {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.1);
-  color: #475569;
-}
-
-:global([data-theme="light"]) .filterBtn:hover {
-  color: #0f172a;
-  border-color: var(--primary);
-}
-
-:global([data-theme="light"]) .filterBtn.active {
-  background: var(--gradient-primary);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
-}
-
-:global([data-theme="light"]) .projectTitle {
-  color: #0f172a;
-}
-
-:global([data-theme="light"]) .projectDesc {
-  color: #475569;
-}
-
-:global([data-theme="light"]) .tag {
-  background: rgba(108, 99, 255, 0.08);
-  color: #6366f1;
-  border-color: rgba(108, 99, 255, 0.18);
-}
-
-:global([data-theme="light"]) .githubBtn {
-  background: rgba(15, 23, 42, 0.85);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-
-
-/* =========================================================================
-   PREMIUM INTEGRATED CARD FOOTER BAR (Layout 1)
-   ========================================================================= */
-.cardFooterBar {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-/* Primary Live Preview Button — Exact Portfolio Cyan/Violet Gradient */
-.cardFooterLiveBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 9999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: #ffffff;
-  text-decoration: none;
-  background: linear-gradient(135deg, #6C63FF 0%, #00E5FF 100%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-
-.cardFooterLiveBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(0, 229, 255, 0.55), 0 4px 10px rgba(0, 0, 0, 0.3);
-  color: #ffffff;
-}
-
-/* Secondary Case Study Button */
-.cardFooterCaseBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 9999px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #c4c0e0;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-
-.cardFooterCaseBtn:hover {
-  background: rgba(108, 99, 255, 0.2);
-  border-color: rgba(108, 99, 255, 0.45);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-/* Category fallback pill when project isn't live yet */
-.cardFooterCategoryBadge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #8b83ff;
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.22);
-  padding: 4px 10px;
-  border-radius: 20px;
 }
