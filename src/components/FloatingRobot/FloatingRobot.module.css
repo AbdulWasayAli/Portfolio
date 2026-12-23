@@ -83,12 +83,13 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: var(--surface-screen);
-  border: 1px solid var(--primary-border);
+  background: var(--logo-mark-bg);
+  color: #ffffff;
+  border: 1px solid var(--logo-mark-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px var(--primary-soft);
+  box-shadow: var(--logo-mark-shadow);
   z-index: 1;
 }
 
@@ -239,8 +240,9 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: var(--surface-screen);
-  border: 1px solid var(--primary-border);
+  background: var(--logo-mark-bg);
+  color: #ffffff;
+  border: 1px solid var(--logo-mark-border);
   display: flex;
   align-items: center;
   justify-content: center;

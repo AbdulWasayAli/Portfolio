@@ -75,6 +75,13 @@
   --robot-arm: linear-gradient(to bottom, #1b1a2e, #131222);
   --drawer-shadow: -10px 0 40px rgba(0, 0, 0, 0.7);
 
+  /* Brand logo mark (shared by navbar + assistant avatars) */
+  --logo-mark-bg: linear-gradient(145deg, #7c73ff 0%, #5b52e8 55%, #4a41cf 100%);
+  --logo-mark-border: rgba(255, 255, 255, 0.2);
+  --logo-mark-border-hover: rgba(255, 255, 255, 0.32);
+  --logo-mark-shadow: 0 6px 16px -8px rgba(91, 82, 232, 0.6), 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --logo-mark-shadow-hover: 0 10px 22px -8px rgba(91, 82, 232, 0.75), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+
   /* === Functional / Feedback Colors === */
   --success: #34d399;
   --success-soft: rgba(52, 211, 153, 0.12);
@@ -258,6 +265,8 @@
   --robot-surface-chest: linear-gradient(145deg, #ffffff, #f1f5f9);
   --robot-arm: linear-gradient(to bottom, #ffffff, #e2e8f0);
   --drawer-shadow: -10px 0 40px rgba(15, 23, 42, 0.14);
+  --logo-mark-bg: linear-gradient(145deg, #6f66ff 0%, #574ee3 55%, #463dcc 100%);
+  --logo-mark-shadow: 0 6px 16px -8px rgba(87, 78, 227, 0.55), 0 2px 6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(15, 23, 42, 0.16);
 
   /* Functional colors tuned for light backgrounds */
   --success: #059669;

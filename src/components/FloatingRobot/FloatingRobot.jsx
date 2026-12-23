@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ArrowUp, X, ExternalLink, Zap, FolderGit2, Cpu, Briefcase, PhoneCall } from 'lucide-react';
 import styles from './FloatingRobot.module.css';
 
-// Authentic Wasay brand geometric 'W'
-function BrandLogoSvg({ size = 20, glow = false }) {
+// Wasay brand geometric 'W' — matches navbar logo mark
+function BrandLogoSvg({ size = 20 }) {
   return (
     <svg
       width={size}
@@ -13,50 +13,14 @@ function BrandLogoSvg({ size = 20, glow = false }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       style={{ display: 'block' }}
+      aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="brandGrad1" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#a5a0ff" />
-          <stop offset="50%" stopColor="#8b83ff" />
-          <stop offset="100%" stopColor="#6c63ff" />
-        </linearGradient>
-        <linearGradient id="brandGrad2" x1="16" y1="10" x2="28" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8b83ff" />
-          <stop offset="100%" stopColor="#5b52e8" />
-        </linearGradient>
-        {glow && (
-          <filter id="brandNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#8b83ff" floodOpacity="0.5" />
-          </filter>
-        )}
-      </defs>
       <path
-        d="M5 8L11 24L16 13L21 24L27 8"
-        stroke="rgba(255, 255, 255, 0.12)"
-        strokeWidth="3.2"
+        d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5"
+        stroke="currentColor"
+        strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <path
-        d="M5 8L11 24L16 13"
-        stroke="url(#brandGrad1)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M16 13L21 24L27 8"
-        stroke="url(#brandGrad2)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        filter={glow ? "url(#brandNeonGlow)" : undefined}
-      />
-      <circle
-        cx="16"
-        cy="13"
-        r="2"
-        fill="#a5a0ff"
       />
     </svg>
   );
@@ -293,7 +257,7 @@ export default function FloatingRobot() {
                 {/* Premium Brand Logo Avatar */}
                 <div className={styles.botAvatarWrapper}>
                   <div className={styles.aiAvatarSquircle}>
-                    <BrandLogoSvg size={22} glow />
+                    <BrandLogoSvg size={21} />
                   </div>
                 </div>
 

@@ -24,24 +24,16 @@
   justify-content: center;
   flex-shrink: 0;
   color: #ffffff;
-  background: linear-gradient(145deg, #7c73ff 0%, #5b52e8 55%, #4a41cf 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 6px 16px -8px rgba(91, 82, 232, 0.6),
-    0 2px 6px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  background: var(--logo-mark-bg);
+  border: 1px solid var(--logo-mark-border);
+  box-shadow: var(--logo-mark-shadow);
   overflow: hidden;
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .logoWrapper:hover .logoMark {
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow:
-    0 10px 22px -8px rgba(91, 82, 232, 0.75),
-    0 4px 10px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  border-color: var(--logo-mark-border-hover);
+  box-shadow: var(--logo-mark-shadow-hover);
 }
 
 /* Subtle diagonal sheen sweep on hover */
@@ -106,15 +98,6 @@
 }
 
 /* Light theme refinements */
-:global([data-theme="light"]) .logoMark {
-  background: linear-gradient(145deg, #6f66ff 0%, #574ee3 55%, #463dcc 100%);
-  box-shadow:
-    0 6px 16px -8px rgba(87, 78, 227, 0.55),
-    0 2px 6px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.16);
-}
-
 :global([data-theme="light"]) .accentDot {
   background: #5b52e8;
   box-shadow: 0 0 0 1px rgba(91, 82, 232, 0.18);
