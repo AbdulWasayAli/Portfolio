@@ -1,5 +1,5 @@
 /* ========================================================================= */
-/* BRAND LOGO — refined indigo monogram mark + clean Outfit wordmark         */
+/* BRAND LOGO - refined gold monogram mark + clean Outfit wordmark          */
 /* Single-hue, theme-aware, no rainbow gradients or neon glow.              */
 /* ========================================================================= */
 
@@ -13,7 +13,7 @@
   position: relative;
 }
 
-/* Solid indigo squircle mark — consistent in both themes */
+/* Solid gold squircle mark - consistent in both themes */
 .logoMark {
   position: relative;
   width: 38px;
@@ -62,7 +62,7 @@
   display: block;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 1px 1px rgba(15, 10, 60, 0.35));
+  filter: drop-shadow(0 1px 1px rgba(46, 24, 0, 0.35));
 }
 
 /* Wordmark */
@@ -86,8 +86,8 @@
   height: 4px;
   margin-left: 3px;
   border-radius: 50%;
-  background: var(--primary-light, #8b83ff);
-  box-shadow: 0 0 0 1px rgba(139, 131, 255, 0.22);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 1px var(--primary-soft-hover);
   align-self: flex-end;
   margin-bottom: 2px;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -99,8 +99,8 @@
 
 /* Light theme refinements */
 :global([data-theme="light"]) .accentDot {
-  background: #5b52e8;
-  box-shadow: 0 0 0 1px rgba(91, 82, 232, 0.18);
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-soft-hover);
 }
 
 /* Responsive sizing */

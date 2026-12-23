@@ -4,7 +4,7 @@
   overflow: hidden;
 }
 
-/* Ambient Indigo Glow for Skills */
+/* Ambient Gold Glow for Skills */
 .skills::before {
   content: '';
   position: absolute;
@@ -13,7 +13,7 @@
   transform: translateX(-50%);
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(108, 99, 255, 0.12) 0%, rgba(108, 99, 255, 0.05) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(95px);
   pointer-events: none;
@@ -97,10 +97,10 @@
 }
 
 .categoryCard:hover .categoryIcon {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--primary-solid) 0%, var(--primary-dark) 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 22px rgba(108, 99, 255, 0.35);
+  box-shadow: 0 8px 22px var(--primary-glow);
   transform: scale(1.06) rotate(-3deg);
 }
 
@@ -199,9 +199,9 @@
 }
 
 .skillItem:hover .skillLevel {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
+  background: var(--primary-solid);
+  border-color: var(--primary-solid);
+  color: var(--text-on-accent);
 }
 
 /* Progress bar track */
@@ -218,7 +218,7 @@
 .progressFill {
   height: 100%;
   background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
-  box-shadow: 0 0 8px rgba(108, 99, 255, 0.25);
+  box-shadow: 0 0 8px var(--primary-glow);
   border-radius: var(--radius-full);
   width: 0;
   transition: width 1s ease-out;

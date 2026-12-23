@@ -100,7 +100,7 @@
 }
 
 .cyberContactCard:hover .cyberIconBadge {
-  background: var(--gradient-accent);
+  background: var(--gradient-primary);
   color: var(--text-on-accent);
   border-color: var(--primary-border);
   box-shadow: 0 0 24px var(--primary-glow);
@@ -360,7 +360,7 @@
 
 .submitButton:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: var(--gradient-accent);
+  background: var(--gradient-primary-hover);
   box-shadow: 0 8px 24px var(--primary-glow);
 }
 
@@ -648,7 +648,7 @@
 
 .modalConfirmBtn:hover {
   transform: translateY(-2px);
-  background: var(--gradient-accent);
+  background: var(--gradient-primary-hover);
   box-shadow: 0 8px 24px var(--primary-glow);
 }
 

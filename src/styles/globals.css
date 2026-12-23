@@ -111,7 +111,7 @@ textarea {
 }
 
 ::selection {
-  background-color: var(--primary);
+  background-color: var(--primary-solid);
   color: var(--text-on-accent);
 }
 

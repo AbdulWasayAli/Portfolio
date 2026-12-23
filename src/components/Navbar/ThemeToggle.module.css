@@ -1,6 +1,6 @@
 /* ========================================================
    Refined Minimalist Theme Toggle (High-End Developer Look)
-   Consistent with Navbar glassmorphism & single indigo accent
+   Consistent with Navbar glassmorphism & single gold accent
    ======================================================== */
 
 .themeBtn {
@@ -61,7 +61,7 @@
   justify-content: center;
 }
 
-/* Theme Icons — unified indigo accent */
+/* Theme Icons - unified gold accent */
 .moonIcon {
   color: var(--accent-text);
   filter: drop-shadow(0 0 6px var(--primary-glow));

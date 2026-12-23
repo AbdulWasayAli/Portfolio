@@ -41,8 +41,8 @@
 }
 
 .nodeActive {
-  background: var(--pd-accent-soft, rgba(108, 99, 255, 0.12));
-  border-color: var(--pd-accent-border, rgba(108, 99, 255, 0.34));
+  background: var(--pd-accent-soft, rgba(245, 158, 11, 0.12));
+  border-color: var(--pd-accent-border, rgba(245, 158, 11, 0.34));
 }
 
 .nodeStep {
@@ -55,7 +55,7 @@
 }
 
 .nodeActive .nodeStep {
-  color: var(--pd-accent, #9089ff);
+  color: var(--pd-accent, #fbbf24);
 }
 
 .nodeTitle {
@@ -100,7 +100,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--pd-accent, #9089ff);
+  color: var(--pd-accent, #fbbf24);
 }
 
 .techPills {
@@ -114,9 +114,9 @@
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--pd-accent-soft, rgba(108, 99, 255, 0.12));
-  border: 1px solid var(--pd-accent-border, rgba(108, 99, 255, 0.34));
-  color: var(--pd-accent, #9089ff);
+  background: var(--pd-accent-soft, rgba(245, 158, 11, 0.12));
+  border: 1px solid var(--pd-accent-border, rgba(245, 158, 11, 0.34));
+  color: var(--pd-accent, #fbbf24);
 }
 
 .detailRole {

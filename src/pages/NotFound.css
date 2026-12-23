@@ -177,15 +177,15 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  background: var(--primary);
-  border: 1px solid var(--primary);
+  background: var(--primary-solid);
+  border: 1px solid var(--primary-solid);
   color: #ffffff;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .home-button:hover {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
+  background: var(--primary-solid-hover);
+  border-color: var(--primary-solid-hover);
 }
 
 .home-button:active {

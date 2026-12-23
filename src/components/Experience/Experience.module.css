@@ -87,7 +87,7 @@
 
 .timelineItem:hover .educationDot {
   border-color: var(--primary);
-  box-shadow: 0 0 0 6px var(--primary-soft), 0 0 20px rgba(108, 99, 255, 0.28);
+  box-shadow: 0 0 0 6px var(--primary-soft), 0 0 20px var(--primary-glow);
   transform: scale(1.12);
 }
 
@@ -100,13 +100,13 @@
 .experienceDot {
   background: #ffffff;
   border-color: var(--primary-border);
-  box-shadow: 0 0 0 4px var(--primary-soft), 0 0 18px rgba(108, 99, 255, 0.22);
+  box-shadow: 0 0 0 4px var(--primary-soft), 0 0 18px var(--primary-glow);
   padding: 4px;
 }
 
 .timelineItem:hover .experienceDot {
   border-color: var(--primary);
-  box-shadow: 0 0 0 6px var(--primary-soft), 0 0 24px rgba(108, 99, 255, 0.38);
+  box-shadow: 0 0 0 6px var(--primary-soft), 0 0 24px var(--primary-glow);
   transform: scale(1.15);
 }
 
@@ -148,7 +148,7 @@
 .timelineItem:hover .timelineCard {
   border-color: var(--primary-border);
   transform: translateX(6px);
-  box-shadow: 0 10px 30px -14px rgba(108, 99, 255, 0.35);
+  box-shadow: 0 10px 30px -14px var(--primary-glow);
 }
 
 /* Experience Card Highlight (10Pearls) */

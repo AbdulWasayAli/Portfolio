@@ -57,7 +57,7 @@
   transition: -webkit-text-stroke 0.3s ease;
 }
 
-/* 2. Fluid Spotlight Text Overlay — indigo only, theme-aware */
+/* 2. Fluid Spotlight Text Overlay — gold only, theme-aware */
 .spotlightText {
   position: absolute;
   top: 0;

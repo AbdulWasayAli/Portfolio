@@ -1,6 +1,6 @@
 /* ========================================================================= */
 /* PROJECT DETAIL — CASE STUDY PAGE                                          */
-/* Single accent (theme indigo) + neutral surfaces, light/dark aware.        */
+/* Single accent (theme gold) + neutral surfaces, light/dark aware.         */
 /* ========================================================================= */
 
 .pageContainer {
@@ -11,11 +11,11 @@
   --pd-text: #f0f2ff;
   --pd-text-soft: #a5acc6;
   --pd-text-dim: #6c7390;
-  --pd-accent: #9089ff;
-  --pd-accent-solid: #6c63ff;
-  --pd-accent-solid-hover: #5a52d5;
-  --pd-accent-soft: rgba(108, 99, 255, 0.12);
-  --pd-accent-border: rgba(108, 99, 255, 0.34);
+  --pd-accent: #fbbf24;
+  --pd-accent-solid: #b45309;
+  --pd-accent-solid-hover: #92400e;
+  --pd-accent-soft: rgba(245, 158, 11, 0.12);
+  --pd-accent-border: rgba(245, 158, 11, 0.34);
   --pd-nav-bg: rgba(3, 3, 7, 0.72);
   --pd-viewport-bg: #06060d;
   --pd-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.95);
@@ -37,9 +37,9 @@
   --pd-text: #0f172a;
   --pd-text-soft: #475569;
   --pd-text-dim: #64748b;
-  --pd-accent: #5b52e8;
-  --pd-accent-soft: rgba(108, 99, 255, 0.08);
-  --pd-accent-border: rgba(108, 99, 255, 0.28);
+  --pd-accent: #b45309;
+  --pd-accent-soft: rgba(217, 119, 6, 0.1);
+  --pd-accent-border: rgba(180, 83, 9, 0.32);
   --pd-nav-bg: rgba(248, 249, 252, 0.82);
   --pd-viewport-bg: #eef0f7;
   --pd-shadow: 0 26px 60px -38px rgba(15, 23, 42, 0.3);
