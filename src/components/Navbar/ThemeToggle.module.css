@@ -32,10 +32,9 @@
 
 .themeBtn:hover {
   background: var(--ui-bg-hover);
-  border-color: var(--primary-border);
+  border-color: var(--border-strong);
   box-shadow:
     var(--shadow-sm),
-    0 0 14px var(--primary-soft),
     var(--inset-highlight);
 }
 
@@ -61,15 +60,16 @@
   justify-content: center;
 }
 
-/* Theme Icons - unified gold accent */
-.moonIcon {
-  color: var(--accent-text);
-  filter: drop-shadow(0 0 6px var(--primary-glow));
+/* Theme Icons - neutral at rest, satin bronze on hover */
+.moonIcon,
+.sunIcon {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
 }
 
-.sunIcon {
+.themeBtn:hover .moonIcon,
+.themeBtn:hover .sunIcon {
   color: var(--accent-text);
-  filter: drop-shadow(0 0 6px var(--primary-glow));
 }
 
 /* Subtle Hover Glow */
@@ -85,7 +85,7 @@
 
 .dark .glow,
 .light .glow {
-  background: radial-gradient(circle, var(--primary-soft-hover) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--ui-bg-hover) 0%, transparent 70%);
 }
 
 .themeBtn:hover .glow {

@@ -125,12 +125,12 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary-light), var(--primary));
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-light);
+  background: var(--primary);
 }
 
 /* =============================================
@@ -146,9 +146,7 @@ textarea {
   z-index: 99999;
   transform-origin: 0% 50%;
   pointer-events: none;
-  box-shadow:
-    0 0 12px var(--primary-glow),
-    0 0 24px var(--primary-soft);
+  box-shadow: 0 0 10px var(--primary-soft);
 }
 
 /* =============================================
@@ -203,12 +201,12 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--accent-text);
+  color: var(--text-secondary);
   margin-bottom: var(--space-sm);
   padding: 5px 14px;
-  background: var(--primary-soft);
+  background: var(--ui-bg);
   border-radius: var(--radius-full);
-  border: 1px solid var(--primary-border);
+  border: 1px solid var(--ui-border);
   position: relative;
 }
 
@@ -278,12 +276,14 @@ textarea {
 .btn-primary {
   background: var(--gradient-primary);
   color: var(--text-on-accent);
-  box-shadow: 0 4px 20px var(--primary-glow);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px var(--primary-soft);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px var(--primary-glow);
+  background: var(--gradient-primary-hover);
+  box-shadow: 0 10px 24px var(--primary-soft);
 }
 
 .btn-primary:active {
@@ -293,7 +293,7 @@ textarea {
 .btn-outline {
   background: transparent;
   color: var(--text-primary);
-  border: 2px solid var(--border-hover);
+  border: 2px solid var(--border-strong);
 }
 
 .btn-outline:hover {
@@ -301,7 +301,7 @@ textarea {
   color: var(--accent-text);
   transform: translateY(-3px);
   background: var(--primary-soft);
-  box-shadow: 0 4px 20px var(--primary-glow);
+  box-shadow: 0 4px 16px var(--primary-soft);
 }
 
 /* =============================================
@@ -433,11 +433,11 @@ textarea {
 
   0%,
   100% {
-    box-shadow: 0 0 15px var(--primary-glow);
+    box-shadow: 0 0 12px var(--primary-glow);
   }
 
   50% {
-    box-shadow: 0 0 40px var(--primary-glow), 0 0 60px var(--primary-glow);
+    box-shadow: 0 0 24px var(--primary-glow);
   }
 }
 
@@ -502,7 +502,7 @@ textarea {
 }
 
 .glow-card:hover::before {
-  opacity: 0.5;
+  opacity: 0.28;
 }
 
 .glow-card:hover {

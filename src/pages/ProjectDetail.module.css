@@ -1,6 +1,6 @@
 /* ========================================================================= */
 /* PROJECT DETAIL — CASE STUDY PAGE                                          */
-/* Single accent (theme gold) + neutral surfaces, light/dark aware.         */
+/* Single satin bronze accent + neutral surfaces, light/dark aware.         */
 /* ========================================================================= */
 
 .pageContainer {
@@ -11,11 +11,11 @@
   --pd-text: #f0f2ff;
   --pd-text-soft: #a5acc6;
   --pd-text-dim: #6c7390;
-  --pd-accent: #fbbf24;
-  --pd-accent-solid: #b45309;
-  --pd-accent-solid-hover: #92400e;
-  --pd-accent-soft: rgba(245, 158, 11, 0.12);
-  --pd-accent-border: rgba(245, 158, 11, 0.34);
+  --pd-accent: #c08a52;
+  --pd-accent-solid: #8a5a2b;
+  --pd-accent-solid-hover: #744a23;
+  --pd-accent-soft: rgba(192, 138, 82, 0.1);
+  --pd-accent-border: rgba(192, 138, 82, 0.28);
   --pd-nav-bg: rgba(3, 3, 7, 0.72);
   --pd-viewport-bg: #06060d;
   --pd-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.95);
@@ -37,9 +37,11 @@
   --pd-text: #0f172a;
   --pd-text-soft: #475569;
   --pd-text-dim: #64748b;
-  --pd-accent: #b45309;
-  --pd-accent-soft: rgba(217, 119, 6, 0.1);
-  --pd-accent-border: rgba(180, 83, 9, 0.32);
+  --pd-accent: #8a5a2b;
+  --pd-accent-solid: #8a5a2b;
+  --pd-accent-solid-hover: #744a23;
+  --pd-accent-soft: rgba(138, 90, 43, 0.07);
+  --pd-accent-border: rgba(138, 90, 43, 0.24);
   --pd-nav-bg: rgba(248, 249, 252, 0.82);
   --pd-viewport-bg: #eef0f7;
   --pd-shadow: 0 26px 60px -38px rgba(15, 23, 42, 0.3);
@@ -149,9 +151,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--pd-accent-soft);
-  border: 1px solid var(--pd-accent-border);
-  color: var(--pd-accent);
+  background: var(--pd-surface-soft);
+  border: 1px solid var(--pd-border);
+  color: var(--pd-text-soft);
   padding: 6px 13px;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -428,9 +430,9 @@
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: var(--pd-accent-soft);
-  border: 1px solid var(--pd-accent-border);
-  color: var(--pd-accent);
+  background: var(--pd-surface-soft);
+  border: 1px solid var(--pd-border);
+  color: var(--pd-text-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -484,9 +486,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--pd-accent-soft);
-  border: 1px solid var(--pd-accent-border);
-  color: var(--pd-accent);
+  background: var(--pd-surface-soft);
+  border: 1px solid var(--pd-border);
+  color: var(--pd-text-soft);
 }
 
 .storyTitle {
@@ -528,9 +530,9 @@
   width: 21px;
   height: 21px;
   border-radius: 999px;
-  background: var(--pd-accent-soft);
-  border: 1px solid var(--pd-accent-border);
-  color: var(--pd-accent);
+  background: var(--pd-surface-soft);
+  border: 1px solid var(--pd-border-strong);
+  color: var(--pd-text-soft);
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -557,9 +559,9 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--pd-accent);
-  background: var(--pd-accent-soft);
-  border: 1px solid var(--pd-accent-border);
+  color: var(--pd-text-soft);
+  background: var(--pd-surface-soft);
+  border: 1px solid var(--pd-border);
   padding: 3px 8px;
   border-radius: 6px;
   margin-top: 1px;

@@ -22,7 +22,7 @@ A high-performance developer portfolio and personal engineering platform built w
 - Floating capsule navigation bar (`border-radius: 20px`, `min-height: 76px`, `max-width: 1280px`).
 - **Smart Scroll Behavior:** Automatically and smoothly hides on scroll-down to provide an immersive, distraction-free reading experience, and reveals instantly on scroll-up.
 - Active section indicator features a subtle gradient line that transitions smoothly across navigation items.
-- Refined brand mark: solid royal bronze-gold squircle with a crisp white **W** monogram, subtle hover sheen, and clean **Wasay** wordmark set in Outfit.
+- Refined brand mark: solid satin-bronze squircle with a crisp white **W** monogram, subtle hover sheen, and clean **Wasay** wordmark set in Outfit.
 - Interactive **Minimalist Glassmorphic Theme Toggle** with crisp Lucide Moon and Sun icons and smooth spring transitions.
 - Responsive navigation drawer for mobile devices.
 
@@ -45,7 +45,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 5. Dedicated Project Case Studies (`/project/:id`)
 - Deep engineering writeups replacing shallow popups using React Router v7.
-- **Single-Accent Theme System:** One consistent Royal Bronze / Gold accent (`#b45309` light / `#f59e0b` dark) drives headings, icon tiles, tags, highlights, and navigation controls; surfaces stay neutral for a calm, executive look.
+- **Single-Accent Theme System:** A restrained Balanced Satin Bronze accent (`#8a5a2b` light / `#c08a52` dark) reserved for the brand mark, primary CTAs, active navigation, highlighted words, and hover/focus states; cards, icon tiles, tags, and surfaces stay neutral for a calm, executive look.
 - **Icon-Led Section Headings:** Clean, scannable sections — *Project Overview*, *The Challenge*, *The Solution*, *Key Features & Deliverables*, *Architecture & Tech Stack*, and *Outcome & Impact* — each with a consistent 40px rounded icon tile.
 - **Always-Visible Content:** Case-study sections render immediately with no scroll-gated opacity, so every part of the page is readable from load.
 - **Interactive Architecture Flow (`ArchitectureFlow`):** Clickable layer cards reveal each layer's role and technology stack, fully themed via shared CSS variables in both light and dark modes.
@@ -66,7 +66,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 8. Giant Interactive Spotlight Brand Banner (`InteractiveBrandBanner`)
 - Bold typography (**ABDUL WASAY ALI**) illuminated by an interactive cursor spotlight reveal.
-- Themed with the single Royal Bronze / Gold gradient accent (`#fcd34d → #d97706` in dark mode and `#b45309 → #92400e` in light mode).
+- Themed with the single Balanced Satin Bronze gradient accent (`#e8c896 → #9a6633` in dark mode and `#8a5a2b → #6f4520` in light mode).
 
 ### 9. Luxury Atmospheric Background & Cinematic Splash Screen
 - **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
@@ -163,7 +163,7 @@ portfolio-react/
 ├── public/
 │   ├── images/
 │   │   ├── og-preview.jpg         # High-definition 1200x630 social preview card (WhatsApp/LinkedIn)
-│   │   ├── logo-mark.svg          # Royal Bronze W monogram favicon (SVG)
+│   │   ├── logo-mark.svg          # Satin Bronze W monogram favicon (SVG)
 │   │   ├── logo-192.png           # PWA icon (192)
 │   │   ├── logo-512.png           # PWA icon (512)
 │   │   ├── logo-touch-icon.png    # Apple touch icon (180)

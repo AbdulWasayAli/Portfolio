@@ -4,7 +4,7 @@
   overflow: hidden;
 }
 
-/* Ambient Gold Glow for Skills */
+/* Ambient Satin Bronze Glow for Skills */
 .skills::before {
   content: '';
   position: absolute;
@@ -22,8 +22,8 @@
 }
 
 @keyframes skillsGlowPulse {
-  0% { transform: translateX(-50%) scale(0.9); opacity: 0.7; }
-  100% { transform: translateX(-50%) scale(1.15); opacity: 1; }
+  0% { transform: translateX(-50%) scale(0.9); opacity: 0.45; }
+  100% { transform: translateX(-50%) scale(1.15); opacity: 0.75; }
 }
 
 .skillsGrid {
@@ -63,8 +63,8 @@
 }
 
 .categoryCard:hover {
-  border-color: var(--primary-border);
-  box-shadow: var(--card-shadow), 0 0 18px var(--primary-soft);
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow);
 }
 
 .categoryHeader {
@@ -81,9 +81,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: var(--primary-soft);
-  border: 1.5px solid var(--primary-border);
-  color: var(--accent-text);
+  background: var(--ui-bg);
+  border: 1.5px solid var(--ui-border);
+  color: var(--text-secondary);
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -97,10 +97,10 @@
 }
 
 .categoryCard:hover .categoryIcon {
-  background: linear-gradient(135deg, var(--primary-solid) 0%, var(--primary-dark) 100%);
+  background: var(--gradient-primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 22px var(--primary-glow);
+  box-shadow: 0 6px 16px var(--primary-soft);
   transform: scale(1.06) rotate(-3deg);
 }
 
@@ -120,7 +120,7 @@
 }
 
 .categoryCard:hover .categoryTitle {
-  color: var(--accent-text);
+  color: var(--text-primary);
 }
 
 .categoryCount {
@@ -128,7 +128,7 @@
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--text-muted);
 }
 
 .skillsList {
@@ -148,7 +148,7 @@
 }
 
 .skillItem:hover {
-  background: var(--primary-soft);
+  background: var(--ui-bg);
 }
 
 .skillInfo {
@@ -189,19 +189,19 @@
 .skillLevel {
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--accent-text);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
   padding: 2px 8px;
   border-radius: var(--radius-full);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .skillItem:hover .skillLevel {
-  background: var(--primary-solid);
-  border-color: var(--primary-solid);
-  color: var(--text-on-accent);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--accent-text);
 }
 
 /* Progress bar track */
@@ -214,15 +214,19 @@
   position: relative;
 }
 
-/* Animated fill */
+/* Animated fill — neutral at rest, subtle bronze on row hover */
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
-  box-shadow: 0 0 8px var(--primary-glow);
+  background: linear-gradient(90deg, var(--text-muted) 0%, var(--text-secondary) 100%);
+  box-shadow: none;
   border-radius: var(--radius-full);
   width: 0;
-  transition: width 1s ease-out;
+  transition: width 1s ease-out, background 0.25s ease;
   position: relative;
+}
+
+.skillItem:hover .progressFill {
+  background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
 }
 
 /* === Responsive === */

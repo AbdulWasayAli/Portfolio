@@ -1,22 +1,22 @@
 /* ============================================
    Design System — Abdul Wasay Ali Portfolio
-   Royal Bronze / Gold accent + theme-aware semantic tokens
+   Balanced Satin Bronze accent + theme-aware semantic tokens
    ============================================ */
 
 :root {
-  /* === Primary Colors (Royal Bronze / Gold) === */
-  --primary: #d97706;
-  --primary-light: #f59e0b;
-  --primary-dark: #92400e;
-  --primary-glow: rgba(245, 158, 11, 0.32);
-  --primary-solid: #b45309;
-  --primary-solid-hover: #92400e;
+  /* === Primary Colors (Balanced Satin Bronze) === */
+  --primary: #c08a52;
+  --primary-light: #e8c896;
+  --primary-dark: #8a5a2b;
+  --primary-glow: rgba(192, 138, 82, 0.16);
+  --primary-solid: #8a5a2b;
+  --primary-solid-hover: #744a23;
 
-  /* === Accent Colors (single gold hue) === */
-  --accent: #f59e0b;
-  --accent-light: #fcd34d;
-  --accent-glow: rgba(251, 191, 36, 0.28);
-  --accent-text: #fcd34d;
+  /* === Accent Colors (muted bronze + soft champagne) === */
+  --accent: #c08a52;
+  --accent-light: #e8c896;
+  --accent-glow: rgba(232, 200, 150, 0.1);
+  --accent-text: #e2c79e;
   --accent-warm: #ff6b6b;
   --accent-warm-glow: rgba(255, 107, 107, 0.3);
 
@@ -38,8 +38,8 @@
   --surface-nav-scrolled: rgba(8, 12, 24, 0.94);
   --surface-chat: rgba(15, 23, 42, 0.92);
   --surface-screen: #090812;
-  --surface-control: #25243e;
-  --surface-neck: #1b1a2e;
+  --surface-control: #26221f;
+  --surface-neck: #1b1815;
 
   /* === Semantic Text === */
   --text-soft: #cbd5e1;
@@ -50,11 +50,11 @@
   /* === Semantic Borders & Interactive Chrome === */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --border-control: rgba(245, 158, 11, 0.32);
-  --border-screen: rgba(245, 158, 11, 0.28);
-  --primary-soft: rgba(245, 158, 11, 0.14);
-  --primary-soft-hover: rgba(245, 158, 11, 0.22);
-  --primary-border: rgba(245, 158, 11, 0.38);
+  --border-control: rgba(255, 255, 255, 0.12);
+  --border-screen: rgba(255, 255, 255, 0.1);
+  --primary-soft: rgba(192, 138, 82, 0.06);
+  --primary-soft-hover: rgba(192, 138, 82, 0.11);
+  --primary-border: rgba(192, 138, 82, 0.24);
   --ui-bg: rgba(255, 255, 255, 0.05);
   --ui-bg-hover: rgba(255, 255, 255, 0.09);
   --ui-border: rgba(255, 255, 255, 0.1);
@@ -72,17 +72,17 @@
   --project-image-brightness-hover: 0.85;
 
   /* Robot mascot artwork surfaces */
-  --robot-surface: linear-gradient(145deg, #1e1d32, #141324);
-  --robot-surface-chest: linear-gradient(145deg, #1b1a2e, #131222);
-  --robot-arm: linear-gradient(to bottom, #1b1a2e, #131222);
+  --robot-surface: linear-gradient(145deg, #211c18, #13100d);
+  --robot-surface-chest: linear-gradient(145deg, #1d1916, #120f0d);
+  --robot-arm: linear-gradient(to bottom, #1d1916, #120f0d);
   --drawer-shadow: -10px 0 40px rgba(0, 0, 0, 0.7);
 
   /* Brand logo mark (shared by navbar + assistant avatars) */
-  --logo-mark-bg: linear-gradient(145deg, #e08a0b 0%, #b45309 55%, #78350f 100%);
+  --logo-mark-bg: linear-gradient(145deg, #d4a15c 0%, #9a6633 55%, #6f4520 100%);
   --logo-mark-border: rgba(255, 255, 255, 0.2);
   --logo-mark-border-hover: rgba(255, 255, 255, 0.32);
-  --logo-mark-shadow: 0 6px 16px -8px rgba(180, 83, 9, 0.65), 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
-  --logo-mark-shadow-hover: 0 10px 22px -8px rgba(180, 83, 9, 0.8), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --logo-mark-shadow: 0 6px 16px -8px rgba(138, 90, 43, 0.45), 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --logo-mark-shadow-hover: 0 10px 22px -8px rgba(138, 90, 43, 0.55), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 
   /* === Functional / Feedback Colors === */
   --success: #34d399;
@@ -109,7 +109,7 @@
   --text-secondary: #9aa1bc;
   --text-muted: #7c84a0;
   --border-color: rgba(255, 255, 255, 0.07);
-  --border-hover: rgba(251, 191, 36, 0.44);
+  --border-hover: rgba(192, 138, 82, 0.34);
 
   /* === Glassmorphism === */
   --glass-bg: rgba(7, 7, 14, 0.55);
@@ -118,13 +118,13 @@
   --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
 
   /* === Gradients === */
-  --gradient-primary: linear-gradient(135deg, #b45309 0%, #854d0e 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #92400e 0%, #78350f 100%);
-  --gradient-accent: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+  --gradient-primary: linear-gradient(135deg, #9a6633 0%, #744a23 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #855526 0%, #5c3919 100%);
+  --gradient-accent: linear-gradient(135deg, #8a5a2b 0%, #c08a52 100%);
   --gradient-warm: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
   --gradient-hero: linear-gradient(135deg, #0a0a0f 0%, #16161f 50%, #1a1a26 100%);
   --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  --gradient-text: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #d97706 100%);
+  --gradient-text: linear-gradient(135deg, #e8c896 0%, #c08a52 55%, #9a6633 100%);
   --heading-gradient: linear-gradient(180deg, #ffffff 20%, #94a3b8 100%);
   --highlight-filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
   --outline-color: rgba(255, 255, 255, 0.24);
@@ -223,8 +223,16 @@
   --text-subtle: #5b6478;
   --text-placeholder: #64748b;
   --text-on-accent: #ffffff;
-  --accent-text: #b45309;
-  --primary: #b45309;
+  --accent-text: #8a5a2b;
+  --primary: #8a5a2b;
+  --primary-light: #b07a45;
+  --primary-dark: #6f4520;
+  --primary-glow: rgba(138, 90, 43, 0.14);
+  --primary-solid: #8a5a2b;
+  --primary-solid-hover: #744a23;
+  --accent: #8a5a2b;
+  --accent-light: #c08a52;
+  --accent-glow: rgba(138, 90, 43, 0.1);
 
   /* Semantic surfaces */
   --surface: #ffffff;
@@ -252,9 +260,9 @@
   --border-strong: rgba(15, 23, 42, 0.16);
   --border-control: rgba(15, 23, 42, 0.16);
   --border-screen: rgba(15, 23, 42, 0.22);
-  --primary-soft: rgba(217, 119, 6, 0.1);
-  --primary-soft-hover: rgba(217, 119, 6, 0.16);
-  --primary-border: rgba(180, 83, 9, 0.32);
+  --primary-soft: rgba(138, 90, 43, 0.06);
+  --primary-soft-hover: rgba(138, 90, 43, 0.1);
+  --primary-border: rgba(138, 90, 43, 0.24);
   --ui-bg: rgba(15, 23, 42, 0.04);
   --ui-bg-hover: rgba(15, 23, 42, 0.07);
   --ui-border: rgba(15, 23, 42, 0.1);
@@ -269,8 +277,11 @@
   --robot-surface-chest: linear-gradient(145deg, #ffffff, #f1f5f9);
   --robot-arm: linear-gradient(to bottom, #ffffff, #e2e8f0);
   --drawer-shadow: -10px 0 40px rgba(15, 23, 42, 0.14);
-  --logo-mark-bg: linear-gradient(145deg, #d97706 0%, #b45309 55%, #854d0e 100%);
-  --logo-mark-shadow: 0 6px 16px -8px rgba(180, 83, 9, 0.55), 0 2px 6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(15, 23, 42, 0.16);
+  --logo-mark-bg: linear-gradient(145deg, #c08a52 0%, #9a6633 55%, #744a23 100%);
+  --logo-mark-border: rgba(255, 255, 255, 0.24);
+  --logo-mark-border-hover: rgba(255, 255, 255, 0.36);
+  --logo-mark-shadow: 0 6px 16px -8px rgba(138, 90, 43, 0.38), 0 2px 6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(15, 23, 42, 0.16);
+  --logo-mark-shadow-hover: 0 10px 22px -8px rgba(138, 90, 43, 0.48), 0 4px 10px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(15, 23, 42, 0.18);
 
   /* Functional colors tuned for light backgrounds */
   --success: #059669;
@@ -289,19 +300,21 @@
 
   /* Softer, more refined borders */
   --border-color: rgba(15, 23, 42, 0.07);
-  --border-hover: rgba(180, 83, 9, 0.4);
+  --border-hover: rgba(138, 90, 43, 0.3);
 
   /* Enhanced Glassmorphism for Light Mode */
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-bg-hover: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(255, 255, 255, 0.8);
-  --glass-shadow: 0 10px 40px -10px rgba(180, 83, 9, 0.1);
+  --glass-shadow: 0 10px 40px -10px rgba(138, 90, 43, 0.08);
 
   /* Premium Gradients */
   --gradient-hero: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
   --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8f9fc 100%);
-  --gradient-accent: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-  --gradient-text: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  --gradient-primary: linear-gradient(135deg, #9a6633 0%, #744a23 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #855526 0%, #5c3919 100%);
+  --gradient-accent: linear-gradient(135deg, #9a6633 0%, #b07a45 100%);
+  --gradient-text: linear-gradient(135deg, #8a5a2b 0%, #6f4520 100%);
   --heading-gradient: linear-gradient(180deg, #0f172a 20%, #475569 100%);
   --highlight-filter: none;
   --outline-color: rgba(15, 23, 42, 0.28);
@@ -311,5 +324,5 @@
   --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.05), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
   --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
-  --shadow-glow: 0 0 30px rgba(217, 119, 6, 0.2);
+  --shadow-glow: 0 0 30px rgba(138, 90, 43, 0.1);
 }

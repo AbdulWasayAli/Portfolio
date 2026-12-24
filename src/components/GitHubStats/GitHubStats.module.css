@@ -137,8 +137,8 @@
 
 .metricCard:hover {
   transform: translateY(-3px);
-  border-color: var(--primary-border);
-  box-shadow: 0 12px 30px -10px var(--primary-glow);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .iconWrap {
@@ -148,14 +148,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--primary-soft);
-  color: var(--accent-text);
-  border: 1px solid var(--primary-border);
-  transition: transform 0.25s ease;
+  background: var(--ui-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--ui-border);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .metricCard:hover .iconWrap {
   transform: scale(1.1);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--accent-text);
 }
 
 .metricHeader {
@@ -240,7 +243,7 @@
 }
 
 .cardTitleIcon {
-  color: var(--accent-text);
+  color: var(--text-secondary);
 }
 
 .cardBadge {
@@ -292,9 +295,9 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
-  color: var(--accent-text);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
+  color: var(--text-secondary);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
 }
 
 .calendarFallbackText {
@@ -334,8 +337,8 @@
 }
 
 .calendarFallbackLink:hover {
-  background: var(--primary-soft);
-  border-color: var(--primary-border);
+  background: var(--ui-bg-hover);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 

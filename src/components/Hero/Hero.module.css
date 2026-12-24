@@ -22,7 +22,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(60px);
-  opacity: 0.25;
+  opacity: 0.12;
   will-change: transform;
   transform: translateZ(0);
   animation: floatOrb 8s ease-in-out infinite;
@@ -56,7 +56,7 @@
   left: 40%;
   animation-delay: 4s;
   animation-duration: 14s;
-  opacity: 0.12;
+  opacity: 0.06;
 }
 
 @keyframes floatOrb {
@@ -107,9 +107,9 @@
   position: absolute;
   width: 3px;
   height: 3px;
-  background: var(--primary);
+  background: var(--text-muted);
   border-radius: 50%;
-  opacity: 0.5;
+  opacity: 0.35;
   animation: twinkle 3s ease-in-out infinite;
 }
 
@@ -190,14 +190,13 @@
   display: inline-flex;
   align-items: center;
   background: var(--surface-glass-strong);
-  border: 1px solid var(--primary-border);
+  border: 1px solid var(--ui-border);
   border-radius: 999px;
   padding: 6px 18px 6px 16px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow:
     var(--shadow-md),
-    0 0 16px var(--primary-soft),
     var(--inset-highlight);
   margin-bottom: var(--space-xl);
   max-width: 100%;
@@ -211,10 +210,9 @@
 
 .unifiedStatusDeck:hover {
   transform: translateY(-2px);
-  border-color: var(--primary);
+  border-color: var(--border-strong);
   box-shadow:
     var(--shadow-lg),
-    0 0 24px var(--primary-glow),
     var(--inset-highlight);
 }
 
@@ -237,7 +235,7 @@
 .deckDivider {
   width: 1px;
   height: 16px;
-  background: var(--primary-border);
+  background: var(--border-strong);
   margin: 0 14px;
   flex-shrink: 0;
 }
@@ -268,9 +266,9 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 600;
-  color: var(--accent-text);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
+  color: var(--text-secondary);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
   padding: 2.5px 9px;
   border-radius: 999px;
   letter-spacing: 0.3px;
@@ -278,8 +276,9 @@
 }
 
 .specialtyTag:hover {
-  background: var(--primary-soft-hover);
-  border-color: var(--primary);
+  background: var(--ui-bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .heroDescription {
@@ -333,10 +332,10 @@
 
 .socialLink:hover {
   color: var(--accent-text);
-  border-color: var(--primary);
+  border-color: var(--primary-border);
   background: var(--primary-soft);
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px var(--primary-glow);
+  box-shadow: var(--shadow-md);
 }
 
 /* === Hero Image / Avatar === */
@@ -384,10 +383,8 @@
 
 .heroImageContainer:hover {
   transform: translateY(-5px);
-  border-color: var(--primary-border);
-  box-shadow:
-    var(--shadow-xl),
-    0 0 25px var(--primary-soft);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xl);
 }
 
 .heroProfileImg {
@@ -426,8 +423,8 @@
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid var(--border-hover);
-  box-shadow: var(--shadow-md), 0 0 12px var(--primary-glow);
+  border: 1.5px solid var(--ui-border);
+  box-shadow: var(--shadow-md);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   animation: floatCapsule 2.5s ease-in-out infinite;
 }
@@ -442,15 +439,15 @@
 }
 
 .scrollArrowSvg {
-  color: var(--accent-text);
+  color: var(--text-secondary);
   animation: bounceArrow 1.6s ease-in-out infinite;
   transition: color var(--transition-fast);
 }
 
 .scrollCapsule:hover {
-  border-color: var(--primary);
+  border-color: var(--primary-border);
   background: var(--primary-soft);
-  box-shadow: 0 10px 30px var(--primary-glow);
+  box-shadow: var(--shadow-md);
   transform: scale(1.08);
 }
 
@@ -518,7 +515,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: var(--shadow-xl), 0 0 40px var(--primary-glow);
+  box-shadow: var(--shadow-xl);
   animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 

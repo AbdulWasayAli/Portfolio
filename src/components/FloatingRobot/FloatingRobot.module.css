@@ -1,6 +1,6 @@
 /* ========================================================
    FloatingRobot.module.css — Ultra-Premium AI Assistant
-   Linear / Vercel glassmorphism + royal bronze aura
+   Linear / Vercel glassmorphism + satin bronze aura
    ======================================================== */
 
 .companionContainer {
@@ -135,10 +135,10 @@
   justify-content: center;
   width: 17px;
   height: 17px;
-  background: var(--gradient-primary);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
   border-radius: 50%;
-  color: var(--text-on-accent);
-  box-shadow: 0 0 8px var(--primary-glow);
+  color: var(--text-secondary);
 }
 
 .botStatus {
@@ -283,12 +283,10 @@
 }
 
 .userBubble {
-  background: var(--gradient-primary);
-  color: var(--text-on-accent);
+  background: var(--primary-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--primary-border);
   border-bottom-right-radius: 4px;
-  box-shadow:
-    0 4px 18px -2px var(--primary-glow),
-    var(--inset-highlight);
   width: fit-content;
   max-width: 100%;
   word-break: normal;
@@ -297,7 +295,7 @@
 }
 
 .userBubble .boldText {
-  color: var(--text-on-accent);
+  color: var(--text-primary);
 }
 
 .botBubble {
@@ -405,7 +403,7 @@
 }
 
 .projectMiniIcon {
-  color: var(--accent-text);
+  color: var(--text-muted);
 }
 
 .projectMiniTag {
@@ -417,7 +415,7 @@
 
 .projectMiniTech {
   font-size: 10.5px;
-  color: var(--accent-text);
+  color: var(--text-muted);
   margin-top: 4px;
   font-family: monospace;
 }
@@ -433,9 +431,9 @@
 .typingDots span {
   width: 6.5px;
   height: 6.5px;
-  background: var(--primary-light);
+  background: var(--primary);
   border-radius: 50%;
-  opacity: 0.4;
+  opacity: 0.45;
   animation: typingBounce 1.4s infinite ease-in-out;
 }
 
@@ -497,8 +495,9 @@
 }
 
 .chipIcon {
-  color: var(--accent-text);
+  color: var(--text-muted);
   flex-shrink: 0;
+  transition: color 0.2s ease;
 }
 
 .chipBtn:hover {
@@ -576,12 +575,13 @@
   background: var(--gradient-primary);
   color: var(--text-on-accent);
   cursor: pointer;
-  box-shadow: 0 4px 16px -2px var(--primary-glow);
+  box-shadow: 0 4px 14px -2px var(--primary-soft);
 }
 
 .sendBtnActive:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 22px -1px var(--primary-glow);
+  background: var(--gradient-primary-hover);
+  box-shadow: 0 6px 18px -1px var(--primary-soft);
 }
 
 
@@ -616,7 +616,7 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  box-shadow: 0 0 12px var(--primary-glow);
+  box-shadow: 0 0 10px var(--primary-soft);
   z-index: 10;
   animation: alertPulse 1.8s infinite;
 }
@@ -653,7 +653,7 @@
   top: 35%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--primary-glow) 0%, var(--primary-soft) 50%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(18px);
   pointer-events: none;
@@ -663,12 +663,12 @@
 @keyframes pulseGlow {
   0% {
     transform: translate(-50%, -50%) scale(0.85);
-    opacity: 0.5;
+    opacity: 0.35;
   }
 
   100% {
     transform: translate(-50%, -50%) scale(1.15);
-    opacity: 0.9;
+    opacity: 0.65;
   }
 }
 
@@ -693,9 +693,9 @@
   left: 50%;
   width: 6px;
   height: 6px;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 5px var(--primary-glow);
   transform: translateX(-50%);
 }
 
@@ -731,9 +731,9 @@
 .antennaBall {
   width: 8px;
   height: 8px;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 6px var(--primary-glow);
   animation: blinkBall 2s ease-in-out infinite alternate;
 }
 
@@ -751,7 +751,7 @@
 .antennaStem {
   width: 2px;
   height: 7px;
-  background: linear-gradient(to bottom, var(--accent), var(--border-strong));
+  background: linear-gradient(to bottom, var(--primary), var(--border-strong));
 }
 
 /* Head */
@@ -765,7 +765,7 @@
   box-shadow:
     var(--shadow-md),
     var(--inset-highlight),
-    0 0 12px var(--primary-soft);
+    0 0 8px var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -800,8 +800,8 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
-  opacity: 0.7;
+  background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+  opacity: 0.4;
   animation: scan 2.4s linear infinite;
   pointer-events: none;
 }
@@ -827,7 +827,7 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--primary-soft);
+  background: var(--ui-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -836,9 +836,9 @@
 .eye {
   width: 6.5px;
   height: 6.5px;
-  background: var(--accent-light);
+  background: var(--primary-light);
   border-radius: 50%;
-  box-shadow: 0 0 7px var(--accent-light);
+  box-shadow: 0 0 5px var(--primary-glow);
   transition: transform 0.06s ease-out;
 }
 
@@ -867,7 +867,7 @@
 .mouth span {
   width: 3px;
   height: 2px;
-  background: var(--accent);
+  background: var(--primary);
   opacity: 0.45;
   border-radius: 1px;
 }
@@ -899,7 +899,7 @@
 .earDot {
   width: 2px;
   height: 2px;
-  background: var(--accent-light);
+  background: var(--primary-light);
   border-radius: 50%;
 }
 
@@ -932,8 +932,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-light) 30%, var(--primary) 80%);
-  box-shadow: 0 0 8px var(--accent);
+  background: radial-gradient(circle, var(--primary-light) 20%, var(--primary) 75%);
+  box-shadow: 0 0 6px var(--primary-glow);
   animation: corePulse 2s ease-in-out infinite alternate;
 }
 
@@ -1002,23 +1002,23 @@
   gap: 5px;
   margin-top: 7px;
   padding: 3px 9px;
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--ui-border);
   border-radius: 999px;
   transition: all 0.3s ease;
 }
 
 .robotStage:hover .statusPill {
-  border-color: var(--primary);
-  background: var(--primary-soft-hover);
+  border-color: var(--primary-border);
+  background: var(--ui-bg-hover);
 }
 
 .statusDot {
   width: 5px;
   height: 5px;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 50%;
-  box-shadow: 0 0 5px var(--accent);
+  box-shadow: 0 0 4px var(--primary-glow);
   animation: blinkDot 1.6s ease-in-out infinite;
 }
 
@@ -1037,7 +1037,7 @@
 .statusText {
   font-size: 9px;
   font-family: var(--font-mono, monospace);
-  color: var(--accent-text);
+  color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 

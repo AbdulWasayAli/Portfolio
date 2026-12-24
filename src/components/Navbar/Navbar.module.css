@@ -35,6 +35,8 @@
 /* Floating Bar with Modern Refined Squircle Border Radius */
 .jitterBar {
   pointer-events: auto;
+  position: relative;
+  z-index: 6;
   width: 100%;
   max-width: 1020px;
   min-height: 70px;
@@ -56,10 +58,9 @@
 
 .jitterBar.scrolled {
   background: var(--surface-nav-scrolled);
-  border-color: var(--primary-border);
+  border-color: var(--border-strong);
   box-shadow:
     var(--shadow-xl),
-    0 0 24px var(--primary-soft),
     var(--inset-highlight);
   transform: translateY(-2px);
 }
@@ -123,7 +124,7 @@
   height: 2.5px;
   border-radius: 999px;
   background: var(--gradient-accent);
-  box-shadow: 0 0 12px var(--primary-glow), 0 0 4px var(--accent-glow);
+  box-shadow: 0 0 8px var(--primary-glow);
   animation: lineGlow 0.25s ease-out;
 }
 
