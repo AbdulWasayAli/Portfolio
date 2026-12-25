@@ -15,7 +15,7 @@
   cursor: pointer;
   transform: translate3d(0, 0, 0);
   will-change: transform;
-  transition: transform 0.54s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .splashContainer.fadeOut {
@@ -32,7 +32,7 @@
     radial-gradient(ellipse 48% 40% at 50% 42%, var(--primary-glow) 0%, transparent 70%),
     radial-gradient(ellipse 72% 48% at 50% 108%, var(--primary-soft) 0%, transparent 72%);
   opacity: 0;
-  animation: backdropIn 0.7s ease-out 0.04s forwards;
+  animation: backdropIn 0.8s ease-out 0.04s forwards;
 }
 
 .backdrop::after {
@@ -72,7 +72,7 @@
   opacity: 0;
   transform: translateY(10px) scale(0.86);
   filter: blur(8px);
-  animation: markIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  animation: markIn 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
 }
 
 .markHalo {
@@ -84,7 +84,7 @@
   background: radial-gradient(circle, var(--primary-soft-hover) 0%, transparent 68%);
   filter: blur(12px);
   opacity: 0;
-  animation: haloIn 0.8s ease-out 0.14s forwards;
+  animation: haloIn 0.9s ease-out 0.18s forwards;
 }
 
 .mark {
@@ -117,7 +117,7 @@
     transparent 100%
   );
   transform: translateX(-180%) skewX(-20deg);
-  animation: sheenSweep 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+  animation: sheenSweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 .markSvg {
@@ -160,19 +160,19 @@
   opacity: 0;
   transform: translateY(16px);
   filter: blur(8px);
-  animation: wordIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: wordIn 0.66s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .word:nth-child(1) > span {
-  animation-delay: 0.12s;
+  animation-delay: 0.16s;
 }
 
 .word:nth-child(2) > span {
-  animation-delay: 0.19s;
+  animation-delay: 0.25s;
 }
 
 .word:nth-child(3) > span {
-  animation-delay: 0.26s;
+  animation-delay: 0.34s;
 }
 
 .wordAccent > span {
@@ -191,7 +191,7 @@
   margin-top: 18px;
   opacity: 0;
   transform: translateY(8px);
-  animation: softIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+  animation: softIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.46s forwards;
 }
 
 .roleRule {
@@ -226,7 +226,7 @@
   background: var(--border-subtle);
   overflow: hidden;
   opacity: 0;
-  animation: softIn 0.35s ease 0.18s forwards;
+  animation: softIn 0.4s ease 0.22s forwards;
 }
 
 .loaderFill {
@@ -242,7 +242,7 @@
   box-shadow: 0 0 10px var(--primary-glow);
   transform: scaleX(0);
   transform-origin: center;
-  animation: loadLine 0.84s cubic-bezier(0.65, 0, 0.35, 1) 0.08s forwards;
+  animation: loadLine 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.12s forwards;
 }
 
 /* === Keyframes === */

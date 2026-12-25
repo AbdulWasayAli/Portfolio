@@ -70,7 +70,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 9. Luxury Atmospheric Background & Premium Brand Intro
 - **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
-- **Premium Splash Intro:** ~1.6s first-visit brand reveal — satin-bronze monogram with sheen, staggered wordmark, role line and slim center-out bronze loader, ending in a smooth curtain slide-up exit. Click or press `Esc` to skip; skipped entirely for `prefers-reduced-motion` users.
+- **Premium Splash Intro:** ~2.5s first-visit brand reveal — satin-bronze monogram with sheen, staggered wordmark, role line and slim center-out bronze loader, held briefly so visitors can take it in, ending in a smooth curtain slide-up exit. Click or press `Esc` to skip; skipped entirely for `prefers-reduced-motion` users.
 - **Session-Aware Routing:** Uses `sessionStorage` so the splash plays once per browser session, and returning from Case Studies (`Back to Projects`) skips the splash and scrolls directly to `#projects`.
 
 ### 10. Real-Time GitHub Activity Telemetry (`GitHubStats`)
