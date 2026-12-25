@@ -207,7 +207,6 @@ portfolio-react/
 │   └── index.css                  # Base stylesheet & instant theme-switch helper
 ├── api/
 │   └── chat.js                    # Vercel Serverless Function (Google Gemini AI)
-├── EventEase_Video_Showcase_Guide.pdf # Project showcase guide reference
 ├── .oxlintrc.json                 # Oxlint configuration
 ├── package.json                   # Dependencies & scripts
 ├── vercel.json                    # SPA rewrite rule (non-API routes → /index.html)
