@@ -1,88 +1,105 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import styles from './SplashScreen.module.css';
 
+// Intro hold before the curtain lifts (total ≈ HOLD_MS + EXIT_MS ≈ 1.6s)
+const HOLD_MS = 1080;
+const EXIT_MS = 540; // keep in sync with .splashContainer transition
+
 export default function SplashScreen({ onFinish }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
-  const [progress, setProgress] = useState(0);
   const { theme } = useTheme();
+  const onFinishRef = useRef(onFinish);
+  const dismissingRef = useRef(false);
+  const exitTimerRef = useRef(null);
+  const finishTimerRef = useRef(null);
 
-  useEffect(() => {
-    // Smooth precision counter 00 -> 100
-    const start = performance.now();
-    const duration = 4800;
-    let frameId;
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const ratio = Math.min(elapsed / duration, 1);
-      // Ease-out curve so it feels natural
-      const eased = 1 - Math.pow(1 - ratio, 2.2);
-      setProgress(Math.round(eased * 100));
-      if (ratio < 1) {
-        frameId = requestAnimationFrame(tick);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-
-    // 5.5s full cinematic viewing time: smooth continuous line loading then curtain slide-up
-    const timer = setTimeout(() => {
-      setProgress(100);
-      setIsFadingOut(true);
-      setTimeout(() => {
-        onFinish();
-      }, 800);
-    }, 5500);
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      clearTimeout(timer);
-    };
+  // Layout effect so the countdown starts the moment the intro paints,
+  // keeping JS timing aligned with the CSS reveal on slow devices.
+  useLayoutEffect(() => {
+    onFinishRef.current = onFinish;
   }, [onFinish]);
 
-  const handleSkip = () => {
+  const dismiss = useCallback(() => {
+    if (dismissingRef.current) return;
+    dismissingRef.current = true;
+    clearTimeout(exitTimerRef.current);
     setIsFadingOut(true);
-    setTimeout(() => {
-      onFinish();
-    }, 400);
-  };
+    finishTimerRef.current = setTimeout(() => {
+      onFinishRef.current?.();
+    }, EXIT_MS);
+  }, []);
+
+  useLayoutEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    exitTimerRef.current = setTimeout(dismiss, HOLD_MS);
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+        dismiss();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      clearTimeout(exitTimerRef.current);
+      clearTimeout(finishTimerRef.current);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [dismiss]);
 
   return (
-    <div 
+    <div
       className={`${styles.splashContainer} ${isFadingOut ? styles.fadeOut : ''}`}
       data-theme={theme}
+      aria-hidden="true"
+      onClick={dismiss}
     >
-      {/* Ambient Depth Orbs */}
-      <div className={styles.glowingOrb} />
-      <div className={styles.glowingOrb2} />
-      
-      {/* Main Center Stage */}
-      <div className={styles.content}>
-        <div className={styles.nameWrapper}>
-          <h1 className={styles.name}>ABDUL WASAY ALI</h1>
-          <span className={styles.roleSubtitle}>SOFTWARE ENGINEER</span>
-          
-          {/* Continuous Full-Width Loading Track */}
-          <div className={styles.loadingTrack}>
-            <div className={styles.loadingProgress} />
-          </div>
+      <div className={styles.backdrop} />
 
-          {/* Precision Monospace Counter */}
-          <div className={styles.progressMeta}>
-            <span className={styles.progressStatus}>
-              {progress < 100 ? 'INITIALIZING PORTFOLIO' : 'READY'}
-            </span>
-            <span className={styles.progressPercent}>
-              {String(progress).padStart(2, '0')}%
-            </span>
-          </div>
+      <div className={styles.content}>
+        <div className={styles.markWrap}>
+          <span className={styles.markHalo} />
+          <span className={styles.mark}>
+            <span className={styles.markSheen} />
+            <svg
+              className={styles.markSvg}
+              width="34"
+              height="34"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5"
+                stroke="currentColor"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <div className={styles.name}>
+          <span className={styles.word}><span>Abdul</span></span>
+          <span className={`${styles.word} ${styles.wordAccent}`}><span>Wasay</span></span>
+          <span className={styles.word}><span>Ali</span></span>
+        </div>
+
+        <div className={styles.role}>
+          <span className={styles.roleRule} />
+          <span className={styles.roleText}>Software Engineer</span>
+          <span className={styles.roleRule} />
+        </div>
+
+        <div className={styles.loaderTrack}>
+          <span className={styles.loaderFill} />
         </div>
       </div>
-
-      <button className={styles.skipButton} onClick={handleSkip}>
-        Skip Intro
-      </button>
     </div>
   );
 }

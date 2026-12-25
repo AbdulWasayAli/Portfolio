@@ -56,16 +56,32 @@ function ScrollRevealInit() {
   return null;
 }
 
+const SPLASH_SEEN_KEY = 'wasay_splash_seen';
+
+function shouldShowSplash(isHomePage) {
+  if (!isHomePage) return false;
+  try {
+    if (sessionStorage.getItem(SPLASH_SEEN_KEY)) return false;
+  } catch {
+    // Storage can be unavailable in private/locked-down browsers: show once.
+  }
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return false;
+  }
+  return true;
+}
+
 function App() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
-  const [showSplash, setShowSplash] = useState(() => {
-    if (!isHomePage) return false;
-    return !sessionStorage.getItem('wasay_splash_seen');
-  });
+  const [showSplash, setShowSplash] = useState(() => shouldShowSplash(isHomePage));
 
   const handleSplashFinish = () => {
-    sessionStorage.setItem('wasay_splash_seen', 'true');
+    try {
+      sessionStorage.setItem(SPLASH_SEEN_KEY, 'true');
+    } catch {
+      // Ignore storage errors; the intro is already complete.
+    }
     setShowSplash(false);
   };
 
