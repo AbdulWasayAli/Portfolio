@@ -168,6 +168,8 @@ portfolio-react/
 │   │   ├── logo-512.png           # PWA icon (512)
 │   │   ├── logo-touch-icon.png    # Apple touch icon (180)
 │   │   ├── 10pearls-logo.png      # Experience timeline company badge
+│   │   ├── theme_w_logo.png       # Legacy brand icon asset (PNG)
+│   │   ├── theme_w_logo.webp      # Legacy brand icon asset (WebP)
 │   │   └── *.webp                 # Optimized WebP project screenshots & portrait
 │   ├── manifest.json              # PWA web app manifest
 │   ├── resume.pdf                 # Curriculum Vitae (PDF)
@@ -208,6 +210,7 @@ portfolio-react/
 ├── api/
 │   └── chat.js                    # Vercel Serverless Function (Google Gemini AI)
 ├── .oxlintrc.json                 # Oxlint configuration
+├── index.html                     # HTML entry point (SEO, Open Graph, JSON-LD, Fonts)
 ├── package.json                   # Dependencies & scripts
 ├── vercel.json                    # SPA rewrite rule (non-API routes → /index.html)
 ├── vite.config.js                 # Vite build configurations
