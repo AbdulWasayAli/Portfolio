@@ -19,7 +19,7 @@ A high-performance developer portfolio and personal engineering platform built w
 ## ⚡ Key Features & Component Engineering
 
 ### 1. Smart Auto-Hide Floating Squircle Navigation (`Navbar`)
-- Floating capsule navigation bar (`border-radius: 20px`, `min-height: 76px`, `max-width: 1280px`).
+- Floating capsule navigation bar (`border-radius: 20px`, `min-height: 70px`, `max-width: 1020px`).
 - **Smart Scroll Behavior:** Automatically and smoothly hides on scroll-down to provide an immersive, distraction-free reading experience, and reveals instantly on scroll-up.
 - Active section indicator features a subtle gradient line that transitions smoothly across navigation items.
 - Refined brand mark: solid satin-bronze squircle with a crisp white **W** monogram, subtle hover sheen, and clean **Wasay** wordmark set in Outfit.
