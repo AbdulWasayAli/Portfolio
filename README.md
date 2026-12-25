@@ -29,7 +29,7 @@ A high-performance developer portfolio and personal engineering platform built w
 ### 2. Interactive Morphing Floating Controls (`FloatingControls`)
 - **WhatsApp Morphing Button:** Starts as a compact circular button (`48px`) showing only the official WhatsApp SVG icon. On hover, it expands into a full pill revealing "WhatsApp" text with fluid spring physics (`Framer Motion`).
 - **Let's Connect Morphing Button:** Circular button displaying a chat bubble icon that expands into a pill with "Let's Connect" text on hover.
-- **Scroll-to-Top Action:** Automatically appears when scrolling past 300px with a glowing accent ring and bounce animations.
+- **Stacked Floating Layout:** Both actions stay fixed in the bottom-right corner as compact `48px` pills with smooth spring transitions and accessible labels.
 
 ### 3. Interactive 3D Cyber Companion & AI Chat (`FloatingRobot`)
 - **Interactive 3D Robot Mascot:** Features 3D head tilting, real-time mouse coordinate eye-tracking, antenna, core reactor glow, and reactive blinking animations.
@@ -66,11 +66,11 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 8. Giant Interactive Spotlight Brand Banner (`InteractiveBrandBanner`)
 - Bold typography (**ABDUL WASAY ALI**) illuminated by an interactive cursor spotlight reveal.
-- Themed with the single Balanced Satin Bronze gradient accent (`#e8c896 → #9a6633` in dark mode and `#8a5a2b → #6f4520` in light mode).
+- Themed with the single Balanced Satin Bronze gradient accent (`#e8c896 → #c08a52 → #9a6633` in dark mode and `#8a5a2b → #6f4520` in light mode).
 
 ### 9. Luxury Atmospheric Background & Premium Brand Intro
 - **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
-- **Premium Splash Intro:** ~4.2s first-visit brand reveal — satin-bronze monogram with sheen, staggered wordmark, role line and slim center-out bronze loader, held long enough for visitors to take in the brand, ending in a smooth curtain slide-up exit. Click or press `Esc` to skip; skipped entirely for `prefers-reduced-motion` users.
+- **Premium Splash Intro:** ~4.2s first-visit brand reveal (`3.5s` reveal + hold, `0.7s` curtain slide-up exit) — satin-bronze monogram with sheen, staggered wordmark, role line and slim center-out bronze loader. Click anywhere or press `Esc`, `Enter`, or `Space` to skip; skipped entirely for `prefers-reduced-motion` users.
 - **Session-Aware Routing:** Uses `sessionStorage` so the splash plays once per browser session, and returning from Case Studies (`Back to Projects`) skips the splash and scrolls directly to `#projects`.
 
 ### 10. Real-Time GitHub Activity Telemetry (`GitHubStats`)
@@ -79,6 +79,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 11. Performance & Asset Optimization (WebP Pipeline)
 - Project media assets, showcase banners, and profile visuals optimized in next-generation **WebP** format.
+- The hero portrait (`/images/my-picture.webp`) is preloaded with `fetchpriority="high"` so it is ready the instant the splash curtain lifts.
 - Substantial reduction in total media payload, ensuring fast Largest Contentful Paint (LCP) and smooth 60fps rendering across desktop and mobile devices.
 
 ### 12. Hardware-Accelerated Real-Time Scroll Progress Indicator
@@ -87,7 +88,7 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 13. Mobile-First Responsive Architecture, PWA & SPA Routing
 - **Mobile-Optimized Views:** Single-column Contact grid, 2-column compact mobile Footer, vertical-only scroll reveals on mobile (`overflow-x: hidden`), and a native-style `85vh` bottom-sheet AI chat modal (`z-index: 10001`).
-- **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=3`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
+- **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=6`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
 - **Vercel SPA Rewrites (`vercel.json`):** A single rewrite rule sends all non-API paths to `/index.html`, so direct visits to client routes (e.g. `/project/2`) and unknown URLs (e.g. `/project/2dsd`) load the SPA correctly and render the branded 404 page, while `/api/chat` continues to hit the serverless function.
 
 ---
@@ -162,7 +163,7 @@ All projects are loaded directly from `src/data/portfolioData.js` and link to de
 portfolio-react/
 ├── public/
 │   ├── images/
-│   │   ├── og-preview.jpg         # High-definition 1200x630 social preview card (WhatsApp/LinkedIn)
+│   │   ├── og-preview.jpg         # High-definition 1919x1079 (16:9) social preview card (WhatsApp/LinkedIn)
 │   │   ├── logo-mark.svg          # Satin Bronze W monogram favicon (SVG)
 │   │   ├── logo-192.png           # PWA icon (192)
 │   │   ├── logo-512.png           # PWA icon (512)
@@ -178,20 +179,20 @@ portfolio-react/
 │   └── sw.js                      # Lightweight PWA service worker
 ├── src/
 │   ├── components/
-│   │   ├── About/                 # Bio, achievements counter & profile visual
+│   │   ├── About/                 # Bio, stats grid & profile visual
 │   │   ├── AtmosphericBackground/ # Ambient glow spots & fine grid backdrop
 │   │   ├── Contact/               # Contact cards, form with EmailJS & animated modal
 │   │   ├── Experience/            # Work experience & educational timeline
-│   │   ├── FloatingControls/      # Quick WhatsApp & Connect morphing pill buttons + scroll-to-top
+│   │   ├── FloatingControls/      # Quick WhatsApp & Connect morphing pill buttons
 │   │   ├── FloatingRobot/         # Interactive 3D companion & AI chat assistant
-│   │   ├── Footer/                # Social badges & quick navigation links
+│   │   ├── Footer/                # Social badges, quick links, contact info & Back to Top
 │   │   ├── GitHubStats/           # Real-time GitHub contribution calendar & terminal
 │   │   ├── Hero/                  # Playfair Display italic headline, status deck, CV preview & CTAs
 │   │   ├── InteractiveBrandBanner/# Giant spotlight typography banner
 │   │   ├── Navbar/                # Floating squircle navbar with sliding active indicator & theme toggle
 │   │   ├── Projects/              # Project grid, filters, 3D tilt cards & ArchitectureFlow diagram
 │   │   ├── Skills/                # Categorized skills matrix with tailored SVG badges
-│   │   └── SplashScreen/          # Initial branded loading intro screen (once per session)
+│   │   └── SplashScreen/          # Premium brand intro (once per session; skipped for reduced motion)
 │   ├── context/
 │   │   └── ThemeContext.jsx       # Global dark/light theme state provider (zero-lag switch)
 │   ├── data/
@@ -222,7 +223,7 @@ portfolio-react/
 ## ⚙️ Getting Started (Run Locally)
 
 ### 1. Prerequisites
-- **Node.js**: `v18.0.0` or higher
+- **Node.js**: `^20.19.0` or `>=22.12.0` (required by Vite 8)
 - **npm**: `v9.0.0` or higher
 
 ### 2. Clone & Install
