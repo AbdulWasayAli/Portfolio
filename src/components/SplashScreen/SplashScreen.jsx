@@ -2,9 +2,9 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import styles from './SplashScreen.module.css';
 
-// Intro hold before the curtain lifts — gives visitors time to take in the brand
-const HOLD_MS = 1950;
-const EXIT_MS = 600; // keep in sync with .splashContainer transition
+// Intro hold before the curtain lifts — long enough for visitors to take in the brand
+const HOLD_MS = 3500;
+const EXIT_MS = 700; // keep in sync with .splashContainer transition
 
 export default function SplashScreen({ onFinish }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
