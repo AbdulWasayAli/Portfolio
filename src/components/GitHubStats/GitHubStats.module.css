@@ -69,8 +69,8 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
 
 .headerProfile {
@@ -128,8 +128,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
@@ -215,8 +215,8 @@
   flex-direction: column;
   gap: 20px;
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   transition: border-color 0.25s ease;
 }
 
@@ -359,8 +359,8 @@
   pointer-events: none !important;
   z-index: 99999 !important;
   letter-spacing: 0.2px !important;
-  backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
 }
 
 :global(.react-activity-calendar__tooltip-arrow) {

@@ -17,8 +17,8 @@
   box-shadow:
     var(--shadow-sm),
     var(--inset-highlight);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   padding: 0;
   outline: none;
   overflow: hidden;

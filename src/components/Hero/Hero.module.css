@@ -194,8 +194,8 @@
   border: 1px solid var(--ui-border);
   border-radius: 999px;
   padding: 6px 18px 6px 16px;
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   box-shadow:
     var(--shadow-md),
     var(--inset-highlight);
@@ -357,8 +357,8 @@
   padding: 8px 20px;
   border-radius: var(--radius-full);
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1.5px solid var(--ui-border);
   box-shadow: var(--shadow-md);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -421,8 +421,8 @@
   position: fixed;
   inset: 0;
   background: var(--surface-overlay);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   z-index: 10000;
   display: flex;
   align-items: center;

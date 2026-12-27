@@ -36,7 +36,7 @@
   --surface-tooltip: #090d16;
   --surface-nav: rgba(10, 14, 28, 0.82);
   --surface-nav-scrolled: rgba(8, 12, 24, 0.94);
-  --surface-chat: rgba(15, 23, 42, 0.92);
+  --surface-chat: #0f172a;
   --surface-screen: #090812;
   --surface-control: #26221f;
   --surface-neck: #1b1815;
@@ -250,7 +250,7 @@
   --surface-tooltip: #1e293b;
   --surface-nav: rgba(255, 255, 255, 0.88);
   --surface-nav-scrolled: rgba(255, 255, 255, 0.97);
-  --surface-chat: rgba(255, 255, 255, 0.97);
+  --surface-chat: #ffffff;
   --surface-screen: #0f172a;
   --surface-control: #e2e8f0;
   --surface-neck: #cbd5e1;

@@ -59,8 +59,8 @@
   padding: 14px 24px;
   background: var(--pd-nav-bg);
   border-bottom: 1px solid var(--pd-border);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .navInner {
@@ -382,6 +382,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(9, 9, 18, 0.82);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e2e8f0;
@@ -691,8 +692,8 @@
   inset: 0;
   z-index: 100000;
   background: rgba(2, 6, 23, 0.96);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
