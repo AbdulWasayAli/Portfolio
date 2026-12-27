@@ -77,6 +77,28 @@
   }
 }
 
+/* Freeze the ambient sway while the card is grabbed by the visitor */
+.lanyardRig.rigHeld {
+  animation-play-state: paused;
+}
+
+/* Dragged rig: ribbon + clip + card pivot together from the ceiling anchor */
+.lanyardSwing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: 50% 0%;
+  transition: transform 0.95s cubic-bezier(0.22, 1.32, 0.36, 1);
+  will-change: transform;
+}
+
+/* While held, rotation must track the pointer with zero lag */
+.lanyardSwingDragging {
+  transition: none;
+}
+
 /* === Ribbon strap (runs off the top edge of the hero; clipped there) === */
 .strap {
   position: relative;
@@ -761,6 +783,10 @@
 
   .badgeTilt,
   .badgeInner {
+    transition: none;
+  }
+
+  .lanyardSwing {
     transition: none;
   }
 

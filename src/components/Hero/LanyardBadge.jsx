@@ -7,6 +7,13 @@ const AUTO_FLIP_MS = 7000;
 const DRAG_THRESHOLD_PX = 5;
 const TILT_X_DEG = 8;
 const TILT_Y_DEG = 14;
+// While grabbed, the whole rig (ribbon + clip + card) sways from its ceiling anchor.
+const RIG_SWING_RATIO = 24;
+const MAX_RIG_SWING_DEG = 16;
+const RIG_LIFT_RATIO = 18;
+const RIG_LIFT_UP = 8;
+const RIG_LIFT_DOWN = 10;
+const REST_SWING = { deg: 0, lift: 0 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -18,6 +25,7 @@ export default function LanyardBadge() {
   const [flipped, setFlipped] = useState(false);
   const [angle, setAngle] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [swing, setSwing] = useState(REST_SWING);
   const [dragging, setDragging] = useState(false);
   const [pressing, setPressing] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -122,6 +130,7 @@ export default function LanyardBadge() {
     };
     setPressing(true);
     setTilt({ x: 0, y: 0 });
+    setSwing(REST_SWING);
 
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -148,6 +157,22 @@ export default function LanyardBadge() {
       const nextAngle = drag.startAngle - (dx / drag.width) * 180;
       angleRef.current = nextAngle;
       setAngle(nextAngle);
+
+      // Swing the ribbon, clip and card together around the ceiling anchor while
+      // the badge is held (skipped for reduced-motion visitors).
+      if (!reduceMotionRef.current) {
+        const nextSwing = {
+          // A hanging rig pivots from its top: negative CSS rotation swings the
+          // card to the right in sync with a rightward drag.
+          deg: clamp((dx / drag.width) * -RIG_SWING_RATIO, -MAX_RIG_SWING_DEG, MAX_RIG_SWING_DEG),
+          lift: clamp((dy / drag.width) * RIG_LIFT_RATIO, -RIG_LIFT_UP, RIG_LIFT_DOWN),
+        };
+        setSwing((prev) =>
+          Math.abs(prev.deg - nextSwing.deg) < 0.01 && Math.abs(prev.lift - nextSwing.lift) < 0.01
+            ? prev
+            : nextSwing
+        );
+      }
       return;
     }
 
@@ -182,6 +207,7 @@ export default function LanyardBadge() {
       const nextFlipped = normalised > 90 && normalised < 270;
 
       setDragging(false);
+      setSwing(REST_SWING);
       commitAngle(nextFlipped, nearestAngle(nextFlipped ? 180 : 0, current));
 
       // Swallow the click that follows a drag; the drag itself already decided the side.
@@ -217,136 +243,144 @@ export default function LanyardBadge() {
       }
     : undefined;
   const innerStyle = { transform: `rotateY(${angle.toFixed(2)}deg)` };
+  const swingStyle = {
+    transform: `translateY(${swing.lift.toFixed(2)}px) rotate(${swing.deg.toFixed(2)}deg)`,
+  };
 
   return (
     <div className={styles.lanyardStage}>
-      <div className={styles.lanyardRig}>
-        <span className={styles.strap} aria-hidden="true" />
-
-        <svg
-          className={styles.hardware}
-          viewBox="0 0 48 54"
-          aria-hidden="true"
-          focusable="false"
+      <div className={`${styles.lanyardRig} ${dragging ? styles.rigHeld : ''}`}>
+        <div
+          className={`${styles.lanyardSwing} ${pressing ? styles.lanyardSwingDragging : ''}`}
+          style={swingStyle}
         >
-          <defs>
-            <linearGradient id="lanyardMetal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#f7e4bf" />
-              <stop offset="0.34" stopColor="#d6a266" />
-              <stop offset="0.6" stopColor="#a46d37" />
-              <stop offset="0.82" stopColor="#c9935a" />
-              <stop offset="1" stopColor="#7a4f25" />
-            </linearGradient>
-            <linearGradient id="lanyardMetalBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f5deb5" />
-              <stop offset="0.38" stopColor="#c89256" />
-              <stop offset="1" stopColor="#845427" />
-            </linearGradient>
-          </defs>
+          <span className={styles.strap} aria-hidden="true" />
 
-          {/* Swivel crimp gripping the ribbon */}
-          <rect x="7" y="1" width="34" height="16" rx="5" fill="url(#lanyardMetal)" stroke="#5d3c1b" strokeWidth="0.8" />
-          <path d="M14 5.5v7M34 5.5v7" stroke="#6b4520" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
-          <path d="M11 4.6h26" stroke="#fbeccd" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
+          <svg
+            className={styles.hardware}
+            viewBox="0 0 48 54"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="lanyardMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f7e4bf" />
+                <stop offset="0.34" stopColor="#d6a266" />
+                <stop offset="0.6" stopColor="#a46d37" />
+                <stop offset="0.82" stopColor="#c9935a" />
+                <stop offset="1" stopColor="#7a4f25" />
+              </linearGradient>
+              <linearGradient id="lanyardMetalBar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#f5deb5" />
+                <stop offset="0.38" stopColor="#c89256" />
+                <stop offset="1" stopColor="#845427" />
+              </linearGradient>
+            </defs>
 
-          {/* Metal ring linking the crimp to the card clasp */}
-          <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="#4f3317" strokeWidth="5.6" opacity="0.55" />
-          <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="url(#lanyardMetal)" strokeWidth="4.2" />
+            {/* Swivel crimp gripping the ribbon */}
+            <rect x="7" y="1" width="34" height="16" rx="5" fill="url(#lanyardMetal)" stroke="#5d3c1b" strokeWidth="0.8" />
+            <path d="M14 5.5v7M34 5.5v7" stroke="#6b4520" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
+            <path d="M11 4.6h26" stroke="#fbeccd" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
 
-          {/* Clasp bar sitting over the card slot */}
-          <rect x="5" y="31" width="38" height="20" rx="6.5" fill="url(#lanyardMetalBar)" stroke="#5a3a1a" strokeWidth="0.8" />
-          <rect x="15" y="42.2" width="18" height="4" rx="2" fill="#24170c" opacity="0.82" />
-          <path d="M10 34.6h28" stroke="#fbeccd" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-          <circle cx="10.4" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
-          <circle cx="37.6" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
-        </svg>
+            {/* Metal ring linking the crimp to the card clasp */}
+            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="#4f3317" strokeWidth="5.6" opacity="0.55" />
+            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="url(#lanyardMetal)" strokeWidth="4.2" />
 
-        <button
-          type="button"
-          className={`${styles.badge} ${dragging ? styles.badgeDragging : ''}`}
-          onClick={handleClick}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
-          onPointerEnter={handlePointerEnter}
-          onPointerLeave={handlePointerLeave}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          aria-pressed={flipped}
-          aria-label="Flip ID badge: drag, tap, or press to view résumé QR code"
-        >
-          <span className={styles.badgeTilt} style={tiltStyle}>
-            <span
-              className={`${styles.badgeInner} ${dragging ? styles.badgeInnerDragging : ''}`}
-              style={innerStyle}
-            >
-              {/* Front: portrait + name plate */}
-              <span className={`${styles.face} ${styles.front}`}>
-                <span className={styles.slot} aria-hidden="true" />
+            {/* Clasp bar sitting over the card slot */}
+            <rect x="5" y="31" width="38" height="20" rx="6.5" fill="url(#lanyardMetalBar)" stroke="#5a3a1a" strokeWidth="0.8" />
+            <rect x="15" y="42.2" width="18" height="4" rx="2" fill="#24170c" opacity="0.82" />
+            <path d="M10 34.6h28" stroke="#fbeccd" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+            <circle cx="10.4" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
+            <circle cx="37.6" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
+          </svg>
 
-                <span className={styles.photoWrap}>
-                  <img
-                    src={personalInfo.profileImage}
-                    alt={`${personalInfo.name} portrait`}
-                    className={styles.photo}
-                    draggable={false}
-                    decoding="async"
-                  />
-                  <span className={styles.photoShade} aria-hidden="true" />
-                  <span className={styles.photoTag} aria-hidden="true">Portfolio ID</span>
+          <button
+            type="button"
+            className={`${styles.badge} ${dragging ? styles.badgeDragging : ''}`}
+            onClick={handleClick}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            onPointerEnter={handlePointerEnter}
+            onPointerLeave={handlePointerLeave}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            aria-pressed={flipped}
+            aria-label="Flip ID badge: drag, tap, or press to view résumé QR code"
+          >
+            <span className={styles.badgeTilt} style={tiltStyle}>
+              <span
+                className={`${styles.badgeInner} ${dragging ? styles.badgeInnerDragging : ''}`}
+                style={innerStyle}
+              >
+                {/* Front: portrait + name plate */}
+                <span className={`${styles.face} ${styles.front}`}>
+                  <span className={styles.slot} aria-hidden="true" />
+
+                  <span className={styles.photoWrap}>
+                    <img
+                      src={personalInfo.profileImage}
+                      alt={`${personalInfo.name} portrait`}
+                      className={styles.photo}
+                      draggable={false}
+                      decoding="async"
+                    />
+                    <span className={styles.photoShade} aria-hidden="true" />
+                    <span className={styles.photoTag} aria-hidden="true">Portfolio ID</span>
+                  </span>
+
+                  <span className={styles.frontPlate}>
+                    <span className={styles.frontMeta}>
+                      <span className={styles.frontName}>{personalInfo.name}</span>
+                      <span className={styles.frontRole}>{personalInfo.title}</span>
+                    </span>
+                    <span className={styles.monogram} aria-hidden="true">AW</span>
+                  </span>
                 </span>
 
-                <span className={styles.frontPlate}>
-                  <span className={styles.frontMeta}>
-                    <span className={styles.frontName}>{personalInfo.name}</span>
-                    <span className={styles.frontRole}>{personalInfo.title}</span>
+                {/* Back: identity + résumé QR */}
+                <span className={`${styles.face} ${styles.back}`}>
+                  <span className={styles.backMark} aria-hidden="true">
+                    <span className={styles.backMarkWrap}>
+                      <span className={styles.backMarkMono}>AW</span>
+                    </span>
                   </span>
-                  <span className={styles.monogram} aria-hidden="true">AW</span>
-                </span>
-              </span>
+                  <span className={styles.slot} aria-hidden="true" />
 
-              {/* Back: identity + résumé QR */}
-              <span className={`${styles.face} ${styles.back}`}>
-                <span className={styles.backMark} aria-hidden="true">
-                  <span className={styles.backMarkWrap}>
-                    <span className={styles.backMarkMono}>AW</span>
+                  <span className={styles.backContent}>
+                    <span className={styles.backOverline}>Portfolio · ID Card</span>
+
+                    <span className={styles.backName}>
+                      <span className={styles.backNameFirst}>Abdul Wasay</span>
+                      <span className={styles.backNameAccent}>Ali</span>
+                    </span>
+
+                    <span className={styles.backRole}>{personalInfo.title}</span>
+                    <span className={styles.backRule} aria-hidden="true" />
+                    <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
+
+                    <span className={styles.qrFrame}>
+                      <svg
+                        viewBox={`0 0 ${RESUME_QR_SIZE} ${RESUME_QR_SIZE}`}
+                        className={styles.qrSvg}
+                        shapeRendering="crispEdges"
+                        role="img"
+                        aria-label={`QR code linking to ${personalInfo.name}'s résumé`}
+                      >
+                        <rect width={RESUME_QR_SIZE} height={RESUME_QR_SIZE} fill="#f6efe3" />
+                        <path d={RESUME_QR_PATH} fill="#17120c" />
+                      </svg>
+                    </span>
+
+                    <span className={styles.backCaption}>Scan to view résumé</span>
+                    <span className={styles.backUrl}>abdulwasayali.vercel.app</span>
                   </span>
-                </span>
-                <span className={styles.slot} aria-hidden="true" />
-
-                <span className={styles.backContent}>
-                  <span className={styles.backOverline}>Portfolio · ID Card</span>
-
-                  <span className={styles.backName}>
-                    <span className={styles.backNameFirst}>Abdul Wasay</span>
-                    <span className={styles.backNameAccent}>Ali</span>
-                  </span>
-
-                  <span className={styles.backRole}>{personalInfo.title}</span>
-                  <span className={styles.backRule} aria-hidden="true" />
-                  <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
-
-                  <span className={styles.qrFrame}>
-                    <svg
-                      viewBox={`0 0 ${RESUME_QR_SIZE} ${RESUME_QR_SIZE}`}
-                      className={styles.qrSvg}
-                      shapeRendering="crispEdges"
-                      role="img"
-                      aria-label={`QR code linking to ${personalInfo.name}'s résumé`}
-                    >
-                      <rect width={RESUME_QR_SIZE} height={RESUME_QR_SIZE} fill="#f6efe3" />
-                      <path d={RESUME_QR_PATH} fill="#17120c" />
-                    </svg>
-                  </span>
-
-                  <span className={styles.backCaption}>Scan to view résumé</span>
-                  <span className={styles.backUrl}>abdulwasayali.vercel.app</span>
                 </span>
               </span>
             </span>
-          </span>
-        </button>
+          </button>
+        </div>
       </div>
 
       <button
