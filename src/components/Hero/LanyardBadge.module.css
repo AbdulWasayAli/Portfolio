@@ -411,7 +411,7 @@
     linear-gradient(158deg, #1c1610 0%, #0b0907 48%, #13100c 100%);
 }
 
-/* Brand "W" monogram watermark: oversized satin-bronze mark embossed into the card */
+/* "AW" monogram watermark: satin-bronze signature ghosted into the card back */
 .backMark {
   position: absolute;
   inset: 0;
@@ -421,11 +421,30 @@
   pointer-events: none;
 }
 
-.backMark svg {
-  width: 15.4em;
-  height: 15.4em;
-  transform: translateY(-0.1em) rotate(-6deg);
-  filter: drop-shadow(0 0.03em 0.08em rgba(0, 0, 0, 0.4));
+.backMarkWrap {
+  display: inline-block;
+  transform: translateY(-4.1em) rotate(-4deg);
+}
+
+.backMarkMono {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 10.4em;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  padding: 0 0.1em 0.16em 0.05em;
+  background: linear-gradient(158deg,
+      rgba(247, 228, 192, 0.32) 0%,
+      rgba(206, 152, 92, 0.22) 40%,
+      rgba(150, 96, 48, 0.12) 72%,
+      rgba(111, 69, 32, 0.05) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0.015em 0.02em rgba(0, 0, 0, 0.35));
 }
 
 .backContent {
@@ -707,10 +726,12 @@
     display: none;
   }
 
-  .backMark svg {
-    width: 13.6em;
-    height: 13.6em;
-    transform: translateY(-1.35em) rotate(-6deg);
+  .backMarkWrap {
+    transform: translateY(-4.25em) rotate(-4deg);
+  }
+
+  .backMarkMono {
+    font-size: 9.2em;
   }
 
   .qrFrame {

@@ -309,23 +309,9 @@ export default function LanyardBadge() {
               {/* Back: identity + résumé QR */}
               <span className={`${styles.face} ${styles.back}`}>
                 <span className={styles.backMark} aria-hidden="true">
-                  <svg viewBox="0 0 32 32" focusable="false">
-                    <defs>
-                      <linearGradient id="lanyardWatermark" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stopColor="#f6e0b8" stopOpacity="0.32" />
-                        <stop offset="0.5" stopColor="#c08a52" stopOpacity="0.2" />
-                        <stop offset="1" stopColor="#7a4e26" stopOpacity="0.07" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M7 9.5L12.25 22.5L16 14.2L19.75 22.5L25 9.5"
-                      fill="none"
-                      stroke="url(#lanyardWatermark)"
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <span className={styles.backMarkWrap}>
+                    <span className={styles.backMarkMono}>AW</span>
+                  </span>
                 </span>
                 <span className={styles.slot} aria-hidden="true" />
 
