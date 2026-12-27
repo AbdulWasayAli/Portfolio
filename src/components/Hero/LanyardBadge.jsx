@@ -16,7 +16,109 @@ const RIG_LIFT_UP = 8;
 const RIG_LIFT_DOWN = 10;
 const REST_SWING = { deg: 0, lift: 0 };
 
+// Release inertia: an under-damped spring carries the swing's release velocity
+// briefly past vertical, then lets it overshoot and settle back to rest.
+const INERTIA_DURATION_MS = 1000;
+const INERTIA_FADE_MS = 220;
+const INERTIA_SAMPLE_WINDOW_MS = 150;
+const INERTIA_IDLE_MS = 120;
+const INERTIA_FLING_GAIN = 1.25;
+const INERTIA_DEG_FREQ = 8;
+const INERTIA_DEG_DAMPING = 0.42;
+const INERTIA_LIFT_FREQ = 8;
+const INERTIA_LIFT_DAMPING = 0.42;
+const INERTIA_MAX_ENERGY_DEG = 20.5;
+const INERTIA_MAX_ENERGY_LIFT = 13;
+const INERTIA_MAX_VEL_DEG = 110;
+const INERTIA_MAX_VEL_LIFT = 80;
+const SWING_SAMPLE_RETENTION_MS = 260;
+const SWING_MAX_SAMPLES = 12;
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// Closed-form position of a damped spring at time t (seconds).
+const springPositionAt = (from, velocity, freq, damping, t) => {
+  const dampedFreq = freq * Math.sqrt(1 - damping * damping);
+  const decay = Math.exp(-damping * freq * t);
+  const cosine = Math.cos(dampedFreq * t);
+  const sine = Math.sin(dampedFreq * t);
+  return decay * (from * cosine + ((velocity + damping * freq * from) / dampedFreq) * sine);
+};
+
+// Pre-sample the 1s spring settle at 60fps so it can run on the compositor via
+// the Web Animations API without React re-renders every frame.
+const buildSwingInertiaFrames = (from, velocity) => {
+  const steps = Math.round((INERTIA_DURATION_MS / 1000) * 60);
+  const fadeStart = INERTIA_DURATION_MS - INERTIA_FADE_MS;
+  const frames = [];
+
+  for (let i = 0; i <= steps; i += 1) {
+    const ms = (i / steps) * INERTIA_DURATION_MS;
+    const t = ms / 1000;
+    let deg = springPositionAt(from.deg, velocity.deg, INERTIA_DEG_FREQ, INERTIA_DEG_DAMPING, t);
+    let lift = springPositionAt(from.lift, velocity.lift, INERTIA_LIFT_FREQ, INERTIA_LIFT_DAMPING, t);
+
+    if (ms > fadeStart) {
+      const progress = (ms - fadeStart) / INERTIA_FADE_MS;
+      const fade = 0.5 + 0.5 * Math.cos(Math.PI * progress);
+      deg *= fade;
+      lift *= fade;
+    }
+
+    frames.push({ transform: `translateY(${lift.toFixed(2)}px) rotate(${deg.toFixed(2)}deg)` });
+  }
+
+  frames[frames.length - 1] = { transform: 'translateY(0px) rotate(0deg)' };
+  return frames;
+};
+
+// Cap release velocity by spring energy so a hard fling never swings past the
+// lanyard's comfortable envelope, while still keeping its momentum.
+const limitReleaseVelocity = (from, velocity) => {
+  const maxDeg = Math.min(
+    INERTIA_MAX_VEL_DEG,
+    Math.sqrt(Math.max(0, INERTIA_MAX_ENERGY_DEG ** 2 - from.deg ** 2)) * INERTIA_DEG_FREQ
+  );
+  const maxLift = Math.min(
+    INERTIA_MAX_VEL_LIFT,
+    Math.sqrt(Math.max(0, INERTIA_MAX_ENERGY_LIFT ** 2 - from.lift ** 2)) * INERTIA_LIFT_FREQ
+  );
+
+  return {
+    deg: clamp(velocity.deg, -maxDeg, maxDeg),
+    lift: clamp(velocity.lift, -maxLift, maxLift),
+  };
+};
+
+// Pointer velocity (px/s) over the final ~150ms of the drag, fading out if the
+// visitor paused before letting go.
+const readReleaseVelocity = (samples) => {
+  if (!samples || samples.length < 2) return { x: 0, y: 0 };
+
+  const now = performance.now();
+  const last = samples[samples.length - 1];
+  const idle = now - last.t;
+  if (idle >= INERTIA_IDLE_MS) return { x: 0, y: 0 };
+
+  const cutoff = now - INERTIA_SAMPLE_WINDOW_MS;
+  let first = null;
+  for (let i = 0; i < samples.length; i += 1) {
+    if (samples[i].t >= cutoff) {
+      first = samples[i];
+      break;
+    }
+  }
+  if (!first || first === last) return { x: 0, y: 0 };
+
+  const dt = (last.t - first.t) / 1000;
+  if (dt <= 0.012) return { x: 0, y: 0 };
+
+  const fade = 1 - idle / INERTIA_IDLE_MS;
+  return {
+    x: ((last.x - first.x) / dt) * fade,
+    y: ((last.y - first.y) / dt) * fade,
+  };
+};
 
 // Pick the equivalent angle (target + 360°k) closest to the current rotation so
 // flips always continue in the direction the card was already facing.
@@ -28,6 +130,7 @@ export default function LanyardBadge() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [swing, setSwing] = useState(REST_SWING);
   const [dragging, setDragging] = useState(false);
+  const [inertia, setInertia] = useState(false);
   const [pressing, setPressing] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focusHeld, setFocusHeld] = useState(false);
@@ -37,8 +140,62 @@ export default function LanyardBadge() {
   const dragRef = useRef(null);
   const suppressClickRef = useRef(false);
   const reduceMotionRef = useRef(false);
+  const swingRef = useRef(REST_SWING);
+  const swingElRef = useRef(null);
+  const inertiaAnimRef = useRef(null);
 
   const holding = hovered || focusHeld;
+
+  const applySwing = useCallback((next) => {
+    swingRef.current = next;
+    setSwing(next);
+  }, []);
+
+  const stopSwingInertia = useCallback(() => {
+    const animation = inertiaAnimRef.current;
+    if (animation) {
+      inertiaAnimRef.current = null;
+      animation.cancel();
+    }
+    setInertia(false);
+  }, []);
+
+  const launchSwingInertia = useCallback((from, velocity) => {
+    const el = swingElRef.current;
+    if (reduceMotionRef.current || !el || typeof el.animate !== 'function') {
+      applySwing(REST_SWING);
+      return;
+    }
+
+    const previous = inertiaAnimRef.current;
+    if (previous) {
+      inertiaAnimRef.current = null;
+      previous.cancel();
+    }
+
+    const frames = buildSwingInertiaFrames(from, velocity);
+    setInertia(true);
+    // The resting transform sits underneath the animation so the hand-off back
+    // to React state is seamless when the inertia finishes.
+    applySwing(REST_SWING);
+
+    const animation = el.animate(frames, {
+      duration: INERTIA_DURATION_MS,
+      easing: 'linear',
+    });
+    inertiaAnimRef.current = animation;
+
+    animation.finished.then(
+      () => {
+        if (inertiaAnimRef.current !== animation) return;
+        inertiaAnimRef.current = null;
+        setInertia(false);
+      },
+      () => {
+        // Cancelled by a new grab or unmount; nothing left to settle.
+      }
+    );
+  }, [applySwing]);
 
   const commitAngle = useCallback((nextFlipped, nextAngle) => {
     angleRef.current = nextAngle;
@@ -69,6 +226,18 @@ export default function LanyardBadge() {
     motionQuery.addEventListener('change', syncMotion);
     return () => motionQuery.removeEventListener('change', syncMotion);
   }, []);
+
+  // Stop any in-flight release inertia if the badge unmounts mid-swing.
+  useEffect(
+    () => () => {
+      const animation = inertiaAnimRef.current;
+      if (animation) {
+        inertiaAnimRef.current = null;
+        animation.cancel();
+      }
+    },
+    []
+  );
 
   // Ambient flip every few seconds. Paused while hovered (mouse), keyboard-focused
   // or pressed/dragged, and disabled entirely for reduced-motion visitors.
@@ -119,6 +288,7 @@ export default function LanyardBadge() {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (dragRef.current) return;
 
+    stopSwingInertia();
     const rect = event.currentTarget.getBoundingClientRect();
     dragRef.current = {
       pointerId: event.pointerId,
@@ -128,10 +298,11 @@ export default function LanyardBadge() {
       startAngle: angleRef.current,
       width: rect.width || 1,
       moved: false,
+      samples: [{ t: performance.now(), x: event.clientX, y: event.clientY }],
     };
     setPressing(true);
     setTilt({ x: 0, y: 0 });
-    setSwing(REST_SWING);
+    applySwing(REST_SWING);
 
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -144,6 +315,16 @@ export default function LanyardBadge() {
     const drag = dragRef.current;
 
     if (drag && drag.pointerId === event.pointerId) {
+      const now = performance.now();
+      drag.samples.push({ t: now, x: event.clientX, y: event.clientY });
+      while (
+        drag.samples.length > 2 &&
+        (drag.samples.length > SWING_MAX_SAMPLES ||
+          now - drag.samples[0].t > SWING_SAMPLE_RETENTION_MS)
+      ) {
+        drag.samples.shift();
+      }
+
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
 
@@ -168,11 +349,13 @@ export default function LanyardBadge() {
           deg: clamp((dx / drag.width) * -RIG_SWING_RATIO, -MAX_RIG_SWING_DEG, MAX_RIG_SWING_DEG),
           lift: clamp((dy / drag.width) * RIG_LIFT_RATIO, -RIG_LIFT_UP, RIG_LIFT_DOWN),
         };
-        setSwing((prev) =>
-          Math.abs(prev.deg - nextSwing.deg) < 0.01 && Math.abs(prev.lift - nextSwing.lift) < 0.01
-            ? prev
-            : nextSwing
-        );
+        const prev = swingRef.current;
+        if (
+          Math.abs(prev.deg - nextSwing.deg) >= 0.01 ||
+          Math.abs(prev.lift - nextSwing.lift) >= 0.01
+        ) {
+          applySwing(nextSwing);
+        }
       }
       return;
     }
@@ -208,7 +391,17 @@ export default function LanyardBadge() {
       const nextFlipped = normalised > 90 && normalised < 270;
 
       setDragging(false);
-      setSwing(REST_SWING);
+      if (event.type === 'pointercancel' || reduceMotionRef.current) {
+        applySwing(REST_SWING);
+      } else {
+        const release = readReleaseVelocity(drag.samples);
+        const from = swingRef.current;
+        const velocity = limitReleaseVelocity(from, {
+          deg: -(release.x / drag.width) * RIG_SWING_RATIO * INERTIA_FLING_GAIN,
+          lift: (release.y / drag.width) * RIG_LIFT_RATIO * INERTIA_FLING_GAIN,
+        });
+        launchSwingInertia(from, velocity);
+      }
       commitAngle(nextFlipped, nearestAngle(nextFlipped ? 180 : 0, current));
 
       // Swallow the click that follows a drag; the drag itself already decided the side.
@@ -247,12 +440,20 @@ export default function LanyardBadge() {
   const swingStyle = {
     transform: `translateY(${swing.lift.toFixed(2)}px) rotate(${swing.deg.toFixed(2)}deg)`,
   };
+  const swingClassName = [
+    styles.lanyardSwing,
+    pressing ? styles.lanyardSwingDragging : '',
+    inertia ? styles.lanyardSwingInertia : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={styles.lanyardStage}>
       <div className={`${styles.lanyardRig} ${dragging ? styles.rigHeld : ''}`}>
         <div
-          className={`${styles.lanyardSwing} ${pressing ? styles.lanyardSwingDragging : ''}`}
+          ref={swingElRef}
+          className={swingClassName}
           style={swingStyle}
         >
           <span className={styles.strap} aria-hidden="true">
