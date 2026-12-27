@@ -4,6 +4,7 @@ import { RESUME_QR_PATH, RESUME_QR_SIZE } from './resumeQrPath';
 import styles from './LanyardBadge.module.css';
 
 const AUTO_FLIP_MS = 7000;
+const STRAP_MARKS = [0, 1, 2, 3];
 const DRAG_THRESHOLD_PX = 5;
 const TILT_X_DEG = 8;
 const TILT_Y_DEG = 14;
@@ -254,7 +255,13 @@ export default function LanyardBadge() {
           className={`${styles.lanyardSwing} ${pressing ? styles.lanyardSwingDragging : ''}`}
           style={swingStyle}
         >
-          <span className={styles.strap} aria-hidden="true" />
+          <span className={styles.strap} aria-hidden="true">
+            <span className={styles.strapBrand}>
+              {STRAP_MARKS.map((mark) => (
+                <span key={mark} className={styles.strapMark}>Wasay</span>
+              ))}
+            </span>
+          </span>
 
           <svg
             className={styles.hardware}
@@ -264,34 +271,83 @@ export default function LanyardBadge() {
           >
             <defs>
               <linearGradient id="lanyardMetal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#f7e4bf" />
-                <stop offset="0.34" stopColor="#d6a266" />
-                <stop offset="0.6" stopColor="#a46d37" />
-                <stop offset="0.82" stopColor="#c9935a" />
-                <stop offset="1" stopColor="#7a4f25" />
+                <stop offset="0" stopColor="#fbeacb" />
+                <stop offset="0.22" stopColor="#e5b779" />
+                <stop offset="0.46" stopColor="#c18a51" />
+                <stop offset="0.68" stopColor="#96612f" />
+                <stop offset="0.84" stopColor="#d3a063" />
+                <stop offset="1" stopColor="#70471f" />
+              </linearGradient>
+              <linearGradient id="lanyardRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f8e7c5" />
+                <stop offset="0.36" stopColor="#d7a265" />
+                <stop offset="0.7" stopColor="#8f5c2d" />
+                <stop offset="1" stopColor="#b9834c" />
               </linearGradient>
               <linearGradient id="lanyardMetalBar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#f5deb5" />
-                <stop offset="0.38" stopColor="#c89256" />
-                <stop offset="1" stopColor="#845427" />
+                <stop offset="0" stopColor="#fdf0d3" />
+                <stop offset="0.16" stopColor="#ecc58c" />
+                <stop offset="0.4" stopColor="#cf9a5c" />
+                <stop offset="0.58" stopColor="#a8703a" />
+                <stop offset="0.74" stopColor="#c28c53" />
+                <stop offset="0.9" stopColor="#855427" />
+                <stop offset="1" stopColor="#5c3917" />
               </linearGradient>
+              <linearGradient id="lanyardBarGloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff6e2" stopOpacity="0.5" />
+                <stop offset="0.35" stopColor="#ffe9c4" stopOpacity="0.1" />
+                <stop offset="0.6" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="1" stopColor="#2b1909" stopOpacity="0.42" />
+              </linearGradient>
+              <linearGradient id="lanyardCrimpGloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff4de" stopOpacity="0.48" />
+                <stop offset="0.45" stopColor="#fff4de" stopOpacity="0" />
+                <stop offset="1" stopColor="#241408" stopOpacity="0.4" />
+              </linearGradient>
+              <radialGradient id="lanyardRivet" cx="0.35" cy="0.3" r="0.85">
+                <stop offset="0" stopColor="#fff2d4" />
+                <stop offset="0.45" stopColor="#dca96c" />
+                <stop offset="0.8" stopColor="#9a6532" />
+                <stop offset="1" stopColor="#5c3a18" />
+              </radialGradient>
             </defs>
 
-            {/* Swivel crimp gripping the ribbon */}
-            <rect x="7" y="1" width="34" height="16" rx="5" fill="url(#lanyardMetal)" stroke="#5d3c1b" strokeWidth="0.8" />
-            <path d="M14 5.5v7M34 5.5v7" stroke="#6b4520" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
-            <path d="M11 4.6h26" stroke="#fbeccd" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
+            {/* Swivel crimp gripping the woven ribbon */}
+            <rect x="7" y="1" width="34" height="16" rx="5" fill="url(#lanyardMetal)" stroke="#4e3115" strokeWidth="0.9" />
+            <rect x="7.9" y="1.9" width="32.2" height="14.2" rx="4.2" fill="url(#lanyardCrimpGloss)" />
+            <path d="M12 6v6.5M14.6 5.4v7.8M33 5.4v7.8M35.6 6v6.5" stroke="#5f3d1d" strokeWidth="0.9" strokeLinecap="round" opacity="0.55" />
+            <path d="M12.8 6v6.5M15.3 5.4v7.8M33.8 5.4v7.8M36.4 6v6.5" stroke="#f9e6c2" strokeWidth="0.55" strokeLinecap="round" opacity="0.4" />
+            <path d="M11.6 4.2h24.8" stroke="#fff2d8" strokeWidth="1" strokeLinecap="round" opacity="0.72" />
+            <path d="M10.6 14.4h26.8" stroke="#3e2811" strokeWidth="0.9" strokeLinecap="round" opacity="0.45" />
 
             {/* Metal ring linking the crimp to the card clasp */}
-            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="#4f3317" strokeWidth="5.6" opacity="0.55" />
-            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="url(#lanyardMetal)" strokeWidth="4.2" />
+            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="#3e2812" strokeWidth="6.2" opacity="0.6" />
+            <ellipse cx="24" cy="24" rx="7" ry="8.5" fill="none" stroke="url(#lanyardRing)" strokeWidth="4.2" />
+            <path d="M18.6 20.1c1.4-2.8 4-4.3 7-4.4" fill="none" stroke="#fff0ce" strokeWidth="1" strokeLinecap="round" opacity="0.75" />
+            <path d="M29.6 28.1c-1.5 2.6-4.1 3.9-7 4" fill="none" stroke="#3d2711" strokeWidth="0.9" strokeLinecap="round" opacity="0.5" />
 
             {/* Clasp bar sitting over the card slot */}
-            <rect x="5" y="31" width="38" height="20" rx="6.5" fill="url(#lanyardMetalBar)" stroke="#5a3a1a" strokeWidth="0.8" />
-            <rect x="15" y="42.2" width="18" height="4" rx="2" fill="#24170c" opacity="0.82" />
-            <path d="M10 34.6h28" stroke="#fbeccd" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-            <circle cx="10.4" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
-            <circle cx="37.6" cy="40.5" r="1.1" fill="#4a3015" opacity="0.6" />
+            <rect x="5" y="31" width="38" height="20" rx="6.5" fill="url(#lanyardMetalBar)" stroke="#4a2f14" strokeWidth="0.9" />
+            <rect x="6.1" y="32.1" width="35.8" height="17.8" rx="5.6" fill="url(#lanyardBarGloss)" />
+            <path d="M11 33.5h26" stroke="#fff4dd" strokeWidth="1.05" strokeLinecap="round" opacity="0.7" />
+            <path d="M10.2 34.4h27.6" stroke="#5a3a19" strokeWidth="0.7" strokeLinecap="round" opacity="0.4" />
+
+            {/* Engraved AW brand monogram */}
+            <text x="24" y="39.75" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontWeight="800" fontSize="6.2" letterSpacing="-0.3" fill="#f6ddb7" opacity="0.5">AW</text>
+            <text x="24" y="39.2" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontWeight="800" fontSize="6.2" letterSpacing="-0.3" fill="#3a2410" opacity="0.9">AW</text>
+
+            {/* Machined side screws */}
+            <circle cx="9.6" cy="40.2" r="1.45" fill="#5b3a18" opacity="0.55" />
+            <circle cx="9.6" cy="40.2" r="1.15" fill="url(#lanyardRivet)" />
+            <path d="M8.8 40.5l1.6-.6" stroke="#3f2810" strokeWidth="0.55" strokeLinecap="round" opacity="0.75" />
+            <circle cx="38.4" cy="40.2" r="1.45" fill="#5b3a18" opacity="0.55" />
+            <circle cx="38.4" cy="40.2" r="1.15" fill="url(#lanyardRivet)" />
+            <path d="M37.6 40.5l1.6-.6" stroke="#3f2810" strokeWidth="0.55" strokeLinecap="round" opacity="0.75" />
+
+            {/* Card slot + bottom inner shadow */}
+            <rect x="15" y="42.2" width="18" height="4" rx="2" fill="#1d1107" />
+            <rect x="15" y="42.2" width="18" height="4" rx="2" fill="none" stroke="#f3d4a4" strokeWidth="0.45" opacity="0.28" />
+            <path d="M10.5 49.2h27" stroke="#2f1d0c" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
           </svg>
 
           <button
