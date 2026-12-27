@@ -400,26 +400,32 @@
 .back {
   transform: rotateY(180deg);
   background:
-    radial-gradient(110% 58% at 50% 26%, rgba(192, 138, 82, 0.22) 0%, transparent 62%),
+    linear-gradient(118deg,
+      transparent 0%,
+      transparent 33%,
+      rgba(232, 200, 150, 0.065) 43%,
+      rgba(232, 200, 150, 0.02) 50%,
+      transparent 58%,
+      transparent 100%),
+    radial-gradient(110% 58% at 50% 22%, rgba(192, 138, 82, 0.24) 0%, transparent 64%),
     linear-gradient(158deg, #1c1610 0%, #0b0907 48%, #13100c 100%);
 }
 
-/* Guilloche-style security rings behind the name */
-.backRings {
+/* Brand "W" monogram watermark: oversized satin-bronze mark embossed into the card */
+.backMark {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34em;
-  height: 34em;
-  transform: translate(-50%, -58%);
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(circle at 50% 50%, rgba(232, 200, 150, 0.14) 0 1px, transparent 1px 1.15em),
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(232, 200, 150, 0.055) 0deg 2deg, transparent 2deg 12deg);
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 72%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 72%);
-  pointer-events: none;
+  inset: 0;
   z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.backMark svg {
+  width: 15.4em;
+  height: 15.4em;
+  transform: translateY(-0.1em) rotate(-6deg);
+  filter: drop-shadow(0 0.03em 0.08em rgba(0, 0, 0, 0.4));
 }
 
 .backContent {
@@ -699,6 +705,12 @@
 
   .backStack {
     display: none;
+  }
+
+  .backMark svg {
+    width: 13.6em;
+    height: 13.6em;
+    transform: translateY(-1.35em) rotate(-6deg);
   }
 
   .qrFrame {
