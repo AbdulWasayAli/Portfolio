@@ -1,0 +1,720 @@
+/* ============================================
+   Hero Lanyard ID Badge — Balanced Satin Bronze
+   Hanging lanyard + 3D flip card beside the hero copy
+   ============================================ */
+
+.lanyardStage {
+  --badge-w: clamp(220px, 19.5vw, 272px);
+  --strap-h: clamp(96px, 19vh, 190px);
+  --strap-w: 30px;
+  --anchor-h: 12px;
+  --strap-bleed: 28px;
+
+  --card-ink: #0b0907;
+  --card-ink-2: #16110c;
+  --card-bronze: #c08a52;
+  --card-bronze-light: #e8c896;
+  --card-bronze-pale: #f3ddb6;
+  --card-bronze-deep: #744a23;
+  --card-bronze-text: #e2c79e;
+
+  position: absolute;
+  top: 0;
+  right: calc(max(0px, (100% - var(--container-max)) / 2) + var(--container-padding) + 32px);
+  z-index: 2;
+  width: var(--badge-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: lanyardStageIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes lanyardStageIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* === Pendulum rig (anchor → strap → clip → badge) === */
+.lanyardRig {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  margin-top: calc(-1 * (var(--anchor-h) + var(--strap-bleed)));
+  animation:
+    rigDrop 1.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+    rigSway 7s ease-in-out 1.55s infinite;
+  will-change: transform;
+}
+
+@keyframes rigDrop {
+  0% {
+    transform: translateY(-24px) rotate(-4.2deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-2.1deg);
+  }
+}
+
+@keyframes rigSway {
+
+  0%,
+  100% {
+    transform: rotate(-2.1deg);
+  }
+
+  50% {
+    transform: rotate(2.1deg);
+  }
+}
+
+/* === Ribbon strap (runs off the top edge of the hero; clipped there) === */
+.strap {
+  position: relative;
+  z-index: 1;
+  width: var(--strap-w);
+  height: calc(var(--strap-h) + var(--anchor-h) + var(--strap-bleed));
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(232, 200, 150, 0.055) 0 1.5px, transparent 1.5px 5px),
+    linear-gradient(90deg, #070605 0%, #1c1610 20%, #2c2218 50%, #191410 80%, #070605 100%);
+  box-shadow:
+    inset 2px 0 0 rgba(232, 200, 150, 0.16),
+    inset -2px 0 0 rgba(232, 200, 150, 0.16),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 10px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+.strap::before,
+.strap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, rgba(232, 200, 150, 0.55) 0 4px, transparent 4px 8px);
+  opacity: 0.55;
+}
+
+.strap::before {
+  left: 4px;
+}
+
+.strap::after {
+  right: 4px;
+}
+
+/* === Bronze hardware === */
+.hardware {
+  position: relative;
+  z-index: 4;
+  display: block;
+  width: 46px;
+  height: auto;
+  flex-shrink: 0;
+  margin-top: -2px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* === Flip card === */
+.badge {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: var(--badge-w);
+  aspect-ratio: 272 / 400;
+  margin: -1.5em 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.3em;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-primary);
+  font-size: calc(var(--badge-w) / 17);
+  color: #f7efe2;
+  cursor: pointer;
+  pointer-events: auto;
+  perspective: 1100px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft ambient shadow under the hanging card */
+.badge::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -1.6em;
+  height: 2.4em;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(1.1em);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 0.45em;
+}
+
+.badgeInner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.34, 1.28, 0.36, 1);
+  will-change: transform;
+}
+
+.badgeInnerFlipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25em;
+  overflow: hidden;
+  background: linear-gradient(155deg, #1e1812 0%, #0c0a08 44%, #15100b 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 221, 182, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1.9em 2.8em -1.5em rgba(0, 0, 0, 0.78),
+    0 0.8em 1.3em -0.9em rgba(0, 0, 0, 0.65);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: box-shadow 0.35s ease;
+}
+
+/* Brushed-bronze hairline frame around each face */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(152deg,
+      rgba(246, 227, 189, 0.78) 0%,
+      rgba(192, 138, 82, 0.4) 28%,
+      rgba(116, 74, 35, 0.14) 52%,
+      rgba(232, 200, 150, 0.58) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.badge:hover .face,
+.badge:focus-visible .face {
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 221, 182, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1.9em 2.8em -1.4em rgba(0, 0, 0, 0.8),
+    0 0.8em 1.4em -0.8em rgba(192, 138, 82, 0.35);
+}
+
+/* Punched slot at the top of the card (hardware sits over it) */
+.slot {
+  position: absolute;
+  top: 0.68em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.72em;
+  height: 0.44em;
+  border-radius: 999px;
+  background: #040404;
+  box-shadow:
+    inset 0 0.12em 0.18em rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(243, 221, 182, 0.32),
+    0 0.08em 0 rgba(255, 255, 255, 0.08);
+  z-index: 3;
+}
+
+/* === Front face === */
+.front {
+  padding: 0.62em 0.95em 1em;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(192, 138, 82, 0.24) 0%, transparent 62%),
+    linear-gradient(155deg, #1f1913 0%, #0c0a08 46%, #14100c 100%);
+}
+
+.photoWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 1.5em;
+  border-radius: 0.85em;
+  overflow: hidden;
+  background: #14100c;
+  box-shadow:
+    0 0 0 1px rgba(243, 221, 182, 0.28),
+    0 0 0 0.28em rgba(8, 6, 5, 0.55);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photoShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 8, 6, 0.22) 0%, transparent 22%, transparent 62%, rgba(8, 6, 5, 0.62) 100%),
+    radial-gradient(120% 80% at 50% 0%, transparent 55%, rgba(10, 8, 6, 0.35) 100%);
+}
+
+.photoTag {
+  position: absolute;
+  top: 0.62em;
+  left: 0.62em;
+  padding: 0.34em 0.62em;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 200, 150, 0.36);
+  background: rgba(10, 8, 7, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: max(6.5px, 0.5em);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #f0dcbc;
+  white-space: nowrap;
+}
+
+.frontPlate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55em;
+  flex-shrink: 0;
+  padding-top: 0.82em;
+}
+
+.frontMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+
+.frontName {
+  font-family: var(--font-display);
+  font-size: max(10.5px, 1.02em);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: #f8f0e2;
+  white-space: nowrap;
+}
+
+.frontRole {
+  margin-top: 0.42em;
+  font-family: var(--font-mono);
+  font-size: max(6.5px, 0.56em);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--card-bronze-text);
+  white-space: nowrap;
+}
+
+.monogram {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.15em;
+  height: 2.15em;
+  padding-bottom: 0.06em;
+  border-radius: 0.6em;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.94em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--card-bronze-pale);
+  background: linear-gradient(150deg,
+      rgba(192, 138, 82, 0.36) 0%,
+      rgba(116, 74, 35, 0.18) 55%,
+      rgba(10, 8, 6, 0.4) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 200, 150, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0.3em 0.6em -0.3em rgba(0, 0, 0, 0.6);
+}
+
+/* === Back face === */
+.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(110% 58% at 50% 26%, rgba(192, 138, 82, 0.22) 0%, transparent 62%),
+    linear-gradient(158deg, #1c1610 0%, #0b0907 48%, #13100c 100%);
+}
+
+/* Guilloche-style security rings behind the name */
+.backRings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34em;
+  height: 34em;
+  transform: translate(-50%, -58%);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(232, 200, 150, 0.14) 0 1px, transparent 1px 1.15em),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(232, 200, 150, 0.055) 0deg 2deg, transparent 2deg 12deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 72%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.backContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 2.1em 1.05em 1.05em;
+  text-align: center;
+}
+
+.backOverline {
+  padding-left: 0.26em;
+  font-family: var(--font-mono);
+  font-size: max(7px, 0.56em);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: rgba(226, 199, 158, 0.82);
+}
+
+.backName {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.42em;
+  font-family: var(--font-display);
+  font-size: 1.84em;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.backNameFirst {
+  color: #f8f1e6;
+  text-shadow: 0 0.08em 0.4em rgba(0, 0, 0, 0.45);
+}
+
+.backNameAccent {
+  padding: 0 0.14em;
+  background: linear-gradient(180deg, #f6e0b8 0%, #d5a164 44%, #a36c36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0.05em 0.2em rgba(0, 0, 0, 0.4));
+}
+
+.backRole {
+  margin-top: 0.62em;
+  padding-left: 0.24em;
+  font-family: var(--font-mono);
+  font-size: max(7px, 0.58em);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--card-bronze-text);
+}
+
+.backRule {
+  position: relative;
+  width: 68%;
+  height: 1px;
+  margin: 0.85em 0 0.72em;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(232, 200, 150, 0.55) 20%,
+      rgba(232, 200, 150, 0.55) 80%,
+      transparent);
+}
+
+.backRule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.32em;
+  height: 0.32em;
+  background: #d9ab72;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 0.18em #17120d;
+}
+
+.backStack {
+  font-family: var(--font-mono);
+  font-size: max(6px, 0.49em);
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: rgba(226, 199, 158, 0.6);
+  white-space: nowrap;
+}
+
+.qrFrame {
+  display: block;
+  flex-shrink: 0;
+  width: 8.3em;
+  height: 8.3em;
+  margin-top: auto;
+  padding: 0.68em;
+  border-radius: 0.7em;
+  background: #f6efe3;
+  box-shadow:
+    0 0 0 1px rgba(243, 221, 182, 0.55),
+    0 0 0 0.22em rgba(10, 8, 6, 0.45),
+    0 0.9em 1.4em -0.6em rgba(0, 0, 0, 0.7);
+}
+
+.qrSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.16em;
+}
+
+.backCaption {
+  margin-top: 0.72em;
+  padding-left: 0.22em;
+  font-family: var(--font-mono);
+  font-size: max(6.5px, 0.52em);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #e8c896;
+}
+
+.backUrl {
+  margin-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: max(6px, 0.45em);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: rgba(226, 199, 158, 0.52);
+}
+
+/* === Flip hint pill === */
+.hint {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.95rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hint svg {
+  flex-shrink: 0;
+}
+
+.hint:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.hint:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.hintFlipped {
+  color: var(--accent-text);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+/* Keep clear of the floating bot dock on mid-size laptops */
+@media (max-width: 1439px) and (min-width: 1201px) {
+  .lanyardStage {
+    right: 190px;
+  }
+}
+
+/* === Tablet / small laptop === */
+@media (max-width: 1200px) and (min-width: 769px) {
+  .lanyardStage {
+    --badge-w: 216px;
+    --strap-h: clamp(78px, 15vh, 132px);
+    --strap-w: 27px;
+    --strap-bleed: 22px;
+    --anchor-h: 11px;
+
+    right: 176px;
+  }
+
+  .hardware {
+    width: 40px;
+  }
+
+  .hint {
+    margin-top: 0.8rem;
+    font-size: 9.5px;
+  }
+}
+
+/* === Narrow tablet portrait: a slightly smaller badge keeps the copy readable === */
+@media (max-width: 860px) and (min-width: 769px) {
+  .lanyardStage {
+    --badge-w: 190px;
+    right: 160px;
+  }
+
+  .hardware {
+    width: 36px;
+  }
+}
+
+/* === Mobile: the badge hangs from the page top above the intro copy === */
+@media (max-width: 768px) {
+  .lanyardStage {
+    --badge-w: 146px;
+    --strap-h: 64px;
+    --strap-w: 22px;
+    --strap-bleed: 16px;
+
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    animation-duration: 0.6s;
+  }
+
+  .lanyardRig {
+    animation:
+      rigDrop 1.3s cubic-bezier(0.22, 1, 0.36, 1) both,
+      rigSway 7s ease-in-out 1.3s infinite;
+  }
+
+  .strap {
+    height: calc(var(--strap-h) + var(--strap-bleed));
+  }
+
+  .strap::before,
+  .strap::after {
+    top: 6px;
+    bottom: 4px;
+  }
+
+  .hardware {
+    width: 34px;
+  }
+
+  .badge {
+    margin-top: -1.25em;
+  }
+
+  .backStack {
+    display: none;
+  }
+
+  .qrFrame {
+    width: 9.2em;
+    height: 9.2em;
+    padding: 0.64em;
+  }
+
+  .hint {
+    margin-top: 0.6rem;
+    padding: 0.36rem 0.72rem;
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+}
+
+/* === Reduced motion: static badge, instant manual flip === */
+@media (prefers-reduced-motion: reduce) {
+  .lanyardStage,
+  .lanyardRig {
+    animation: none;
+  }
+
+  .lanyardRig {
+    transform: none;
+  }
+
+  .badgeInner {
+    transition: none;
+  }
+
+  .face,
+  .hint {
+    transition: none;
+  }
+
+  .hint:hover {
+    transform: none;
+  }
+}

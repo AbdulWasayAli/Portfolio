@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { heroData, personalInfo } from '../../data/portfolioData';
+import LanyardBadge from './LanyardBadge';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -153,19 +154,11 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Hero Image Side */}
-          <div className={styles.heroImageWrapper}>
-            <div className={styles.heroImageGlow} />
-            <div className={styles.heroImageContainer}>
-              <img
-                src={personalInfo.profileImage}
-                alt={personalInfo.name}
-                className={styles.heroProfileImg}
-              />
-            </div>
-          </div>
         </div>
       </div>
+
+      {/* Hanging lanyard ID badge with flip-to-QR back */}
+      <LanyardBadge />
 
       {/* Ultra-Modern Scroll Indicator */}
       <div className={styles.scrollIndicator} onClick={handleScrollDown}>

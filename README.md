@@ -71,6 +71,7 @@ A high-performance developer portfolio and personal engineering platform built w
 ### 9. Luxury Atmospheric Background & Premium Brand Intro
 - **Atmospheric Background:** Multi-emitter soft ambient glow spots paired with a crisp `72px` architectural blueprint grid (`0.06` contrast in dark mode) for a calm, distraction-free backdrop.
 - **Premium Splash Intro:** ~4.2s first-visit brand reveal (`3.5s` reveal + hold, `0.7s` curtain slide-up exit) — satin-bronze monogram with sheen, staggered wordmark, role line and slim center-out bronze loader. Click anywhere or press `Esc`, `Enter`, or `Space` to skip; skipped entirely for `prefers-reduced-motion` users.
+- **Hanging Lanyard ID Badge (`LanyardBadge`):** A satin-bronze clasp and ribbon suspend a 3D flip ID card beside the hero copy — portrait front, back with a scannable résumé QR (`resume.pdf`). It auto-flips every 7s, holds while hovered or keyboard-focused, flips on click/tap, and becomes a static card with manual flip for `prefers-reduced-motion` users.
 - **Session-Aware Routing:** Uses `sessionStorage` so the splash plays once per browser session, and returning from Case Studies (`Back to Projects`) skips the splash and scrolls directly to `#projects`.
 
 ### 10. Real-Time GitHub Activity Telemetry (`GitHubStats`)
@@ -187,7 +188,7 @@ portfolio-react/
 │   │   ├── FloatingRobot/         # Interactive 3D companion & AI chat assistant
 │   │   ├── Footer/                # Social badges, quick links, contact info & Back to Top
 │   │   ├── GitHubStats/           # Real-time GitHub contribution calendar & terminal
-│   │   ├── Hero/                  # Playfair Display italic headline, status deck, CV preview & CTAs
+│   │   ├── Hero/                  # Playfair Display headline, lanyard ID badge, status deck, CV preview & CTAs
 │   │   ├── InteractiveBrandBanner/# Giant spotlight typography banner
 │   │   ├── Navbar/                # Floating squircle navbar with sliding active indicator & theme toggle
 │   │   ├── Projects/              # Project grid, filters, 3D tilt cards & ArchitectureFlow diagram
