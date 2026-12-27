@@ -327,7 +327,6 @@ export default function LanyardBadge() {
                       decoding="async"
                     />
                     <span className={styles.photoShade} aria-hidden="true" />
-                    <span className={styles.photoTag} aria-hidden="true">Portfolio ID</span>
                   </span>
 
                   <span className={styles.frontPlate}>
