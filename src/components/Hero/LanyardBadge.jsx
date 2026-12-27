@@ -1,53 +1,222 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { personalInfo } from '../../data/portfolioData';
 import { RESUME_QR_PATH, RESUME_QR_SIZE } from './resumeQrPath';
 import styles from './LanyardBadge.module.css';
 
 const AUTO_FLIP_MS = 7000;
+const DRAG_THRESHOLD_PX = 5;
+const TILT_X_DEG = 8;
+const TILT_Y_DEG = 14;
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// Pick the equivalent angle (target + 360°k) closest to the current rotation so
+// flips always continue in the direction the card was already facing.
+const nearestAngle = (target, from) => target + 360 * Math.round((from - target) / 360);
 
 export default function LanyardBadge() {
   const [flipped, setFlipped] = useState(false);
-  const [holding, setHolding] = useState(false);
+  const [angle, setAngle] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const [pressing, setPressing] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focusHeld, setFocusHeld] = useState(false);
 
-  // Ambient flip every few seconds, paused while hovered (mouse) or keyboard-focused
-  // and disabled entirely for visitors who prefer reduced motion.
+  const angleRef = useRef(0);
+  const flippedRef = useRef(false);
+  const dragRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const reduceMotionRef = useRef(false);
+
+  const holding = hovered || focusHeld;
+
+  const commitAngle = useCallback((nextFlipped, nextAngle) => {
+    angleRef.current = nextAngle;
+    flippedRef.current = nextFlipped;
+    setFlipped(nextFlipped);
+    setAngle(nextAngle);
+  }, []);
+
+  const flipTo = useCallback(
+    (nextFlipped) => {
+      commitAngle(nextFlipped, nearestAngle(nextFlipped ? 180 : 0, angleRef.current));
+    },
+    [commitAngle]
+  );
+
+  const toggleFlip = useCallback(() => {
+    flipTo(!flippedRef.current);
+  }, [flipTo]);
+
+  // Track the reduced-motion preference for pointer handlers.
   useEffect(() => {
-    if (holding) return undefined;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => {
+      reduceMotionRef.current = motionQuery.matches;
+    };
+
+    syncMotion();
+    motionQuery.addEventListener('change', syncMotion);
+    return () => motionQuery.removeEventListener('change', syncMotion);
+  }, []);
+
+  // Ambient flip every few seconds. Paused while hovered (mouse), keyboard-focused
+  // or pressed/dragged, and disabled entirely for reduced-motion visitors.
+  useEffect(() => {
+    if (holding || pressing) return undefined;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer;
 
-    const syncAutoFlip = () => {
-      window.clearInterval(timer);
+    const schedule = () => {
+      window.clearTimeout(timer);
       timer = undefined;
       if (!motionQuery.matches) {
-        timer = window.setInterval(() => setFlipped((prev) => !prev), AUTO_FLIP_MS);
+        timer = window.setTimeout(() => flipTo(!flippedRef.current), AUTO_FLIP_MS);
       }
     };
 
-    syncAutoFlip();
-    motionQuery.addEventListener('change', syncAutoFlip);
+    schedule();
+    motionQuery.addEventListener('change', schedule);
 
     return () => {
-      window.clearInterval(timer);
-      motionQuery.removeEventListener('change', syncAutoFlip);
+      window.clearTimeout(timer);
+      motionQuery.removeEventListener('change', schedule);
     };
-  }, [holding]);
-
-  const toggleFlip = () => setFlipped((prev) => !prev);
+  }, [holding, pressing, flipped, flipTo]);
 
   const handlePointerEnter = (event) => {
-    if (event.pointerType === 'mouse') setHolding(true);
+    if (event.pointerType === 'mouse') setHovered(true);
   };
 
   const handlePointerLeave = (event) => {
-    if (event.pointerType === 'mouse') setHolding(false);
+    if (event.pointerType !== 'mouse') return;
+    if (!dragRef.current) setHovered(false);
+    setTilt({ x: 0, y: 0 });
   };
 
+  // Hold only for keyboard focus so a mouse click doesn't freeze the ambient flip.
   const handleFocus = (event) => {
-    // Hold only for keyboard focus so a mouse click doesn't freeze the ambient flip.
-    if (event.currentTarget.matches(':focus-visible')) setHolding(true);
+    if (event.currentTarget.matches(':focus-visible')) setFocusHeld(true);
   };
+
+  const handleBlur = () => {
+    setFocusHeld(false);
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (dragRef.current) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      pointerType: event.pointerType,
+      startX: event.clientX,
+      startY: event.clientY,
+      startAngle: angleRef.current,
+      width: rect.width || 1,
+      moved: false,
+    };
+    setPressing(true);
+    setTilt({ x: 0, y: 0 });
+
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is a progressive enhancement.
+    }
+  };
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current;
+
+    if (drag && drag.pointerId === event.pointerId) {
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+        drag.moved = true;
+        setDragging(true);
+      }
+
+      // A full card-width drag turns the badge 180°; pulling right brings the right
+      // edge toward the viewer (negative rotateY).
+      const nextAngle = drag.startAngle - (dx / drag.width) * 180;
+      angleRef.current = nextAngle;
+      setAngle(nextAngle);
+      return;
+    }
+
+    // Subtle 3D tilt that follows the cursor (mouse only, motion allowed).
+    if (event.pointerType !== 'mouse' || drag || reduceMotionRef.current) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+    const ny = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+
+    setTilt((prev) =>
+      Math.abs(prev.x - nx) < 0.004 && Math.abs(prev.y - ny) < 0.004 ? prev : { x: nx, y: ny }
+    );
+  };
+
+  const finishDrag = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    dragRef.current = null;
+    setPressing(false);
+
+    try {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {
+      // Already released.
+    }
+
+    if (drag.moved) {
+      const current = angleRef.current;
+      const normalised = ((current % 360) + 360) % 360;
+      const nextFlipped = normalised > 90 && normalised < 270;
+
+      setDragging(false);
+      commitAngle(nextFlipped, nearestAngle(nextFlipped ? 180 : 0, current));
+
+      // Swallow the click that follows a drag; the drag itself already decided the side.
+      suppressClickRef.current = true;
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 120);
+    }
+
+    if (drag.pointerType === 'mouse') {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (!inside) setHovered(false);
+    }
+  };
+
+  const handleClick = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    toggleFlip();
+  };
+
+  const hasTilt = tilt.x !== 0 || tilt.y !== 0;
+  const tiltStyle = hasTilt
+    ? {
+        transform: `rotateX(${(tilt.y * TILT_X_DEG).toFixed(2)}deg) rotateY(${(-tilt.x * TILT_Y_DEG).toFixed(2)}deg)`,
+      }
+    : undefined;
+  const innerStyle = { transform: `rotateY(${angle.toFixed(2)}deg)` };
 
   return (
     <div className={styles.lanyardStage}>
@@ -94,73 +263,82 @@ export default function LanyardBadge() {
 
         <button
           type="button"
-          className={styles.badge}
-          onClick={toggleFlip}
+          className={`${styles.badge} ${dragging ? styles.badgeDragging : ''}`}
+          onClick={handleClick}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
           onPointerEnter={handlePointerEnter}
           onPointerLeave={handlePointerLeave}
           onFocus={handleFocus}
-          onBlur={() => setHolding(false)}
+          onBlur={handleBlur}
           aria-pressed={flipped}
-          aria-label="Flip ID badge to view résumé QR code"
+          aria-label="Flip ID badge: drag, tap, or press to view résumé QR code"
         >
-          <span className={`${styles.badgeInner} ${flipped ? styles.badgeInnerFlipped : ''}`}>
-            {/* Front: portrait + name plate */}
-            <span className={`${styles.face} ${styles.front}`}>
-              <span className={styles.slot} aria-hidden="true" />
+          <span className={styles.badgeTilt} style={tiltStyle}>
+            <span
+              className={`${styles.badgeInner} ${dragging ? styles.badgeInnerDragging : ''}`}
+              style={innerStyle}
+            >
+              {/* Front: portrait + name plate */}
+              <span className={`${styles.face} ${styles.front}`}>
+                <span className={styles.slot} aria-hidden="true" />
 
-              <span className={styles.photoWrap}>
-                <img
-                  src={personalInfo.profileImage}
-                  alt={`${personalInfo.name} portrait`}
-                  className={styles.photo}
-                  draggable={false}
-                  decoding="async"
-                />
-                <span className={styles.photoShade} aria-hidden="true" />
-                <span className={styles.photoTag} aria-hidden="true">Portfolio ID</span>
+                <span className={styles.photoWrap}>
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={`${personalInfo.name} portrait`}
+                    className={styles.photo}
+                    draggable={false}
+                    decoding="async"
+                  />
+                  <span className={styles.photoShade} aria-hidden="true" />
+                  <span className={styles.photoTag} aria-hidden="true">Portfolio ID</span>
+                </span>
+
+                <span className={styles.frontPlate}>
+                  <span className={styles.frontMeta}>
+                    <span className={styles.frontName}>{personalInfo.name}</span>
+                    <span className={styles.frontRole}>{personalInfo.title}</span>
+                  </span>
+                  <span className={styles.monogram} aria-hidden="true">AW</span>
+                </span>
               </span>
 
-              <span className={styles.frontPlate}>
-                <span className={styles.frontMeta}>
-                  <span className={styles.frontName}>{personalInfo.name}</span>
-                  <span className={styles.frontRole}>{personalInfo.title}</span>
+              {/* Back: identity + résumé QR */}
+              <span className={`${styles.face} ${styles.back}`}>
+                <span className={styles.backRings} aria-hidden="true" />
+                <span className={styles.slot} aria-hidden="true" />
+
+                <span className={styles.backContent}>
+                  <span className={styles.backOverline}>Portfolio · ID Card</span>
+
+                  <span className={styles.backName}>
+                    <span className={styles.backNameFirst}>Abdul Wasay</span>
+                    <span className={styles.backNameAccent}>Ali</span>
+                  </span>
+
+                  <span className={styles.backRole}>{personalInfo.title}</span>
+                  <span className={styles.backRule} aria-hidden="true" />
+                  <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
+
+                  <span className={styles.qrFrame}>
+                    <svg
+                      viewBox={`0 0 ${RESUME_QR_SIZE} ${RESUME_QR_SIZE}`}
+                      className={styles.qrSvg}
+                      shapeRendering="crispEdges"
+                      role="img"
+                      aria-label={`QR code linking to ${personalInfo.name}'s résumé`}
+                    >
+                      <rect width={RESUME_QR_SIZE} height={RESUME_QR_SIZE} fill="#f6efe3" />
+                      <path d={RESUME_QR_PATH} fill="#17120c" />
+                    </svg>
+                  </span>
+
+                  <span className={styles.backCaption}>Scan to view résumé</span>
+                  <span className={styles.backUrl}>abdulwasayali.vercel.app</span>
                 </span>
-                <span className={styles.monogram} aria-hidden="true">AW</span>
-              </span>
-            </span>
-
-            {/* Back: identity + résumé QR */}
-            <span className={`${styles.face} ${styles.back}`}>
-              <span className={styles.backRings} aria-hidden="true" />
-              <span className={styles.slot} aria-hidden="true" />
-
-              <span className={styles.backContent}>
-                <span className={styles.backOverline}>Portfolio · ID Card</span>
-
-                <span className={styles.backName}>
-                  <span className={styles.backNameFirst}>Abdul Wasay</span>
-                  <span className={styles.backNameAccent}>Ali</span>
-                </span>
-
-                <span className={styles.backRole}>{personalInfo.title}</span>
-                <span className={styles.backRule} aria-hidden="true" />
-                <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
-
-                <span className={styles.qrFrame}>
-                  <svg
-                    viewBox={`0 0 ${RESUME_QR_SIZE} ${RESUME_QR_SIZE}`}
-                    className={styles.qrSvg}
-                    shapeRendering="crispEdges"
-                    role="img"
-                    aria-label={`QR code linking to ${personalInfo.name}'s résumé`}
-                  >
-                    <rect width={RESUME_QR_SIZE} height={RESUME_QR_SIZE} fill="#f6efe3" />
-                    <path d={RESUME_QR_PATH} fill="#17120c" />
-                  </svg>
-                </span>
-
-                <span className={styles.backCaption}>Scan to view résumé</span>
-                <span className={styles.backUrl}>abdulwasayali.vercel.app</span>
               </span>
             </span>
           </span>
@@ -188,7 +366,7 @@ export default function LanyardBadge() {
             <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
           </svg>
         )}
-        <span>{flipped ? 'Scan to view résumé' : 'Tap to flip'}</span>
+        <span>{flipped ? 'Scan to view résumé' : 'Drag or tap to flip'}</span>
       </button>
     </div>
   );
