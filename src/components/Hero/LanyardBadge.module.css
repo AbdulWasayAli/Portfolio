@@ -535,7 +535,7 @@
   flex-direction: column;
   align-items: center;
   height: 100%;
-  padding: 2.1em 1.05em 1.05em;
+  padding: 2.1em 1.05em 1.45em;
   text-align: center;
 }
 
@@ -582,7 +582,7 @@
   position: relative;
   width: 68%;
   height: 1px;
-  margin: 0.85em 0 0.72em;
+  margin: 1.05em 0 0.72em;
   background: linear-gradient(90deg,
       transparent,
       rgba(232, 200, 150, 0.55) 20%,
@@ -603,18 +603,23 @@
 }
 
 .qrFrame {
+  position: relative;
   display: block;
   flex-shrink: 0;
-  width: 8.3em;
-  height: 8.3em;
+  width: 8.6em;
+  height: 8.6em;
   margin-top: auto;
-  padding: 0.68em;
-  border-radius: 0.7em;
-  background: #f6efe3;
+  padding: 0.78em;
+  border: 0.14em solid transparent;
+  border-radius: 0.8em;
+  background:
+    linear-gradient(#f6efe3, #f6efe3) padding-box,
+    linear-gradient(152deg, #f8e7c4 0%, #d5a164 34%, #9b6732 62%, #f0d6a8 100%) border-box;
   box-shadow:
-    0 0 0 1px rgba(243, 221, 182, 0.55),
-    0 0 0 0.22em rgba(10, 8, 6, 0.45),
-    0 0.9em 1.4em -0.6em rgba(0, 0, 0, 0.7);
+    0 0 0 0.24em rgba(9, 7, 5, 0.62),
+    0 0 0 calc(0.24em + 1px) rgba(232, 200, 150, 0.34),
+    0 0.95em 1.5em -0.55em rgba(0, 0, 0, 0.78),
+    0 0 1.6em -0.45em rgba(213, 161, 100, 0.3);
 }
 
 .qrSvg {
@@ -625,24 +630,25 @@
 }
 
 .backCaption {
-  margin-top: 0.72em;
-  padding-left: 0.22em;
+  margin-top: 1.05em;
+  padding-left: 0.24em;
   font-family: var(--font-mono);
-  font-size: max(6.5px, 0.52em);
+  font-size: max(7px, 0.52em);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: #e8c896;
+  color: #ecd2a4;
 }
 
 .backUrl {
-  margin-top: 0.3em;
+  margin-top: 0.75em;
+  padding-left: 0.09em;
   font-family: var(--font-mono);
-  font-size: max(6px, 0.45em);
-  letter-spacing: 0.06em;
+  font-size: max(6.4px, 0.46em);
+  letter-spacing: 0.09em;
   line-height: 1.2;
-  color: rgba(226, 199, 158, 0.52);
+  color: rgba(232, 208, 170, 0.62);
 }
 
 /* === Flip hint pill === */
@@ -813,9 +819,13 @@
   }
 
   .qrFrame {
-    width: 9.2em;
-    height: 9.2em;
-    padding: 0.64em;
+    width: 9.5em;
+    height: 9.5em;
+    padding: 0.76em;
+  }
+
+  .backRule {
+    margin-top: 1.25em;
   }
 
   .hint {
