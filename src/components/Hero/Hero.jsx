@@ -157,7 +157,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Hanging lanyard ID badge with flip-to-QR back */}
+      {/* Hanging lanyard ID badge with flip-to-contact back */}
       <LanyardBadge />
 
       {/* Ultra-Modern Scroll Indicator */}

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { personalInfo } from '../../data/portfolioData';
-import { RESUME_QR_PATH, RESUME_QR_SIZE } from './resumeQrPath';
 import styles from './LanyardBadge.module.css';
 
 const AUTO_FLIP_MS = 7000;
@@ -15,6 +14,7 @@ const RIG_LIFT_RATIO = 18;
 const RIG_LIFT_UP = 8;
 const RIG_LIFT_DOWN = 10;
 const REST_SWING = { deg: 0, lift: 0 };
+const BADGE_LOCATION = `${personalInfo.location.split(',').pop().trim()}, Pakistan`;
 
 // Release inertia: an under-damped spring carries the swing's release velocity
 // briefly past vertical, then lets it overshoot and settle back to rest.
@@ -564,7 +564,7 @@ export default function LanyardBadge() {
             onFocus={handleFocus}
             onBlur={handleBlur}
             aria-pressed={flipped}
-            aria-label="Flip ID badge: drag, tap, or press to view résumé QR code"
+            aria-label="Flip ID badge: drag, tap, or press to see contact info"
           >
             <span className={styles.badgeTilt} style={tiltStyle}>
               <span
@@ -595,7 +595,7 @@ export default function LanyardBadge() {
                   </span>
                 </span>
 
-                {/* Back: identity + résumé QR */}
+                {/* Back: connect side with skills + contact details */}
                 <span className={`${styles.face} ${styles.back}`}>
                   <span className={styles.backMark} aria-hidden="true">
                     <span className={styles.backMarkWrap}>
@@ -607,29 +607,52 @@ export default function LanyardBadge() {
                   <span className={styles.backContent}>
                     <span className={styles.backOverline}>Portfolio · ID Card</span>
 
-                    <span className={styles.backName}>
-                      <span className={styles.backNameFirst}>Abdul Wasay</span>
-                      <span className={styles.backNameAccent}>Ali</span>
+                    <span className={styles.backTitle}>
+                      <span className={styles.backTitleFirst}>Let’s</span>
+                      <span className={styles.backTitleAccent}>Connect</span>
                     </span>
 
-                    <span className={styles.backRole}>{personalInfo.title}</span>
-                    <span className={styles.backRule} aria-hidden="true" />
                     <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
+                    <span className={styles.backRule} aria-hidden="true" />
 
-                    <span className={styles.qrFrame}>
-                      <svg
-                        viewBox={`0 0 ${RESUME_QR_SIZE} ${RESUME_QR_SIZE}`}
-                        className={styles.qrSvg}
-                        shapeRendering="crispEdges"
-                        role="img"
-                        aria-label={`QR code linking to ${personalInfo.name}'s résumé`}
-                      >
-                        <rect width={RESUME_QR_SIZE} height={RESUME_QR_SIZE} fill="#f6efe3" />
-                        <path d={RESUME_QR_PATH} fill="#17120c" />
-                      </svg>
+                    <span className={styles.contactCard}>
+                      <span className={styles.contactRow}>
+                        <span className={styles.contactLabel}>Email</span>
+                        <span className={styles.contactValue}>{personalInfo.email}</span>
+                      </span>
+                      <span className={styles.contactDivider} aria-hidden="true" />
+                      <span className={styles.contactRow}>
+                        <span className={styles.contactLabel}>Based in</span>
+                        <span className={styles.contactValue}>{BADGE_LOCATION}</span>
+                      </span>
                     </span>
 
-                    <span className={styles.backCaption}>Scan to view résumé</span>
+                    <span className={styles.socialLabel}>Find me online</span>
+                    <span className={styles.socialRow} aria-hidden="true">
+                      <span className={styles.socialChip}>
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                      </span>
+                      <span className={styles.socialChip}>
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.71h.05c.53-.95 1.83-1.96 3.77-1.96 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.5c0-1.31-.03-3-1.87-3-1.87 0-2.15 1.4-2.15 2.9V21h-4V9Z" />
+                        </svg>
+                      </span>
+                      <span className={styles.socialChip}>
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                          <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+                        </svg>
+                      </span>
+                      <span className={styles.socialChip}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" focusable="false">
+                          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+                          <circle cx="12" cy="12" r="4.1" />
+                          <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none" />
+                        </svg>
+                      </span>
+                    </span>
+
                     <span className={styles.backUrl}>abdulwasayali.vercel.app</span>
                   </span>
                 </span>
@@ -644,23 +667,13 @@ export default function LanyardBadge() {
         className={`${styles.hint} ${flipped ? styles.hintFlipped : ''}`}
         onClick={toggleFlip}
       >
-        {flipped ? (
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
-            <rect x="7" y="7" width="3.5" height="3.5" />
-            <rect x="13.5" y="7" width="3.5" height="3.5" />
-            <rect x="7" y="13.5" width="3.5" height="3.5" />
-            <path d="M13.5 13.5h3.5v3.5h-3.5z" />
-          </svg>
-        ) : (
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 2v6h-6" />
-            <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
-            <path d="M3 22v-6h6" />
-            <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
-          </svg>
-        )}
-        <span>{flipped ? 'Scan to view résumé' : 'Drag or tap to flip'}</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 2v6h-6" />
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+          <path d="M3 22v-6h6" />
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+        </svg>
+        <span>{flipped ? 'Tap to flip back' : 'Drag or tap to flip'}</span>
       </button>
     </div>
   );
