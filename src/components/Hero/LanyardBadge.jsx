@@ -612,7 +612,6 @@ export default function LanyardBadge() {
                       <span className={styles.backTitleAccent}>Connect</span>
                     </span>
 
-                    <span className={styles.backStack}>Flutter · MERN · Cross-Platform</span>
                     <span className={styles.backRule} aria-hidden="true" />
 
                     <span className={styles.contactCard}>

@@ -602,17 +602,6 @@
   box-shadow: 0 0 0 0.18em #17120d;
 }
 
-.backStack {
-  margin-top: 0.72em;
-  font-family: var(--font-mono);
-  font-size: max(6px, 0.49em);
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: rgba(226, 199, 158, 0.6);
-  white-space: nowrap;
-}
-
 /* Contact panel + social chips echo the bronze monogram on the front face */
 .contactCard {
   display: flex;
@@ -883,10 +872,6 @@
 
   .badge {
     margin-top: -1.25em;
-  }
-
-  .backStack {
-    display: none;
   }
 
   .backMarkWrap {
