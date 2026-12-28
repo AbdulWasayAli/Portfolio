@@ -550,25 +550,25 @@
   color: rgba(226, 199, 158, 0.82);
 }
 
-.backTitle {
+.backName {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 0.65em;
+  margin-top: 0.42em;
   font-family: var(--font-display);
-  font-size: 1.9em;
+  font-size: 1.84em;
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
-.backTitleFirst {
+.backNameFirst {
   color: #f8f1e6;
   text-shadow: 0 0.08em 0.4em rgba(0, 0, 0, 0.45);
 }
 
-.backTitleAccent {
+.backNameAccent {
   padding: 0 0.14em;
   background: linear-gradient(180deg, #f6e0b8 0%, #d5a164 44%, #a36c36 100%);
   -webkit-background-clip: text;
@@ -582,7 +582,7 @@
   position: relative;
   width: 68%;
   height: 1px;
-  margin: 0.9em 0 0.8em;
+  margin: 0.85em 0 0.72em;
   background: linear-gradient(90deg,
       transparent,
       rgba(232, 200, 150, 0.55) 20%,
@@ -602,112 +602,42 @@
   box-shadow: 0 0 0 0.18em #17120d;
 }
 
-/* Contact panel + social chips echo the bronze monogram on the front face */
-.contactCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.68em;
-  width: 100%;
-  margin-top: auto;
-  padding: 0.82em 0.7em;
-  border-radius: 0.78em;
-  background: linear-gradient(160deg,
-      rgba(192, 138, 82, 0.18) 0%,
-      rgba(10, 8, 6, 0.36) 52%,
-      rgba(10, 8, 6, 0.56) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(232, 200, 150, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 0.6em 1.1em -0.6em rgba(0, 0, 0, 0.65);
-}
-
-.contactRow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.16em;
-  min-width: 0;
-}
-
-.contactLabel {
-  padding-left: 0.24em;
-  font-family: var(--font-mono);
-  font-size: max(6px, 0.44em);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: rgba(232, 200, 150, 0.64);
-}
-
-.contactValue {
-  font-family: var(--font-mono);
-  font-size: max(6.5px, 0.58em);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.18;
-  color: #f5ead8;
-  text-shadow: 0 0.08em 0.3em rgba(0, 0, 0, 0.45);
-}
-
-.contactDivider {
-  width: 72%;
-  height: 1px;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(232, 200, 150, 0.36) 20%,
-      rgba(232, 200, 150, 0.36) 80%,
-      transparent);
-}
-
-.socialLabel {
-  margin-top: 0.95em;
-  padding-left: 0.24em;
-  font-family: var(--font-mono);
-  font-size: max(5.5px, 0.42em);
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: rgba(226, 199, 158, 0.56);
-}
-
-.socialRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55em;
-  margin-top: 0.55em;
-}
-
-.socialChip {
-  display: grid;
-  place-items: center;
-  width: 1.9em;
-  height: 1.9em;
-  min-width: 22px;
-  min-height: 22px;
-  border-radius: 0.62em;
-  color: var(--card-bronze-pale);
-  background: linear-gradient(150deg,
-      rgba(192, 138, 82, 0.34) 0%,
-      rgba(116, 74, 35, 0.16) 55%,
-      rgba(10, 8, 6, 0.42) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(232, 200, 150, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 0.3em 0.6em -0.3em rgba(0, 0, 0, 0.6);
-}
-
-.socialChip svg {
+.qrFrame {
   display: block;
-  width: 52%;
-  height: 52%;
+  flex-shrink: 0;
+  width: 8.3em;
+  height: 8.3em;
+  margin-top: auto;
+  padding: 0.68em;
+  border-radius: 0.7em;
+  background: #f6efe3;
+  box-shadow:
+    0 0 0 1px rgba(243, 221, 182, 0.55),
+    0 0 0 0.22em rgba(10, 8, 6, 0.45),
+    0 0.9em 1.4em -0.6em rgba(0, 0, 0, 0.7);
+}
+
+.qrSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.16em;
+}
+
+.backCaption {
+  margin-top: 0.72em;
+  padding-left: 0.22em;
+  font-family: var(--font-mono);
+  font-size: max(6.5px, 0.52em);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #e8c896;
 }
 
 .backUrl {
-  margin-top: 0.85em;
+  margin-top: 0.3em;
   font-family: var(--font-mono);
   font-size: max(6px, 0.45em);
   letter-spacing: 0.06em;
@@ -880,6 +810,12 @@
 
   .backMarkMono {
     font-size: 9.2em;
+  }
+
+  .qrFrame {
+    width: 9.2em;
+    height: 9.2em;
+    padding: 0.64em;
   }
 
   .hint {
