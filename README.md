@@ -89,8 +89,13 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ### 13. Mobile-First Responsive Architecture, PWA & SPA Routing
 - **Mobile-Optimized Views:** Single-column Contact grid, 2-column compact mobile Footer, vertical-only scroll reveals on mobile (`overflow-x: hidden`), and a native-style `85vh` bottom-sheet AI chat modal (`z-index: 10001`).
-- **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=6`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
+- **Progressive Web App (PWA):** Configured with `manifest.json`, lightweight network-first `sw.js`, and Open Graph / Twitter Card meta tags (`og-preview.jpg?v=7`) for rich link previews on WhatsApp, LinkedIn, and Google Search.
 - **Vercel SPA Rewrites (`vercel.json`):** A single rewrite rule sends all non-API paths to `/index.html`, so direct visits to client routes (e.g. `/project/2`) and unknown URLs (e.g. `/project/2dsd`) load the SPA correctly and render the branded 404 page, while `/api/chat` continues to hit the serverless function.
+
+### 14. Interactive 3D Lanyard ID Badge (`Hero / LanyardBadge`)
+- **Physical Woven Lanyard & Satin-Bronze Hardware:** A hanging ID card suspended from a textured woven ribbon with subtle motif detailing and bronze clasp hardware that swings dynamically alongside the card while dragging.
+- **Momentum-Driven Swing Inertia:** Releasing the card after dragging triggers smooth damped pendulum inertia before settling naturally at rest.
+- **Drag or Tap to Flip:** Smoothly flips in 3D between the front portrait card (with an embossed satin-bronze **AW** monogram) and a clean scannable **QR code back** (`resumeQrPath.js`) linking directly to download and open the CV.
 
 ---
 
@@ -188,7 +193,7 @@ portfolio-react/
 │   │   ├── FloatingRobot/         # Interactive 3D companion & AI chat assistant
 │   │   ├── Footer/                # Social badges, quick links, contact info & Back to Top
 │   │   ├── GitHubStats/           # Real-time GitHub contribution calendar & terminal
-│   │   ├── Hero/                  # Playfair Display headline, lanyard ID badge, status deck, CV preview & CTAs
+│   │   ├── Hero/                  # Playfair Display headline, LanyardBadge (3D ID + QR), status deck, CV preview & CTAs
 │   │   ├── InteractiveBrandBanner/# Giant spotlight typography banner
 │   │   ├── Navbar/                # Floating squircle navbar with sliding active indicator & theme toggle
 │   │   ├── Projects/              # Project grid, filters, 3D tilt cards & ArchitectureFlow diagram
