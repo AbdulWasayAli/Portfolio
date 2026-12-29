@@ -1107,3 +1107,37 @@
     font-size: 13px;
   }
 }
+
+/* Direct Auto-Navigation Action Pill inside Bot Messages */
+.navActionPill {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(192, 138, 82, 0.14);
+  border: 1px solid rgba(192, 138, 82, 0.38);
+  color: #e8c896;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navActionPill:hover {
+  background: rgba(192, 138, 82, 0.24);
+  border-color: rgba(192, 138, 82, 0.6);
+  transform: translateY(-1px);
+}
+
+:global([data-theme="light"]) .navActionPill {
+  background: rgba(138, 90, 43, 0.1);
+  border-color: rgba(138, 90, 43, 0.32);
+  color: #6f4520;
+}
+
+:global([data-theme="light"]) .navActionPill:hover {
+  background: rgba(138, 90, 43, 0.18);
+  border-color: rgba(138, 90, 43, 0.5);
+}

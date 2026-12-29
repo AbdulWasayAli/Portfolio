@@ -1,7 +1,51 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ArrowUp, X, ExternalLink, Zap, FolderGit2, Cpu, Briefcase, PhoneCall } from 'lucide-react';
 import styles from './FloatingRobot.module.css';
+
+// Maps user queries or quick-chip keys to a portfolio section or case study route
+function resolveNavigationAction(queryText, directKey) {
+  const q = (queryText || '').toLowerCase().trim();
+
+  // Direct quick-chip keys
+  if (directKey === 'pitch') return { label: 'View About Section', sectionId: 'about' };
+  if (directKey === 'experience') return { label: 'View Experience & Education', sectionId: 'experience' };
+  if (directKey === 'projects') return { label: 'View All Projects', sectionId: 'projects' };
+  if (directKey === 'skills') return { label: 'View Skills Matrix', sectionId: 'skills' };
+  if (directKey === 'hire' || directKey === 'contact') return { label: 'Go to Contact', sectionId: 'contact' };
+
+  // Specific project case study routes
+  if (q.includes('watch')) return { label: 'Open Watch Store Case Study', route: '/project/1' };
+  if (q.includes('historical') || q.includes('heritage') || q.includes('tourism')) return { label: 'Open Historical Places', route: '/project/2' };
+  if (q.includes('electro') || q.includes('ecommerce') || q.includes('e-commerce')) return { label: 'Open ElectroShop Case Study', route: '/project/3' };
+  if (q.includes('swiftship') || q.includes('courier') || q.includes('logistics')) return { label: 'Open SwiftShip Case Study', route: '/project/4' };
+  if (q.includes('e-greeting') || q.includes('greeting') || q.includes('card')) return { label: 'Open E-Greetings Case Study', route: '/project/5' };
+  if (q.includes('eventease') || q.includes('eventeast') || q.includes('event')) return { label: 'Open EventEase Case Study', route: '/project/6' };
+  if (q.includes('currensee') || q.includes('currency')) return { label: 'Open CurrenSee Case Study', route: '/project/7' };
+
+  // Section intents
+  if (q.includes('github') || q.includes('activity') || q.includes('contribution') || q.includes('commit') || q.includes('repo')) {
+    return { label: 'View GitHub Activity', sectionId: 'github-activity' };
+  }
+  if (q.includes('intern') || q.includes('10pearl') || q.includes('role') || q.includes('experience') || q.includes('education') || q.includes('study') || q.includes('aptech') || q.includes('diploma') || q.includes('degree') || q.includes('parhai') || q.includes('job')) {
+    return { label: 'View Experience & Education', sectionId: 'experience' };
+  }
+  if (q.includes('project') || q.includes('work') || q.includes('build') || q.includes('app') || q.includes('portfolio')) {
+    return { label: 'View All Projects', sectionId: 'projects' };
+  }
+  if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('language') || q.includes('flutter') || q.includes('react') || q.includes('mern') || q.includes('node') || q.includes('python') || q.includes('hunar')) {
+    return { label: 'View Skills Matrix', sectionId: 'skills' };
+  }
+  if (q.includes('hire') || q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('reach') || q.includes('call') || q.includes('rabta') || q.includes('freelance') || q.includes('available')) {
+    return { label: 'Go to Contact', sectionId: 'contact' };
+  }
+  if (q.includes('about') || q.includes('who') || q.includes('pitch') || q.includes('kaun') || q.includes('intro')) {
+    return { label: 'View About Section', sectionId: 'about' };
+  }
+
+  return null;
+}
 
 // Wasay brand geometric 'W' — matches navbar logo mark
 function BrandLogoSvg({ size = 20 }) {
@@ -27,6 +71,8 @@ function BrandLogoSvg({ size = 20 }) {
 }
 
 export default function FloatingRobot() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   const [eyePos, setEyePos] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -77,19 +123,19 @@ export default function FloatingRobot() {
           name: "Watch Store",
           tag: "Luxury Horology Showcase",
           tech: "HTML5 • CSS3 • Bootstrap",
-          link: "#projects",
+          link: "/project/1",
         },
         {
-          name: "EventEast Ecosystem",
+          name: "EventEase",
           tag: "Event & Ticket Platform",
-          tech: "Full-Stack • REST API",
-          link: "#projects",
+          tech: "Flutter • Dart • Firebase",
+          link: "/project/6",
         },
         {
-          name: "Currency Converter",
+          name: "CurrenSee",
           tag: "Real-time Financial Tool",
           tech: "Flutter • Dart • Live API",
-          link: "#projects",
+          link: "/project/7",
         },
       ],
     },
@@ -120,11 +166,33 @@ export default function FloatingRobot() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [handleMouseMove]);
 
+  const executeNavigation = useCallback((action) => {
+    if (!action) return;
+    const isMobile = window.innerWidth <= 768;
+
+    if (action.route) {
+      navigate(action.route);
+      if (isMobile) setIsOpen(false);
+      return;
+    }
+
+    if (action.sectionId) {
+      if (location.pathname !== '/') {
+        navigate(`/#${action.sectionId}`);
+      } else {
+        const el = document.getElementById(action.sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (isMobile) setIsOpen(false);
+    }
+  }, [navigate, location.pathname]);
+
   const handleAsk = async (queryText, directKey) => {
     const userMsg = { id: Date.now(), sender: 'user', text: queryText };
     setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
+    const navAction = resolveNavigationAction(queryText, directKey);
     const richPreset = directKey && botResponses[directKey];
 
     if (richPreset) {
@@ -136,9 +204,13 @@ export default function FloatingRobot() {
             sender: 'bot',
             text: richPreset.text,
             projects: richPreset.projects || null,
+            action: navAction,
           },
         ]);
         setIsTyping(false);
+        if (navAction) {
+          setTimeout(() => executeNavigation(navAction), 320);
+        }
       }, 350);
       return;
     }
@@ -159,8 +231,12 @@ export default function FloatingRobot() {
           id: Date.now() + 1,
           sender: 'bot',
           text: data.reply || botResponses.fallback.text,
+          action: navAction,
         },
       ]);
+      if (navAction) {
+        setTimeout(() => executeNavigation(navAction), 350);
+      }
     } catch {
       const lower = queryText.toLowerCase();
       let matched = botResponses.fallback.text;
@@ -189,8 +265,12 @@ export default function FloatingRobot() {
           sender: 'bot',
           text: matched,
           projects: matched === botResponses.projects.text ? botResponses.projects.projects : null,
+          action: navAction,
         },
       ]);
+      if (navAction) {
+        setTimeout(() => executeNavigation(navAction), 350);
+      }
     } finally {
       setIsTyping(false);
     }
@@ -307,10 +387,10 @@ export default function FloatingRobot() {
                       {m.projects && m.projects.length > 0 && (
                         <div className={styles.projectsDeck}>
                           {m.projects.map((proj, pIdx) => (
-                            <a
+                            <button
                               key={pIdx}
-                              href={proj.link}
-                              onClick={() => setIsOpen(false)}
+                              type="button"
+                              onClick={() => executeNavigation({ route: proj.link })}
                               className={styles.projectMiniCard}
                             >
                               <div className={styles.projectMiniHeader}>
@@ -319,9 +399,21 @@ export default function FloatingRobot() {
                               </div>
                               <span className={styles.projectMiniTag}>{proj.tag}</span>
                               <div className={styles.projectMiniTech}>{proj.tech}</div>
-                            </a>
+                            </button>
                           ))}
                         </div>
+                      )}
+
+                      {/* Direct Jump Action Chip */}
+                      {m.action && (
+                        <button
+                          type="button"
+                          onClick={() => executeNavigation(m.action)}
+                          className={styles.navActionPill}
+                        >
+                          <span>{m.action.label}</span>
+                          <ExternalLink size={11} />
+                        </button>
                       )}
                     </div>
                   </div>
