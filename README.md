@@ -35,6 +35,7 @@ A high-performance developer portfolio and personal engineering platform built w
 - **Interactive 3D Robot Mascot:** Features 3D head tilting, real-time mouse coordinate eye-tracking, antenna, core reactor glow, and reactive blinking animations.
 - **Bilingual & Context-Aware AI Engine (`/api/chat`):** Powered by Google Gemini (`gemini-3.5-flash-lite`). Responds accurately in pure English or Roman Urdu matching the user's input language, with grounded knowledge of Abdul Wasay's skills, Aptech academics, 10Pearls MERN stack internship, and projects.
 - **Branded Chat Window:** Ultra-luxurious obsidian glass modal styled with subtle borders and Wasay's geometric "W" brand logo in the header and message bubbles.
+- **Smart Auto-Navigation ("Hand-to-Hand Landing"):** Asking about any section (`about`, `experience`, `skills`, `projects`, `github-activity`, `contact`) or specific project (`/project/1`–`/project/7`) triggers both a grounded reply and automatic smooth scrolling/navigation. Stays open on desktop and auto-closes on mobile (`<= 768px`), with clickable satin-bronze jump pills and direct case-study mini cards.
 - **Clean Quick Chips:** Quick action buttons equipped with crisp Lucide SVG icons (`Zap`, `FolderGit2`, `Cpu`, `Briefcase`, `PhoneCall`).
 
 ### 4. Direct Client Contact Channel & Validation UX (`Contact`)
@@ -190,7 +191,7 @@ portfolio-react/
 │   │   ├── Contact/               # Contact cards, form with EmailJS & animated modal
 │   │   ├── Experience/            # Work experience & educational timeline
 │   │   ├── FloatingControls/      # Quick WhatsApp & Connect morphing pill buttons
-│   │   ├── FloatingRobot/         # Interactive 3D companion & AI chat assistant
+│   │   ├── FloatingRobot/         # Interactive 3D companion, AI chat & smart auto-navigation
 │   │   ├── Footer/                # Social badges, quick links, contact info & Back to Top
 │   │   ├── GitHubStats/           # Real-time GitHub contribution calendar & terminal
 │   │   ├── Hero/                  # Playfair Display headline, LanyardBadge (3D ID + QR), status deck, CV preview & CTAs
