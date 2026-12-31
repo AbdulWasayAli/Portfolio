@@ -335,7 +335,6 @@ export default function FloatingRobot() {
                   <div className={styles.aiAvatarSquircle}>
                     <BrandLogoSvg size={21} />
                   </div>
-                  <span className={styles.onlinePill} aria-hidden="true" />
                 </div>
 
                 <div className={styles.headerTitleBlock}>
