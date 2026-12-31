@@ -373,7 +373,7 @@ export default function FloatingRobot() {
 
                   <span className={styles.welcomeEyebrow}>AI Portfolio Guide</span>
                   <h4 className={styles.welcomeTitle}>
-                    Hey, I&apos;m <span className={styles.welcomeTitleAccent}>Wasay AI</span> 👋
+                    Hey, I&apos;m <span className={styles.welcomeTitleAccent}>Wasay AI</span>
                   </h4>
                   <p className={styles.welcomeText}>
                     Explore Abdul Wasay&apos;s projects, engineering skills, experience, or connect with him directly — pick a topic or ask me anything.
