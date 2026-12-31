@@ -369,9 +369,6 @@ export default function FloatingRobot() {
                     <div className={styles.welcomeAvatar}>
                       <BrandLogoSvg size={30} />
                     </div>
-                    <span className={styles.welcomeSpark} aria-hidden="true">
-                      <Sparkles size={12} />
-                    </span>
                   </div>
 
                   <span className={styles.welcomeEyebrow}>AI Portfolio Guide</span>
