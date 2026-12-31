@@ -34,9 +34,9 @@ A high-performance developer portfolio and personal engineering platform built w
 ### 3. Interactive 3D Cyber Companion & AI Chat (`FloatingRobot`)
 - **Interactive 3D Robot Mascot:** Features 3D head tilting, real-time mouse coordinate eye-tracking, antenna, core reactor glow, and reactive blinking animations.
 - **Bilingual & Context-Aware AI Engine (`/api/chat`):** Powered by Google Gemini (`gemini-3.5-flash-lite`). Responds accurately in pure English or Roman Urdu matching the user's input language, with grounded knowledge of Abdul Wasay's skills, Aptech academics, 10Pearls MERN stack internship, and projects.
-- **Branded Chat Window:** Ultra-luxurious obsidian glass modal styled with subtle borders and Wasay's geometric "W" brand logo in the header and message bubbles.
+- **Branded Chat Window:** Ultra-luxurious obsidian glass modal styled with subtle borders and Wasay's geometric "W" brand logo in the header and message bubbles. Opens on a guided welcome state with a hero brand orb, headline, and a 2-column starter topic grid (title + hint + icon) instead of an empty chat area.
 - **Smart Auto-Navigation ("Hand-to-Hand Landing"):** Asking about any section (`about`, `experience`, `skills`, `projects`, `github-activity`, `contact`) or specific project (`/project/1`–`/project/7`) triggers both a grounded reply and automatic smooth scrolling/navigation. Stays open on desktop and auto-closes on mobile (`<= 768px`), with clickable satin-bronze jump pills and direct case-study mini cards.
-- **Clean Quick Chips:** Quick action buttons equipped with crisp Lucide SVG icons (`Zap`, `FolderGit2`, `Cpu`, `Briefcase`, `PhoneCall`).
+- **Clean Quick Chips:** Starter cards hand off to a compact quick-action chip bar once the conversation begins, equipped with crisp Lucide SVG icons (`Zap`, `FolderGit2`, `Cpu`, `Briefcase`, `PhoneCall`).
 
 ### 4. Direct Client Contact Channel & Validation UX (`Contact`)
 - Direct message transmission using `@emailjs/browser` connected to developer email credentials.

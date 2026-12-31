@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ArrowUp, X, ExternalLink, Zap, FolderGit2, Cpu, Briefcase, PhoneCall } from 'lucide-react';
+import { Check, ArrowUp, ArrowUpRight, Sparkles, X, ExternalLink, Zap, FolderGit2, Cpu, Briefcase, PhoneCall } from 'lucide-react';
 import styles from './FloatingRobot.module.css';
 
 // Maps user queries or quick-chip keys to a portfolio section or case study route
@@ -78,13 +78,7 @@ export default function FloatingRobot() {
   const [isHovered, setIsHovered] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      sender: 'bot',
-      text: "👋 Hi! I'm Wasay's **AI Companion**. I can guide you through his projects, engineering skills, tech stack, or connect you directly with him. What would you like to explore?",
-    },
-  ]);
+  const [messages, setMessages] = useState([]);
   const [inputVal, setInputVal] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const robotRef = useRef(null);
@@ -92,13 +86,14 @@ export default function FloatingRobot() {
 
   // Clean, professional quick interactive chips with proper Lucide SVG icons
   const quickQuestions = [
-    { label: '30s Pitch', icon: Zap, query: 'pitch' },
-    { label: 'Current Role', icon: Briefcase, query: 'experience' },
-    { label: 'Top Projects', icon: FolderGit2, query: 'projects' },
-    { label: 'Tech Stack', icon: Cpu, query: 'skills' },
-    { label: 'Hire Wasay', icon: Briefcase, query: 'hire' },
-    { label: 'Direct Contact', icon: PhoneCall, query: 'contact' },
+    { label: '30s Pitch', desc: 'Quick intro', icon: Zap, query: 'pitch' },
+    { label: 'Current Role', desc: 'Internship & study', icon: Briefcase, query: 'experience' },
+    { label: 'Top Projects', desc: 'Featured builds', icon: FolderGit2, query: 'projects' },
+    { label: 'Tech Stack', desc: 'Flutter · MERN', icon: Cpu, query: 'skills' },
+    { label: 'Hire Wasay', desc: 'Availability', icon: Sparkles, query: 'hire' },
+    { label: 'Direct Contact', desc: 'Email & socials', icon: PhoneCall, query: 'contact' },
   ];
+  const isWelcome = messages.length === 0 && !isTyping;
 
   const botResponses = {
     pitch: {
@@ -299,8 +294,9 @@ export default function FloatingRobot() {
     const lines = text.split('\n');
     return lines.map((line, lIdx) => {
       const parts = line.split(/(\*\*.*?\*\*)/g);
+      const isBullet = /^\s*[•-]\s+/.test(line);
       return (
-        <span key={lIdx} className={styles.textLine}>
+        <span key={lIdx} className={`${styles.textLine} ${isBullet ? styles.bulletLine : ''}`}>
           {parts.map((p, pIdx) => {
             if (p.startsWith('**') && p.endsWith('**')) {
               return (
@@ -339,6 +335,7 @@ export default function FloatingRobot() {
                   <div className={styles.aiAvatarSquircle}>
                     <BrandLogoSvg size={21} />
                   </div>
+                  <span className={styles.onlinePill} aria-hidden="true" />
                 </div>
 
                 <div className={styles.headerTitleBlock}>
@@ -349,6 +346,7 @@ export default function FloatingRobot() {
                     </span>
                   </div>
                   <span className={styles.botStatus}>
+                    <span className={styles.statusLiveDot} aria-hidden="true" />
                     Interactive Portfolio Assistant
                   </span>
                 </div>
@@ -363,92 +361,140 @@ export default function FloatingRobot() {
               </button>
             </div>
 
-            {/* Conversation Feed */}
-            <div className={styles.messagesContainer} ref={messagesContainerRef}>
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`${styles.messageWrapper} ${m.sender === 'user' ? styles.userWrapper : styles.botWrapper
-                    }`}
-                >
-                  {m.sender === 'bot' && (
-                    <div className={styles.bubbleAvatar}>
-                      <BrandLogoSvg size={14} />
+            {/* Conversation Feed / Welcome State */}
+            <div className={styles.messagesContainer} ref={messagesContainerRef} aria-live="polite">
+              {isWelcome ? (
+                <div className={styles.welcome}>
+                  <div className={styles.welcomeOrb}>
+                    <div className={styles.welcomeAvatar}>
+                      <BrandLogoSvg size={30} />
                     </div>
-                  )}
-                  <div className={styles.bubbleContentGroup}>
+                    <span className={styles.welcomeSpark} aria-hidden="true">
+                      <Sparkles size={12} />
+                    </span>
+                  </div>
+
+                  <span className={styles.welcomeEyebrow}>AI Portfolio Guide</span>
+                  <h4 className={styles.welcomeTitle}>
+                    Hey, I&apos;m <span className={styles.welcomeTitleAccent}>Wasay AI</span> 👋
+                  </h4>
+                  <p className={styles.welcomeText}>
+                    Explore Abdul Wasay&apos;s projects, engineering skills, experience, or connect with him directly — pick a topic or ask me anything.
+                  </p>
+
+                  <div className={styles.starterGrid}>
+                    {quickQuestions.map((q) => {
+                      const IconComponent = q.icon;
+                      return (
+                        <button
+                          key={q.query}
+                          type="button"
+                          className={styles.starterCard}
+                          onClick={() => handleAsk(q.label, q.query)}
+                        >
+                          <span className={styles.starterIcon}>
+                            <IconComponent size={15} />
+                          </span>
+                          <span className={styles.starterText}>
+                            <span className={styles.starterLabel}>{q.label}</span>
+                            <span className={styles.starterDesc}>{q.desc}</span>
+                          </span>
+                          <ArrowUpRight size={13} className={styles.starterArrow} aria-hidden="true" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {messages.map((m) => (
                     <div
-                      className={`${styles.messageBubble} ${m.sender === 'user' ? styles.userBubble : styles.botBubble
+                      key={m.id}
+                      className={`${styles.messageWrapper} ${m.sender === 'user' ? styles.userWrapper : styles.botWrapper
                         }`}
                     >
-                      {renderMessageText(m.text)}
-
-                      {/* Interactive Mini Project Cards */}
-                      {m.projects && m.projects.length > 0 && (
-                        <div className={styles.projectsDeck}>
-                          {m.projects.map((proj, pIdx) => (
-                            <button
-                              key={pIdx}
-                              type="button"
-                              onClick={() => executeNavigation({ route: proj.link })}
-                              className={styles.projectMiniCard}
-                            >
-                              <div className={styles.projectMiniHeader}>
-                                <span className={styles.projectMiniName}>{proj.name}</span>
-                                <ExternalLink size={12} className={styles.projectMiniIcon} />
-                              </div>
-                              <span className={styles.projectMiniTag}>{proj.tag}</span>
-                              <div className={styles.projectMiniTech}>{proj.tech}</div>
-                            </button>
-                          ))}
+                      {m.sender === 'bot' && (
+                        <div className={styles.bubbleAvatar}>
+                          <BrandLogoSvg size={14} />
                         </div>
                       )}
-
-                      {/* Direct Jump Action Chip */}
-                      {m.action && (
-                        <button
-                          type="button"
-                          onClick={() => executeNavigation(m.action)}
-                          className={styles.navActionPill}
+                      <div className={styles.bubbleContentGroup}>
+                        <div
+                          className={`${styles.messageBubble} ${m.sender === 'user' ? styles.userBubble : styles.botBubble
+                            }`}
                         >
-                          <span>{m.action.label}</span>
-                          <ExternalLink size={11} />
-                        </button>
-                      )}
+                          {renderMessageText(m.text)}
+
+                          {/* Interactive Mini Project Cards */}
+                          {m.projects && m.projects.length > 0 && (
+                            <div className={styles.projectsDeck}>
+                              {m.projects.map((proj, pIdx) => (
+                                <button
+                                  key={pIdx}
+                                  type="button"
+                                  onClick={() => executeNavigation({ route: proj.link })}
+                                  className={styles.projectMiniCard}
+                                >
+                                  <div className={styles.projectMiniHeader}>
+                                    <span className={styles.projectMiniName}>{proj.name}</span>
+                                    <ExternalLink size={12} className={styles.projectMiniIcon} />
+                                  </div>
+                                  <span className={styles.projectMiniTag}>{proj.tag}</span>
+                                  <div className={styles.projectMiniTech}>{proj.tech}</div>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Direct Jump Action Chip */}
+                          {m.action && (
+                            <button
+                              type="button"
+                              onClick={() => executeNavigation(m.action)}
+                              className={styles.navActionPill}
+                            >
+                              <span>{m.action.label}</span>
+                              <ExternalLink size={11} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ))}
-              {isTyping && (
-                <div className={`${styles.messageWrapper} ${styles.botWrapper}`}>
-                  <div className={styles.bubbleAvatar}>
-                    <BrandLogoSvg size={14} />
-                  </div>
-                  <div className={`${styles.messageBubble} ${styles.botBubble} ${styles.typingDots}`}>
-                    <span /><span /><span />
-                  </div>
-                </div>
+                  ))}
+                  {isTyping && (
+                    <div className={`${styles.messageWrapper} ${styles.botWrapper}`}>
+                      <div className={styles.bubbleAvatar}>
+                        <BrandLogoSvg size={14} />
+                      </div>
+                      <div className={`${styles.messageBubble} ${styles.botBubble} ${styles.typingDots}`}>
+                        <span /><span /><span />
+                      </div>
+                    </div>
+                  )}
+                  <div ref={chatEndRef} />
+                </>
               )}
-              <div ref={chatEndRef} />
             </div>
 
             {/* Quick Action Chips with Clean SVG Icons */}
-            <div className={styles.quickChips}>
-              {quickQuestions.map((q, idx) => {
-                const IconComponent = q.icon;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={styles.chipBtn}
-                    onClick={() => handleAsk(q.label, q.query)}
-                  >
-                    <IconComponent size={12} className={styles.chipIcon} />
-                    <span>{q.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {!isWelcome && (
+              <div className={styles.quickChips}>
+                {quickQuestions.map((q, idx) => {
+                  const IconComponent = q.icon;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={styles.chipBtn}
+                      onClick={() => handleAsk(q.label, q.query)}
+                    >
+                      <IconComponent size={12} className={styles.chipIcon} />
+                      <span>{q.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Input Dock */}
             <form onSubmit={handleSubmit} className={styles.chatInputForm}>
@@ -457,8 +503,9 @@ export default function FloatingRobot() {
                   type="text"
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
-                  placeholder="Ask about skills, projects, background..."
+                  placeholder="Ask about skills, projects..."
                   className={styles.chatInput}
+                  aria-label="Ask Wasay AI"
                 />
                 <button
                   type="submit"
