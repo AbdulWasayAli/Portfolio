@@ -345,10 +345,6 @@ export default function FloatingRobot() {
                       <Check size={10} strokeWidth={3} />
                     </span>
                   </div>
-                  <span className={styles.botStatus}>
-                    <span className={styles.statusLiveDot} aria-hidden="true" />
-                    Interactive Portfolio Assistant
-                  </span>
                 </div>
               </div>
 
