@@ -221,7 +221,7 @@ All projects are loaded directly from `src/data/portfolioData.js` and link to de
 ```bash
 portfolio-react/
 ├── docs/
-│   └── screenshots/               # Curated README interface previews (optimized JPEG)
+│   └── screenshots/               # Premium framed README showcase cards (1600x1050 JPEG)
 ├── public/
 │   ├── images/
 │   │   ├── og-preview.jpg         # High-definition 1919x1079 (16:9) social preview card (WhatsApp/LinkedIn)
