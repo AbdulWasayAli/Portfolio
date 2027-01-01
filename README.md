@@ -69,7 +69,18 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
-## ⚡ Key Features & Component Engineering
+## ⚡ Key Features
+
+- **Interactive 3D Lanyard ID Badge & QR Résumé:** Machined satin-bronze clasp + woven ribbon holding a draggable, momentum-driven 3D ID card whose back reveals a scannable QR that downloads and opens the CV.
+- **Wasay AI Companion:** Bilingual (English / Roman Urdu) Gemini-powered assistant with grounded portfolio answers, starter topic cards, smart auto-navigation, project mini-cards, and a native mobile bottom sheet.
+- **Deep Engineering Case Studies (`/project/:id`):** Full writeups with interactive architecture layers, device showcase mockups with click-to-zoom lightbox, and theme-aware pagination.
+- **Balanced Satin-Bronze Design System:** Single restrained bronze accent, obsidian glass surfaces, atmospheric blueprint backdrop, light/dark themes, and motion tuned for `prefers-reduced-motion`.
+- **Production-Grade Delivery:** React 19 + Vite 8, Vercel SPA rewrites, PWA manifest/service worker, SEO/Open Graph/JSON-LD metadata, WebP asset pipeline, and route-aware splash intro.
+
+<details>
+<summary><b>Explore the full component engineering breakdown (14 modules)</b></summary>
+
+<br />
 
 ### 1. Smart Auto-Hide Floating Squircle Navigation (`Navbar`)
 - Floating capsule navigation bar (`border-radius: 20px`, `min-height: 70px`, `max-width: 1020px`).
@@ -151,6 +162,8 @@ A high-performance developer portfolio and personal engineering platform built w
 - **Momentum-Driven Swing Inertia:** Releasing the card after dragging triggers smooth damped pendulum inertia before settling naturally at rest.
 - **Drag or Tap to Flip:** Smoothly flips in 3D between the front portrait card (with an embossed satin-bronze **AW** monogram) and a clean scannable **QR code back** (`resumeQrPath.js`) linking directly to download and open the CV.
 
+</details>
+
 ---
 
 ## 🛠️ Complete Tech Stack & Dependencies
@@ -221,6 +234,8 @@ All projects are loaded directly from `src/data/portfolioData.js` and link to de
 
 ```bash
 portfolio-react/
+├── docs/
+│   └── screenshots/               # Curated README interface previews (optimized JPEG)
 ├── public/
 │   ├── images/
 │   │   ├── og-preview.jpg         # High-definition 1919x1079 (16:9) social preview card (WhatsApp/LinkedIn)
