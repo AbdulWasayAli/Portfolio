@@ -20,52 +20,38 @@ A high-performance developer portfolio and personal engineering platform built w
 - **Developer:** Abdul Wasay Ali ([@AbdulWasayAli](https://github.com/AbdulWasayAli))
 - **Deployment Platform:** Vercel
 
-<p align="center">
-  <img src="public/images/og-preview.jpg" alt="Abdul Wasay Ali — Software Engineer Portfolio Preview" width="100%" />
-</p>
-
 ---
 
 ## 📸 Interface Preview
 
-<table>
+A visual walkthrough of the interface — the theme-aware hero with the 3D lanyard ID badge, the Wasay AI companion, an engineering case study, and the mobile experience.
+
+<p align="center">
+  <img src="docs/screenshots/hero-dark.jpg" alt="Abdul Wasay Ali portfolio hero in dark mode with navigation, action buttons and the 3D lanyard ID badge" width="100%" />
+</p>
+
+<table border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/hero-dark.jpg" alt="Hero section with the 3D lanyard ID badge in dark mode" width="100%" />
-      <br />
-      <sub><b>Hero &amp; Lanyard ID Badge</b> — Dark Mode</sub>
+    <td width="50%">
+      <img src="docs/screenshots/hero-light.jpg" alt="Portfolio hero in light mode with the 3D lanyard ID badge" width="100%" />
     </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/hero-light.jpg" alt="Hero section with the 3D lanyard ID badge in light mode" width="100%" />
-      <br />
-      <sub><b>Hero &amp; Lanyard ID Badge</b> — Light Mode</sub>
+    <td width="50%">
+      <img src="docs/screenshots/ai-chat-welcome.jpg" alt="Wasay AI chat panel in dark mode showing the welcome state and starter topic cards" width="100%" />
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/ai-chat-welcome.jpg" alt="Wasay AI chat panel welcome state with starter topic cards" width="100%" />
-      <br />
-      <sub><b>Wasay AI</b> — Welcome State &amp; Starter Topics</sub>
+    <td width="50%">
+      <img src="docs/screenshots/ai-chat-conversation.jpg" alt="Wasay AI chat panel in light mode showing a grounded answer with an action pill" width="100%" />
     </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/ai-chat-conversation.jpg" alt="Wasay AI chat panel showing a grounded conversation with an action pill" width="100%" />
-      <br />
-      <sub><b>Wasay AI</b> — Grounded Answer &amp; Auto-Navigation</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/case-study-eventease.jpg" alt="EventEase project case study page with phone showcase mockup" width="100%" />
-      <br />
-      <sub><b>Engineering Case Study</b> — EventEase</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/mobile-hero.jpg" alt="Mobile hero view showing the lanyard badge and primary calls to action" width="42%" />
-      <br />
-      <sub><b>Mobile Hero</b> — Responsive Layout</sub>
+    <td width="50%">
+      <img src="docs/screenshots/case-study-eventease.jpg" alt="EventEase engineering case study page with device showcase mockup" width="100%" />
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-showcase.jpg" alt="Mobile-first responsive showcase with the 390px hero and bottom-sheet Wasay AI chat" width="100%" />
+</p>
 
 ---
 
