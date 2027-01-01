@@ -26,6 +26,49 @@ A high-performance developer portfolio and personal engineering platform built w
 
 ---
 
+## 📸 Interface Preview
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/hero-dark.jpg" alt="Hero section with the 3D lanyard ID badge in dark mode" width="100%" />
+      <br />
+      <sub><b>Hero &amp; Lanyard ID Badge</b> — Dark Mode</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/hero-light.jpg" alt="Hero section with the 3D lanyard ID badge in light mode" width="100%" />
+      <br />
+      <sub><b>Hero &amp; Lanyard ID Badge</b> — Light Mode</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/ai-chat-welcome.jpg" alt="Wasay AI chat panel welcome state with starter topic cards" width="100%" />
+      <br />
+      <sub><b>Wasay AI</b> — Welcome State &amp; Starter Topics</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/ai-chat-conversation.jpg" alt="Wasay AI chat panel showing a grounded conversation with an action pill" width="100%" />
+      <br />
+      <sub><b>Wasay AI</b> — Grounded Answer &amp; Auto-Navigation</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/case-study-eventease.jpg" alt="EventEase project case study page with phone showcase mockup" width="100%" />
+      <br />
+      <sub><b>Engineering Case Study</b> — EventEase</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/mobile-hero.jpg" alt="Mobile hero view showing the lanyard badge and primary calls to action" width="42%" />
+      <br />
+      <sub><b>Mobile Hero</b> — Responsive Layout</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## ⚡ Key Features & Component Engineering
 
 ### 1. Smart Auto-Hide Floating Squircle Navigation (`Navbar`)
