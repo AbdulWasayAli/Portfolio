@@ -2,6 +2,16 @@
 
 A high-performance developer portfolio and personal engineering platform built with **React 19**, **Vite 8**, **React Router v7**, **Framer Motion**, and **CSS Modules**. Designed with an authoritative executive aesthetic (Silicon Valley standard), luxury glassmorphic surfaces, fluid micro-interactions, an interactive AI companion widget, light/dark mode systems, dedicated **Engineering Case Study Pages (`/project/:id`)**, a branded animated **404 page**, production-ready SPA routing on Vercel, and clean modular architecture.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router 7" />
+  <img src="https://img.shields.io/badge/Framer_Motion-12-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion 12" />
+  <img src="https://img.shields.io/badge/Google_Gemini-AI_Chat-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini AI Chat" />
+  <img src="https://img.shields.io/badge/PWA-Ready-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA Ready" />
+  <img src="https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deployed on Vercel" />
+</p>
+
 ---
 
 ## 🌐 Live Demo & Repository
@@ -10,9 +20,9 @@ A high-performance developer portfolio and personal engineering platform built w
 - **Developer:** Abdul Wasay Ali ([@AbdulWasayAli](https://github.com/AbdulWasayAli))
 - **Deployment Platform:** Vercel
 
-<div align="center">
-  <img src="public/images/og-preview.jpg" alt="Abdul Wasay Ali Portfolio Showcase" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
-</div>
+<p align="center">
+  <img src="public/images/og-preview.jpg" alt="Abdul Wasay Ali — Software Engineer Portfolio Preview" width="100%" />
+</p>
 
 ---
 
